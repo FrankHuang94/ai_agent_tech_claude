@@ -3,7 +3,7 @@
 > **说明：** 本文为英文原文 [`sections/03-memory-systems.md`](../../sections/03-memory-systems.md) 的简体中文参考译文，仅供参考；如有出入，以英文原文为准。
 
 *“智能体忘了”的头号原因。短期上下文、长期/情景记忆，以及向量 vs. 图 vs. 混合的架构之争。目标篇幅：7,000 词。
-快照日期 2026 年 7 月 22 日；内容截至 2026 年 11 月。*
+快照日期 2026 年 7 月 22 日；内容截至 2026 年 12 月上旬。*
 
 ---
 
@@ -19,6 +19,33 @@
 - **如何遗忘？** 人类记忆会自适应地衰减；从不遗忘的智能体记忆会不断积累过时、相互矛盾的冗余内容，并在数月之间拖累性能。有意识的遗忘是一项功能，而几乎没有人把它做好。
 
 这些就是“巩固与遗忘”问题，也正是它们使记忆成为一个贴近研究前沿的瓶颈，而不是一个已经解决的工程层。
+
+---
+
+## 2026 年 11 月以来的变化（2026 年 12 月更新）
+
+对记忆层而言，这是较为平静的一个月。已发生的事情指向两个方向。第一，**各平台继续把记忆变成托管的基础设施**。AWS 把 AgentCore 的短期记忆保留期延长到十年，Microsoft 在 Ignite 上展示了 Foundry 记忆和新的"记忆快照"（memory snapshots），Google 的 ADK 增加了内置记忆服务，AWS 则在 re:Invent 上推出了免费的组织级"上下文图谱"（context graph）。第二，**新资本流向了新进入者，而非既有厂商**：Graphon Labs 完成了 3,500 万美元 A 轮融资，而我们仍未发现 Mem0、Zep、Letta、Supermemory 或 Cognee 有新的定价融资。研究方面，记忆*安全*有了一个专门的跨系统投毒基准测试。
+
+- **2026 年 11 月 10 日：Graphon Labs 完成 3,500 万美元 A 轮融资**，由 RRE Ventures 领投，Energy Impact Partners、Hitachi Ventures、Gaia VC 和 HP 参投，累计融资 4,330 万美元。它构建的是持久记忆基础设施，可跨文档、视频、音频和对话关联信息。这一轮超过了 Mem0 的合计 2,400 万美元（2025 年 10 月），后者此前是我们所追踪的独立厂商中的最高纪录。*（official，经
+  [The Next Web](https://thenextweb.com/news/graphon-labs-35m-series-a-ai-agent-memory)）*
+- **2026 年 11 月 17 日：AWS AgentCore Memory 将短期记忆保留期延长至最长 10 年**（此前为一年）。该设置在每个事件创建时生效，数据保留多久就按多久计费存储。AgentCore 的发布说明还列出了 **长期记忆记录的 TTL**（10 月），我们的 11 月更新遗漏了这一点。*（official，
+  [AWS What's New](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-bedrock-agentcore-memory-10-year-retention/)；
+  [发布说明](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html)）*
+- **2026 年 11 月 17–20 日：Microsoft Ignite。** Foundry 托管智能体新增 **记忆快照**（预览）。名称虽如此，它恢复的是智能体初始化完成后的状态，让新会话跳过启动工作；它并不是长期记忆。Foundry Agent Service 的 **Memory**（用户、会话和程序性记忆）仍处于公开预览。它通过 `FoundryMemoryProvider` 接入 Microsoft Agent Framework：运行前检索，运行后异步提取。*（official，
+  [Foundry 博客](https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/)；
+  [Azure 博客](https://azure.microsoft.com/en-us/blog/microsoft-foundry-scale-innovation-on-a-modular-interoperable-and-secure-agent-stack/)）*
+- **2026 年 11 月 19 日：Google ADK Python 2.15.0** 新增内置的 SQLite 记忆服务，并在 Agent Runtime 上自动配置会话与记忆服务。近期的 Memory Bank 发布说明增加了：在流式事件上按事件数或空闲时间触发记忆生成、不可变的修订历史，以及用于相似度搜索的 Gemini Embedding 2。*（official，
+  [GitHub](https://github.com/google/adk-python/releases)；
+  [发布说明](https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes)。
+  Memory Bank 各条目未注明日期。）*
+- **2026 年 11 月 12 日 / 12 月 1 日：Claude Managed Agents 支持自托管，并登陆 Amazon Bedrock（测试版）。** 在自托管模式下，会话和会话历史保留在客户的基础设施上。这关系到记忆的数据驻留，而数据驻留正是企业对托管记忆最常见的异议。*（official，
+  [发布说明](https://platform.claude.com/docs/en/release-notes/overview)）*
+- **2026 年 12 月 1 日：AWS Context 正式发布（GA）。** 它是一个免费的"上下文图谱"，涵盖业务术语、计算口径和规则，由数据和文档构建，并通过 MCP 提供给运行在 AgentCore、Strands、Claude Code 和 Kiro 上的智能体。它是共享的组织级记忆，而非按用户的记忆，这模糊了记忆与检索之间的界线（§07）。*（official，
+  [AWS What's New](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/)）*
+- **2026 年 11 月 6 日：MemoryDojo**（arXiv 2611.09721）在 155 条多会话轨迹、四个领域和五个记忆系统上对记忆*投毒*进行基准测试。它发现每个系统都易受攻击，下游损害程度差异很大。*（inferred，预印本，
+  [arXiv](https://arxiv.org/abs/2611.09721)）*
+- **对 11 月一项说法的跟进。** 我们曾依据二手报道引用的 DolphinBench，现在有了公开预印本（"Mapping the Pareto Frontier of Agent Memory"，arXiv 2609.24971）。我们尚未核实其作者或结果。*（inferred，
+  [arXiv](https://arxiv.org/pdf/2609.24971)）*
 
 ---
 
@@ -165,7 +192,7 @@ flowchart LR
 
 **巩固** 是把原始经历转化为持久记忆的过程——决定对话中哪些内容值得保留，将其提取为正确的形式（事实、情景、流程），与已有记忆进行调和，并解决矛盾。朴素的做法（存储每一条消息）会产生一个嘈杂、自相矛盾、随时间不断退化的记忆。较成熟的做法用 LLM 来提取和调和——但这代价高昂（每次巩固多一次模型调用）、容易出错（提取器会产生幻觉或张冠李戴），并且会增加延迟。调和问题——“这条新事实与已存储的事实相矛盾，以哪个为准？”——正是时间图谱发挥价值的地方（较新的边取代较旧的边），也是向量存储从根本上力不从心的地方（两个嵌入向量就那样并存着，被检索到的可能性完全相同）。
 
-**遗忘** 更不成熟。人类记忆会自适应地衰减——我们忘掉无关的、保留重要的，而衰减本身还有助于泛化。从不遗忘的智能体记忆会变成负担：它积累过时的事实、已解决的任务和已被取代的偏好，污染检索，并且存储和搜索它们都要花钱。然而几乎没有生产系统做到有原则的遗忘；大多数要么永远保留一切（并缓慢退化），要么使用粗糙的 TTL/近因启发式规则。相关研究方向——按重要性加权的衰减、遗忘曲线、离线进行巩固和修剪的记忆“睡眠”阶段——在 2026 年 7 月快照时还是 **research-only**。到 2026 年 11 月，离线“睡眠”巩固已进入供应商的研究预览。Anthropic 的 Dreams（2026 年 5 月）会根据过往会话重写记忆存储，合并重复项并替换过时条目；据报道，OpenAI 重建后的 ChatGPT 记忆也运行着类似的后台流程。粗糙的过期机制如今已是有文档记载的托管功能：Google Memory Bank 有 TTL，AgentCore 有生命周期策略。*有原则的、按重要性加权的遗忘* 仍然是 research-only，也没有任何供应商公布对其巩固过程丢弃了哪些内容的评估。这是记忆层中最明确的“未解决”地带，也仍然是下一个突破最可能的来源。
+**遗忘** 更不成熟。人类记忆会自适应地衰减——我们忘掉无关的、保留重要的，而衰减本身还有助于泛化。从不遗忘的智能体记忆会变成负担：它积累过时的事实、已解决的任务和已被取代的偏好，污染检索，并且存储和搜索它们都要花钱。然而几乎没有生产系统做到有原则的遗忘；大多数要么永远保留一切（并缓慢退化），要么使用粗糙的 TTL/近因启发式规则。相关研究方向——按重要性加权的衰减、遗忘曲线、离线进行巩固和修剪的记忆“睡眠”阶段——在 2026 年 7 月快照时还是 **research-only**。到 2026 年 11 月，离线“睡眠”巩固已进入供应商的研究预览。Anthropic 的 Dreams（2026 年 5 月）会根据过往会话重写记忆存储，合并重复项并替换过时条目；据报道，OpenAI 重建后的 ChatGPT 记忆也运行着类似的后台流程。粗糙的过期机制如今已是有文档记载的托管功能：Google Memory Bank 有 TTL，AgentCore 有生命周期策略，并自 2026 年 10 月起为长期记忆记录提供原生 TTL。（AWS 同时在 11 月把短期记忆保留上限提高到十年。托管服务让"保留"和"过期"都更容易配置，但两者都不是对"什么重要"的知情判断。）*有原则的、按重要性加权的遗忘* 仍然是 research-only，也没有任何供应商公布对其巩固过程丢弃了哪些内容的评估。这是记忆层中最明确的“未解决”地带，也仍然是下一个突破最可能的来源。
 
 巩固/检索/遗忘循环的具体呈现：
 
@@ -204,10 +231,10 @@ sequenceDiagram
 | **Letta（原 MemGPT）** | 约 1,000 万美元种子轮（Felicis） | 上下文内核心 + 归档分层 | shipped-reliable | 记忆优先的有状态智能体 | 研究机构 + 初创公司（inferred） | 智能体 *本身就是* 记忆系统；类操作系统的分页；Letta Code 记忆优先编码智能体 | Mem0, LangMem |
 | **LangMem** | LangChain, Inc. | 向量 + 摘要 | shipped-reliable（自 2025 年 10 月起无新版本） | LangGraph 原生记忆 | LangGraph 用户（official） | 与 LangGraph 紧密集成；势头正转向 Deep Agents 的内置记忆（inferred） | Mem0, Zep |
 | **Cognee** | 种子阶段 | 图 + 向量“记忆操作系统” | demoed-brittle | 组织级记忆控制平面 | 早期采用者（inferred） | 记忆即受治理的数据管道（ECL）；2026 年 4 月发布 1.0 | Zep, Mem0 |
-| **Anthropic 记忆工具**（+ Managed Agents 记忆存储） | Anthropic | 基于文件、由智能体管理 | shipped-reliable（工具）；demoed-brittle（Dreams 预览） | 透明、可检查的记忆 | Claude 平台用户（official） | 客户端文件；上下文编辑；托管记忆存储；Dreams 离线巩固 | OpenAI 记忆、供应商存储 |
+| **Anthropic 记忆工具**（+ Managed Agents 记忆存储） | Anthropic | 基于文件、由智能体管理 | shipped-reliable（工具）；demoed-brittle（Dreams 预览） | 透明、可检查的记忆 | Claude 平台用户（official） | 客户端文件；上下文编辑；托管记忆存储；Dreams 离线巩固；Managed Agents 可自托管（2026 年 11 月） | OpenAI 记忆、供应商存储 |
 | **OpenAI 记忆** | OpenAI | 画像 + 向量（托管） | shipped-reliable | ChatGPT 个性化 | ChatGPT 用户（official） | 后台用户画像；2026 年 6 月重建，支持可审阅的记忆、面向免费层推出、仅限项目的记忆 | Anthropic, Google |
-| **Google（Agent Platform Memory Bank，原 Vertex）** | Google | 面向 Agent Runtime 的托管记忆 | shipped-reliable | Gemini Enterprise Agent Platform 智能体 | Google Cloud 用户（official） | 托管记忆；记忆画像于 2026 年 7 月 GA；TTL + 修订版本 | OpenAI, AWS |
-| **AWS AgentCore Memory** | Amazon | 托管（以 Mem0 为后端） | shipped-reliable | Bedrock 智能体 | AWS 企业客户（official） | AgentCore 中的托管记忆；与 Mem0 合作；情景（反思）策略；流式长期记忆通知 | Vertex, Azure |
+| **Google（Agent Platform Memory Bank，原 Vertex）** | Google | 面向 Agent Runtime 的托管记忆 | shipped-reliable | Gemini Enterprise Agent Platform 智能体 | Google Cloud 用户（official） | 托管记忆；记忆画像于 2026 年 7 月 GA；TTL + 不可变修订版本；按事件数/空闲时间触发生成；ADK 2.15 在 Agent Runtime 上自动配置记忆服务（2026 年 11 月） | OpenAI, AWS |
+| **AWS AgentCore Memory** | Amazon | 托管（以 Mem0 为后端） | shipped-reliable | Bedrock 智能体 | AWS 企业客户（official） | AgentCore 中的托管记忆；与 Mem0 合作；情景（反思）策略；流式长期记忆通知；长期记忆记录 TTL（2026 年 10 月）；短期记忆保留期最长 10 年（2026 年 11 月） | Vertex, Azure |
 | **Redis / Redis Agent Memory** | Redis（准上市公司） | 向量 + 高速 KV | shipped-reliable | 低延迟工作记忆 | 延迟敏感型应用（inferred） | 亚毫秒级 KV + 向量合于一个存储 | 向量数据库 |
 | **Pinecone / Weaviate / Qdrant** | 各异（各自 1 亿美元以上） | 向量数据库底座 | shipped-reliable | 存储底座 | 无处不在（official） | 记忆系统所依托的底层向量基础设施 | 彼此竞争 |
 | **Chroma** | 约 1,800 万美元以上（种子轮/A 轮） | 向量数据库（开发者优先） | shipped-reliable | 本地/开发环境记忆 | 开源开发者（official） | 对开发者友好的嵌入式向量存储 | Qdrant, Weaviate |
@@ -215,8 +242,10 @@ sequenceDiagram
 | **MemoryScale / 类 Cognee 方案** | 早期初创公司 | 各类混合方案 | research-only→demoed | 细分领域 | 早期（speculative） | 实验性的巩固 | Cognee, Zep |
 | **Supermemory** *（新增，2026 年 11 月）* | 约 260 万–300 万美元种子轮（Susa、Browder、SF1.vc） | 构建于非结构化数据之上的知识图谱 | demoed-brittle | 面向应用的通用记忆 API | 开发者应用（inferred） | 单一记忆 API，将文档 + 聊天摄入到图谱中 | Mem0, Zep |
 | **Hindsight (Vectorize)** *（新增，2026 年 11 月）* | Vectorize | 智能体记忆 + 开放基准测试 | demoed-brittle | 基准测试透明的记忆 | 早期（inferred） | 发布开放的 Agent Memory Benchmark（AMB）批评文章/测试套件 | Mem0, Zep, Letta |
+| **Microsoft Foundry Agent Service Memory** *（新增，2026 年 12 月）* | Microsoft | 托管提取（用户、会话、程序性） | demoed-brittle（公开预览） | Azure / MS Agent Framework 智能体 | Azure 企业客户（official） | MAF 中的 `FoundryMemoryProvider`：运行前检索、运行后异步提取；托管智能体记忆快照（预览，2026 年 11 月） | AWS AgentCore Memory, Google Memory Bank |
+| **Graphon Labs** *（新增，2026 年 12 月）* | 约 4,300 万美元（2026 年 11 月 3,500 万美元 A 轮，RRE 领投） | 多模态持久记忆基础设施 | demoed-brittle | 跨文档、视频、音频、对话的记忆 | 早期（inferred） | 跨模态记忆，在不同媒体类型之间关联实体 | Mem0, Zep, Supermemory |
 
-这已远超十个不同的参与者，而且这个类别仍在形成之中——每月都有新进入者（2026 年 11 月更新新增了 Supermemory 和 Hindsight；自快照以来，我们没有发现任何独立记忆供应商被收购或获得新的定价融资）。其格局颇具启发性：**模型供应商和云厂商正在把托管记忆构建进自己的平台（Anthropic、OpenAI、Google Vertex、AWS AgentCore），这将给独立厂商带来压力，就像供应商 SDK 曾给编排框架带来压力一样**——只不过 AWS/Mem0 的合作展示了另一条路径：云厂商 *采用* 一家独立厂商作为其记忆提供方，而不是自建。记忆初创公司究竟会被供应商功能商品化，还是会作为云厂商标准化采用的记忆层而站稳脚跟，这是悬而未决的竞争问题。
+这已远超十个不同的参与者，而且这个类别仍在形成之中。每月都有新进入者：2026 年 11 月更新新增了 Supermemory 和 Hindsight，12 月更新又新增了 Microsoft 的 Foundry 记忆和 Graphon Labs。Graphon 的 3,500 万美元 A 轮（2026 年 11 月）是自快照以来独立记忆供应商获得的第一笔可观的定价融资，而且投给的是一家新公司。我们没有发现 Mem0、Zep、Letta、Supermemory 或 Cognee 有新的融资，也没有发现收购。其格局颇具启发性：**模型供应商和云厂商正在把托管记忆构建进自己的平台（Anthropic、OpenAI、Google Vertex、AWS AgentCore），这将给独立厂商带来压力，就像供应商 SDK 曾给编排框架带来压力一样**——只不过 AWS/Mem0 的合作展示了另一条路径：云厂商 *采用* 一家独立厂商作为其记忆提供方，而不是自建。记忆初创公司究竟会被供应商功能商品化，还是会作为云厂商标准化采用的记忆层而站稳脚跟，这是悬而未决的竞争问题。
 
 ---
 
@@ -237,7 +266,7 @@ sequenceDiagram
 - **记忆 ↔ 检索（§07）。** 记忆和 RAG 相互交融——两者都把外部信息检索到上下文中。有用的区分是：*检索* 让智能体以一个（相对静态的）知识语料为事实依据；*记忆* 则从智能体自身（动态的）经历中积累而来。实践中它们共享向量数据库底座，并越来越多地共享同一套工具，两者的界线确实模糊。一个简洁的理解方式：检索是阅读图书馆；记忆是记日记。
 - **记忆 ↔ 编排（§02）。** 编排层的“上下文被静默截断”失败，其实是记忆策略的泄漏——框架默认的上下文管理 *就是* 一种工作记忆策略，而且往往是不透明的。
 - **记忆 ↔ 语音（§10）。** 语音智能体施加了严格的延迟预算（端到端低于 500ms），这排除了在关键路径上进行缓慢的图记忆查找，迫使记忆必须预取或保存在快速的工作记忆中。记忆架构受到其上方接口层的延迟约束。
-- **记忆 ↔ 安全（§12）。** 记忆既是 *数据外泄面*，也是 *注入面*。一次提示注入可以把一条被投毒的“事实”写入长期记忆，影响此后所有会话（记忆投毒）；如果隔离薄弱，已存储的记忆还可能在用户之间泄露。跨会话持久化的记忆会让单次攻陷的影响范围大得多——这是记忆供应商才刚刚开始应对的安全考量。
+- **记忆 ↔ 安全（§12）。** 记忆既是 *数据外泄面*，也是 *注入面*。一次提示注入可以把一条被投毒的“事实”写入长期记忆，影响此后所有会话（记忆投毒）；如果隔离薄弱，已存储的记忆还可能在用户之间泄露。跨会话持久化的记忆会让单次攻陷的影响范围大得多——这是记忆供应商才刚刚开始应对的安全考量。（专门的基准测试 MemoryDojo（2026 年 11 月）发现，它测试的全部五个记忆系统都易受投毒攻击。）
 - **记忆 ↔ 身份（§13）。** 按用户隔离记忆是一个身份/授权问题：记忆必须限定在正确的主体范围内，而一个在租户之间泄露记忆的多租户记忆系统就是严重的安全事故。
 
 ---
@@ -335,13 +364,13 @@ Mem0 走的是务实的中间路线：用 LLM 从每次交互中提取显著的 
 
 ## 路线图与展望（附置信度标注）
 
-- **托管记忆成为标准平台功能** *（official 的发展轨迹；高置信度）。* 每一家主要模型供应商和云厂商现在都已发布或正在发布托管记忆（Anthropic、OpenAI、Google Memory Bank（原 Vertex）、AWS AgentCore）。基础记忆将成为一个勾选项，迫使独立供应商转向价值更高的差异化（时间推理、治理、跨组织记忆）。——*2026 年 11 月：已确认。Google 将记忆画像推向 GA，AWS 增加了情景记忆，Anthropic 增加了自托管沙箱中的记忆存储，OpenAI 向免费 ChatGPT 用户开放了记忆。独立厂商的回应是推出新算法（Mem0 v2）和重新定位（Zep 定位为“上下文工程平台”），而非新的融资。*
+- **托管记忆成为标准平台功能** *（official 的发展轨迹；高置信度）。* 每一家主要模型供应商和云厂商现在都已发布或正在发布托管记忆（Anthropic、OpenAI、Google Memory Bank（原 Vertex）、AWS AgentCore）。基础记忆将成为一个勾选项，迫使独立供应商转向价值更高的差异化（时间推理、治理、跨组织记忆）。——*2026 年 11 月：已确认。Google 将记忆画像推向 GA，AWS 增加了情景记忆，Anthropic 增加了自托管沙箱中的记忆存储，OpenAI 向免费 ChatGPT 用户开放了记忆。独立厂商的回应是推出新算法（Mem0 v2）和重新定位（Zep 定位为“上下文工程平台”），而非新的融资。*——*2026 年 12 月：Microsoft 如今明显加入了竞争（Foundry 记忆，公开预览，已接入 MAF）。Google 的 ADK 提供了内置记忆服务，AWS 则把 AgentCore 的保留期提高到十年。*
 - **时间/图记忆成为高要求用例的默认选择** *（inferred；中高置信度）。* 在时间性和关系性查询上的召回优势足够真实，使得向量+图的混合架构正成为新兴的“严肃”默认选择，而纯向量仍是即插即用/简单的选择。——*2026 年 11 月：尚无定论。托管平台（Memory Bank、AgentCore、Anthropic 记忆存储）发布的都是提取事实式或基于文件的记忆，而非图谱。Mem0 v2 的数字表明，一条调校良好的向量/事实管道在已饱和的基准测试上可以与图方法匹敌。图方法在时间性和关系性查询上的优势，如今是借助纵向和基于行动的评估来论证，而不再是 LoCoMo。*
-- **遗忘迎来首批真正的解决方案** *（speculative；中等置信度）。* 有原则的、按重要性加权的遗忘以及离线巩固（“记忆睡眠”）是未来 12–18 个月内最有可能从研究走向生产的转变，因为在长期运行的部署中，无限增长带来的痛点正变得尖锐。——*2026 年 11 月：部分确认，且快于预测。离线巩固已进入供应商研究预览（Anthropic Dreams，2026 年 5 月；OpenAI 重建的 ChatGPT 记忆，2026 年 6 月），TTL 过期已成为有文档记载的托管功能（Google Memory Bank）。附带公开评估的按重要性加权遗忘尚未发布。*
+- **遗忘迎来首批真正的解决方案** *（speculative；中等置信度）。* 有原则的、按重要性加权的遗忘以及离线巩固（“记忆睡眠”）是未来 12–18 个月内最有可能从研究走向生产的转变，因为在长期运行的部署中，无限增长带来的痛点正变得尖锐。——*2026 年 11 月：部分确认，且快于预测。离线巩固已进入供应商研究预览（Anthropic Dreams，2026 年 5 月；OpenAI 重建的 ChatGPT 记忆，2026 年 6 月），TTL 过期已成为有文档记载的托管功能（Google Memory Bank）。附带公开评估的按重要性加权遗忘尚未发布。*——*2026 年 12 月：实质上没有变化。AgentCore 为长期记录增加了 TTL（10 月），这仍是粗糙的过期机制，而非按重要性加权的遗忘。*
 - **记忆互操作性标准出现** *（speculative；中低置信度）。* 随着智能体在不同框架和供应商之间迁移，可移植的记忆（导出/导入智能体的记忆）变得令人期待；目前还没有任何方案胜出，而且供应商有 *反对* 可移植性的动机，因此这可能会滞后。——*2026 年 11 月：尚未出现。最接近事实上可移植性的情况是，Anthropic 的记忆存储和编码智能体约定（AGENTS.md，现归 AAIF 管理）都是纯文件。*
-- **记忆安全成为一门有名称的学科** *（inferred；中等置信度）。* 记忆投毒和跨租户泄露将催生专门的工具和实践，类似于提示注入推动了护栏类别的形成（§12）。——*2026 年 11 月：已有早期迹象。Google 的 Memory Bank 文档带有明确的记忆投毒警告，并出现了针对记忆的来源水印研究（例如 MemMark，arXiv 2605.25002）。目前尚不存在专门的商业产品类别。*
+- **记忆安全成为一门有名称的学科** *（inferred；中等置信度）。* 记忆投毒和跨租户泄露将催生专门的工具和实践，类似于提示注入推动了护栏类别的形成（§12）。——*2026 年 11 月：已有早期迹象。Google 的 Memory Bank 文档带有明确的记忆投毒警告，并出现了针对记忆的来源水印研究（例如 MemMark，arXiv 2605.25002）。目前尚不存在专门的商业产品类别。*——*2026 年 12 月：研究层面更加扎实。MemoryDojo（arXiv 2611.09721）是一个横跨五个记忆系统的投毒基准测试，所有系统都被证明易受攻击。仍然没有商业类别。*
 - **新增（2026 年 11 月）：记忆评估从召回问答转向行动与存续时长** *（inferred；中高置信度）。* 随着 LoCoMo 和 LongMemEval 已经饱和，且 LoCoMo 的答案键正受到审计，预计 2027 年供应商的宣称将引用 BEAM 规模和基于行动的测试套件，并预计至少会有一个纵向（数月使用）基准测试获得关注。
-- **新增（2026 年 11 月）：“睡眠时”巩固成为标准的托管记忆功能** *（speculative；中等置信度）。* 继 Anthropic 和 OpenAI 的预览之后，Google 和 AWS 很可能在 2027 年为其托管记忆服务推出定时离线巩固。差异化的关键将在于巩固过程改动或丢弃了哪些内容的可审计性。
+- **新增（2026 年 11 月）：“睡眠时”巩固成为标准的托管记忆功能** *（speculative；中等置信度）。* 继 Anthropic 和 OpenAI 的预览之后，Google 和 AWS 很可能在 2027 年为其托管记忆服务推出定时离线巩固。差异化的关键将在于巩固过程改动或丢弃了哪些内容的可审计性。——*2026 年 12 月：目前只有前兆。Memory Bank 现在可以按空闲时间触发记忆生成，AgentCore 会维护一条滚动更新的会话级摘要记录（据报道）。二者都不是对整个存储的定时重组。*
 
 ---
 
@@ -414,7 +443,7 @@ Mem0 走的是务实的中间路线：用 LLM 从每次交互中提取显著的 
 
 归根结底，记忆是智能体不再只是无状态的应答者、开始成为持久且可问责的实体的地方——它们会与用户和自己的工作积累起一种关系——这就是为什么尽管尚不成熟，它仍是最需要做对、影响最深远的层之一。
 
-*目标字数：7,000。本节：2026 年 11 月更新后约 8,800 词（近似值，通过 `wc` 统计）。*
+*目标字数：7,000。本节：2026 年 12 月更新后约 9,700 词（近似值，通过 `wc` 统计）。*
 
 ## 参考来源（2026 年 11 月更新）
 
@@ -436,3 +465,21 @@ Mem0 走的是务实的中间路线：用 LLM 从每次交互中提取显著的 
 - https://pypi.org/project/letta/ ; https://pypi.org/project/cognee/ ; https://pypi.org/project/langmem/ ; https://pypi.org/project/deepagents/
 - https://supermemory.ai/blog/supermemory-raises-3-million-and-building-the-best-memory-engine-for-llms
 - https://techcrunch.com/2025/10/06/a-19-year-old-nabs-backing-from-google-execs-for-his-ai-memory-startup-supermemory/
+
+## 参考来源（2026 年 12 月更新）
+
+- https://thenextweb.com/news/graphon-labs-35m-series-a-ai-agent-memory
+- https://www.vcpost.com/articles/130927/20261113/graphon-labs-raises-35-million-series-led-rre-ventures-build-persistent-memory-ai-agents.htm
+- https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-bedrock-agentcore-memory-10-year-retention/
+- https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html
+- https://dev.to/sascha-ms/give-your-ai-support-agent-a-one-line-memory-of-past-conversations-4n02 (AgentCore FULL_SESSION summary record)
+- https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/
+- https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/
+- https://azure.microsoft.com/en-us/blog/microsoft-foundry-scale-innovation-on-a-modular-interoperable-and-secure-agent-stack/
+- https://github.com/google/adk-python/releases (ADK Python 2.15.0)
+- https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes
+- https://platform.claude.com/docs/en/release-notes/overview (self-hosted Managed Agents, Nov 12; Bedrock, Dec 1)
+- https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/
+- https://www.infoq.com/news/2026/12/aws-context-ga/
+- https://arxiv.org/abs/2611.09721 (MemoryDojo)
+- https://arxiv.org/pdf/2609.24971 (DolphinBench)

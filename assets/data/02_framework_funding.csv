@@ -1,8 +1,9 @@
 company,total_funding_musd,latest_stage,latest_valuation_busd
-LangChain,260,series-b,1.25
+LangChain,460,series-c,3.0
+Mastra,35,series-a,0.0
 LlamaIndex,27.5,series-a,0.0
 CrewAI,18,series-a,0.0
 AutoGen/MS Agent Framework,0,subsidiary,0.0
-Pydantic (PydanticAI),17,seed,0.0
+Pydantic (PydanticAI),17,series-a,0.0
 Google ADK,0,subsidiary,0.0
 OpenAI Agents SDK,0,subsidiary,0.0

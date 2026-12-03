@@ -2,7 +2,7 @@
 
 *The number-one cause of "the agent forgot." Short-term context, long-term/episodic
 memory, and the vector-vs-graph-vs-hybrid architecture debate. Target: 7,000 words.
-Snapshot July 22, 2026; current as of November 2026.*
+Snapshot July 22, 2026; current as of early December 2026.*
 
 ---
 
@@ -36,6 +36,65 @@ one of those is a judgment call the field has no settled answer for:
 
 These are the "consolidation and forgetting" problems, and they are why memory is a
 research-adjacent bottleneck rather than a solved engineering layer.
+
+---
+
+## What changed since November 2026 (December 2026 update)
+
+This was a quieter month for the memory layer. What did happen points two ways. First,
+**the platforms kept turning memory into managed plumbing**. AWS stretched AgentCore
+short-term retention to ten years, Microsoft's Foundry memory and new "memory snapshots"
+were showcased at Ignite, Google's ADK gained a built-in memory service, and AWS shipped a
+free organization-level "context graph" at re:Invent. Second, **fresh capital went to a
+new entrant rather than the incumbents**: Graphon Labs raised a $35M Series A, and we again
+found no new priced round for Mem0, Zep, Letta, Supermemory or Cognee. On the research side,
+memory *security* gained a dedicated cross-system poisoning benchmark.
+
+- **Nov 10, 2026: Graphon Labs raises a $35M Series A** led by RRE Ventures, with Energy
+  Impact Partners, Hitachi Ventures, Gaia VC and HP, for $43.3M in total. It builds
+  persistent memory infrastructure that connects information across documents, video,
+  audio and conversations. It is larger than Mem0's combined $24M (October 2025), the
+  previous high-water mark among the independents we track. *(official, via
+  [The Next Web](https://thenextweb.com/news/graphon-labs-35m-series-a-ai-agent-memory))*
+- **Nov 17, 2026: AWS AgentCore Memory extends short-term retention to up to 10 years**
+  (from one year). The setting applies per event at creation, and storage is billed for as
+  long as data is kept. AgentCore's release notes also list a **TTL for long-term memory
+  records** (October), which our November update missed. *(official,
+  [AWS What's New](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-bedrock-agentcore-memory-10-year-retention/);
+  [release notes](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html))*
+- **Nov 17–20, 2026: Microsoft Ignite.** Foundry hosted agents gain **memory snapshots**
+  (preview). Despite the name, these restore an agent's initialized state so that new
+  sessions skip start-up work; they are not long-term memory. Foundry Agent Service
+  **Memory** (user, session and procedural memory) remains in public preview. It plugs into
+  the Microsoft Agent Framework through `FoundryMemoryProvider`, which retrieves before a
+  run and extracts asynchronously after it. *(official,
+  [Foundry blog](https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/);
+  [Azure blog](https://azure.microsoft.com/en-us/blog/microsoft-foundry-scale-innovation-on-a-modular-interoperable-and-secure-agent-stack/))*
+- **Nov 19, 2026: Google ADK Python 2.15.0** adds a built-in SQLite memory service and
+  auto-configures session and memory services on Agent Runtime. Recent Memory Bank release
+  notes add generation triggered by event count or idle time on streamed events, an
+  immutable revision history, and Gemini Embedding 2 for similarity search. *(official,
+  [GitHub](https://github.com/google/adk-python/releases);
+  [release notes](https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes).
+  The Memory Bank items are undated.)*
+- **Nov 12 / Dec 1, 2026: Claude Managed Agents goes self-hosted and onto Amazon Bedrock
+  (beta).** In the self-hosted mode, sessions and session history stay on customer
+  infrastructure. That matters for memory residency, the most common enterprise objection
+  to managed memory. *(official,
+  [release notes](https://platform.claude.com/docs/en/release-notes/overview))*
+- **Dec 1, 2026: AWS Context GA.** It is a free "context graph" of business terms,
+  calculations and rules, built from data and documents and exposed over MCP to agents on
+  AgentCore, Strands, Claude Code and Kiro. It is shared organizational memory rather than
+  per-user memory, which blurs the memory/retrieval line (§07). *(official,
+  [AWS What's New](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/))*
+- **Nov 6, 2026: MemoryDojo** (arXiv 2611.09721) benchmarks memory *poisoning* across
+  155 multi-session trajectories, four domains and five memory systems. It finds every
+  system susceptible, with large differences in downstream damage. *(inferred, preprint,
+  [arXiv](https://arxiv.org/abs/2611.09721))*
+- **Follow-up on a November claim.** DolphinBench, which we cited from secondary reports,
+  now has a public preprint ("Mapping the Pareto Frontier of Agent Memory", arXiv
+  2609.24971). We have not verified its authorship or results. *(inferred,
+  [arXiv](https://arxiv.org/pdf/2609.24971))*
 
 ---
 
@@ -350,7 +409,11 @@ November 2026, offline "sleep" consolidation has reached vendor research preview
 Anthropic's Dreams (May 2026) rewrites a memory store from past sessions, merging
 duplicates and replacing stale entries, and OpenAI's rebuilt ChatGPT memory reportedly
 runs a similar background process. Crude expiry is now a documented managed feature:
-Google Memory Bank has TTL, and AgentCore has lifecycle policies. *Principled,
+Google Memory Bank has TTL, and AgentCore has lifecycle policies plus, since October
+2026, a native TTL on long-term memory records. (AWS simultaneously raised the
+short-term retention ceiling to ten years in November. The managed services are making
+both keeping and expiring cheaper to configure, but neither choice is an informed
+judgment about what matters.) *Principled,
 importance-weighted forgetting* is still research-only, and no vendor publishes an
 evaluation of what its consolidation drops. This is the clearest "unsolved" pocket in
 the memory layer, and still the most plausible source of the next breakthrough.
@@ -395,10 +458,10 @@ specialized vendors. The players split into **dedicated memory startups**,
 | **Letta (ex-MemGPT)** | ~$10M seed (Felicis) | In-context core + archival tiers | shipped-reliable | Memory-first stateful agents | Research + startups (inferred) | Agent *is* the memory system; OS-like paging; Letta Code memory-first coding agent | Mem0, LangMem |
 | **LangMem** | LangChain, Inc. | Vector + summaries | shipped-reliable (no release since Oct 2025) | LangGraph-native memory | LangGraph users (official) | Tight LangGraph integration; momentum shifting to Deep Agents' built-in memory (inferred) | Mem0, Zep |
 | **Cognee** | Seed-stage | Graph + vector "memory OS" | demoed-brittle | Org-wide memory control plane | Early adopters (inferred) | Memory as governed data pipeline (ECL); 1.0 in Apr 2026 | Zep, Mem0 |
-| **Anthropic memory tool** (+ Managed Agents memory stores) | Anthropic | File-based, agent-managed | shipped-reliable (tool); demoed-brittle (Dreams preview) | Transparent, inspectable memory | Claude platform users (official) | Client-side files; context editing; managed memory stores; Dreams offline consolidation | OpenAI memory, vendor stores |
+| **Anthropic memory tool** (+ Managed Agents memory stores) | Anthropic | File-based, agent-managed | shipped-reliable (tool); demoed-brittle (Dreams preview) | Transparent, inspectable memory | Claude platform users (official) | Client-side files; context editing; managed memory stores; Dreams offline consolidation; Managed Agents self-hostable (Nov 2026) | OpenAI memory, vendor stores |
 | **OpenAI memory** | OpenAI | Profile + vector (managed) | shipped-reliable | ChatGPT personalization | ChatGPT users (official) | Background user profiles; rebuilt Jun 2026 with reviewable memories, free-tier rollout, project-only memory | Anthropic, Google |
-| **Google (Agent Platform Memory Bank, ex-Vertex)** | Google | Managed memory for Agent Runtime | shipped-reliable | Gemini Enterprise Agent Platform agents | Google Cloud users (official) | Managed memory; memory profiles GA Jul 2026; TTL + revisions | OpenAI, AWS |
-| **AWS AgentCore Memory** | Amazon | Managed (Mem0-backed) | shipped-reliable | Bedrock agents | AWS enterprise (official) | Managed memory in AgentCore; Mem0 partnership; episodic (reflection) strategy; streaming LTM notifications | Vertex, Azure |
+| **Google (Agent Platform Memory Bank, ex-Vertex)** | Google | Managed memory for Agent Runtime | shipped-reliable | Gemini Enterprise Agent Platform agents | Google Cloud users (official) | Managed memory; memory profiles GA Jul 2026; TTL + immutable revisions; event-count/idle-time generation triggers; ADK 2.15 auto-configures memory services on Agent Runtime (Nov 2026) | OpenAI, AWS |
+| **AWS AgentCore Memory** | Amazon | Managed (Mem0-backed) | shipped-reliable | Bedrock agents | AWS enterprise (official) | Managed memory in AgentCore; Mem0 partnership; episodic (reflection) strategy; streaming LTM notifications; LTM record TTL (Oct 2026); short-term retention up to 10 years (Nov 2026) | Vertex, Azure |
 | **Redis / Redis Agent Memory** | Redis (public-ish) | Vector + fast KV | shipped-reliable | Low-latency working memory | Latency-sensitive apps (inferred) | Sub-ms KV + vector in one store | vector DBs |
 | **Pinecone / Weaviate / Qdrant** | Various ($100M+ each) | Vector DB substrate | shipped-reliable | Storage substrate | Ubiquitous (official) | Underlying vector infra memory builds on | each other |
 | **Chroma** | ~$18M+ (seed/A) | Vector DB (dev-first) | shipped-reliable | Local/dev memory | OSS developers (official) | Developer-friendly embedded vector store | Qdrant, Weaviate |
@@ -406,11 +469,15 @@ specialized vendors. The players split into **dedicated memory startups**,
 | **MemoryScale / Cognee-like** | Early startups | Various hybrid | research-only→demoed | Niche | Early (speculative) | Experimental consolidation | Cognee, Zep |
 | **Supermemory** *(new, Nov 2026)* | ~$2.6–3M seed (Susa, Browder, SF1.vc) | Knowledge graph over unstructured data | demoed-brittle | Universal memory API for apps | Developer apps (inferred) | Single memory API ingesting docs + chats into a graph | Mem0, Zep |
 | **Hindsight (Vectorize)** *(new, Nov 2026)* | Vectorize | Agent memory + open benchmark | demoed-brittle | Benchmark-transparent memory | Early (inferred) | Publishes the open Agent Memory Benchmark (AMB) critique/suite | Mem0, Zep, Letta |
+| **Microsoft Foundry Agent Service Memory** *(new, Dec 2026)* | Microsoft | Managed extraction (user, session, procedural) | demoed-brittle (public preview) | Azure / MS Agent Framework agents | Azure enterprise (official) | `FoundryMemoryProvider` in MAF: retrieve before run, async extraction after; hosted-agent memory snapshots (preview, Nov 2026) | AWS AgentCore Memory, Google Memory Bank |
+| **Graphon Labs** *(new, Dec 2026)* | ~$43M ($35M Series A, RRE, Nov 2026) | Multimodal persistent memory infrastructure | demoed-brittle | Memory across documents, video, audio, conversations | Early (inferred) | Cross-modal memory that links entities across media types | Mem0, Zep, Supermemory |
 
-That is well past ten distinct players, and the category is still forming — new
-entrants appear monthly (the November 2026 update adds Supermemory and Hindsight;
-we found no acquisition of, or new priced round for, an independent memory vendor
-since the snapshot). The structure is instructive: **the model vendors and clouds
+That is well past ten distinct players, and the category is still forming. New
+entrants appear monthly: the November 2026 update added Supermemory and Hindsight, and
+the December update adds Microsoft's Foundry memory and Graphon Labs. Graphon's $35M
+Series A (November 2026) is the first sizable priced round for an independent memory
+vendor since the snapshot, and it went to a newcomer. We found no new round for Mem0,
+Zep, Letta, Supermemory or Cognee, and no acquisitions. The structure is instructive: **the model vendors and clouds
 are building managed memory into their platforms (Anthropic, OpenAI, Google Vertex,
 AWS AgentCore), which will pressure the independents exactly as vendor SDKs pressured
 orchestration frameworks** — except the AWS/Mem0 partnership shows the alternative
@@ -471,7 +538,8 @@ stack:
   affects all future sessions (memory poisoning), and stored memories can leak across
   users if isolation is weak. Memory that persists across sessions makes the blast
   radius of a single compromise much larger — a security consideration that memory
-  vendors are only beginning to address.
+  vendors are only beginning to address. (A dedicated benchmark, MemoryDojo,
+  November 2026, found all five memory systems it tested susceptible to poisoning.)
 - **Memory ↔ Identity (§13).** Per-user memory isolation is an identity/authorization
   problem: memories must be scoped to the right principal, and a multi-tenant memory
   system that leaks memories across tenants is a serious breach.
@@ -700,7 +768,9 @@ A final clarifying distinction, because these three are routinely conflated:
   took memory profiles GA, AWS added episodic memory, Anthropic added memory stores in
   self-hosted sandboxes, and OpenAI opened memory to free ChatGPT users. The
   independents answered with new algorithms (Mem0 v2) and repositioning (Zep as a
-  "context engineering platform") rather than new funding.*
+  "context engineering platform") rather than new funding.* — *Dec 2026: Microsoft is now
+  visibly in the race (Foundry memory, public preview, wired into MAF). Google's ADK ships
+  a built-in memory service, and AWS raised AgentCore retention to ten years.*
 - **Temporal/graph memory becomes the default for demanding use cases** *(inferred;
   medium-high confidence).* The recall advantages on temporal and relational queries
   are real enough that hybrid vector+graph is the emerging "serious" default, with pure
@@ -717,7 +787,9 @@ A final clarifying distinction, because these three are routinely conflated:
   *Nov 2026: partly confirmed, faster than forecast. Offline consolidation reached
   vendor research preview (Anthropic Dreams, May 2026; OpenAI's rebuilt ChatGPT memory,
   June 2026), and TTL expiry is a documented managed feature (Google Memory Bank).
-  Importance-weighted forgetting with a published evaluation has not shipped.*
+  Importance-weighted forgetting with a published evaluation has not shipped.* — *Dec
+  2026: unchanged in substance. AgentCore added TTL on long-term records (October), which
+  is more crude expiry, not importance-weighted forgetting.*
 - **A memory interoperability standard emerges** *(speculative; low-medium
   confidence).* As agents move between frameworks and vendors, portable memory (export/
   import your agent's memory) becomes desirable; nothing has won yet, and the vendors
@@ -729,7 +801,10 @@ A final clarifying distinction, because these three are routinely conflated:
   paralleling how prompt injection drove the guardrails category (§12). — *Nov 2026:
   early signs. Google's Memory Bank docs carry an explicit memory-poisoning warning,
   and research on provenance watermarking for memory (e.g. MemMark, arXiv 2605.25002)
-  appeared. No dedicated commercial product category exists yet.*
+  appeared. No dedicated commercial product category exists yet.* — *Dec 2026: the
+  research side firmed up. MemoryDojo (arXiv 2611.09721) is a poisoning benchmark across
+  five memory systems, all of which proved susceptible. There is still no commercial
+  category.*
 - **New (Nov 2026): memory evaluation moves from recall Q&A to action and tenure**
   *(inferred; medium-high confidence).* With LoCoMo and LongMemEval saturated and
   LoCoMo's answer key under audit, expect 2027 vendor claims to cite BEAM-scale and
@@ -739,7 +814,9 @@ A final clarifying distinction, because these three are routinely conflated:
   feature** *(speculative; medium confidence).* After Anthropic's and OpenAI's
   previews, Google and AWS are likely to ship scheduled offline consolidation for
   their managed memory services in 2027. The differentiator will be auditability of
-  what consolidation changed or dropped.
+  what consolidation changed or dropped. — *Dec 2026: precursors only. Memory Bank can now
+  trigger generation on idle time, and AgentCore maintains a rolling per-session summary
+  record (reported). Neither is a scheduled re-organization of the whole store.*
 
 ---
 
@@ -943,7 +1020,7 @@ Memory, in the end, is where agents stop being stateless responders and start be
 accountable entities that accumulate a relationship with their users and their work — which is why,
 despite its immaturity, it is one of the most consequential layers to get right.
 
-*Word count target: 7,000. This section: ~8,800 after the November 2026 update (approximate, via `wc`).*
+*Word count target: 7,000. This section: ~9,700 after the December 2026 update (approximate, via `wc`).*
 
 ## Sources (November 2026 update)
 
@@ -965,3 +1042,21 @@ despite its immaturity, it is one of the most consequential layers to get right.
 - https://pypi.org/project/letta/ ; https://pypi.org/project/cognee/ ; https://pypi.org/project/langmem/ ; https://pypi.org/project/deepagents/
 - https://supermemory.ai/blog/supermemory-raises-3-million-and-building-the-best-memory-engine-for-llms
 - https://techcrunch.com/2025/10/06/a-19-year-old-nabs-backing-from-google-execs-for-his-ai-memory-startup-supermemory/
+
+## Sources (December 2026 update)
+
+- https://thenextweb.com/news/graphon-labs-35m-series-a-ai-agent-memory
+- https://www.vcpost.com/articles/130927/20261113/graphon-labs-raises-35-million-series-led-rre-ventures-build-persistent-memory-ai-agents.htm
+- https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-bedrock-agentcore-memory-10-year-retention/
+- https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/release-notes.html
+- https://dev.to/sascha-ms/give-your-ai-support-agent-a-one-line-memory-of-past-conversations-4n02 (AgentCore FULL_SESSION summary record)
+- https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/
+- https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/
+- https://azure.microsoft.com/en-us/blog/microsoft-foundry-scale-innovation-on-a-modular-interoperable-and-secure-agent-stack/
+- https://github.com/google/adk-python/releases (ADK Python 2.15.0)
+- https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes
+- https://platform.claude.com/docs/en/release-notes/overview (self-hosted Managed Agents, Nov 12; Bedrock, Dec 1)
+- https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/
+- https://www.infoq.com/news/2026/12/aws-context-ga/
+- https://arxiv.org/abs/2611.09721 (MemoryDojo)
+- https://arxiv.org/pdf/2609.24971 (DolphinBench)

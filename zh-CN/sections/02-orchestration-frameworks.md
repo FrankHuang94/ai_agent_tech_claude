@@ -2,7 +2,7 @@
 
 > **说明：** 本文为英文原文 [`sections/02-orchestration-frameworks.md`](../../sections/02-orchestration-frameworks.md) 的简体中文参考译文，仅供参考；如有出入，以英文原文为准。
 
-*控制平面。循环如何组织、状态存放在哪里，以及谁赢得了框架之战。目标篇幅：7,000 词。快照日期 2026 年 7 月 22 日；内容更新至 2026 年 11 月。*
+*控制平面。循环如何组织、状态存放在哪里，以及谁赢得了框架之战。目标篇幅：7,000 词。快照日期 2026 年 7 月 22 日；内容更新至 2026 年 12 月上旬。*
 
 ---
 
@@ -18,6 +18,39 @@
 其余一切——记忆后端、检索、评估钩子、部署——要么是这四件事的插件，要么是框架厂商另外售卖的独立产品（LangChain 售卖用于评估的 LangSmith；那是另一层，在 §11 中讨论）。
 
 这一层之所以比大多数层更快地**商品化**，原因在于智能体循环确实很容易被拙劣地实现，而要实现得好也只是中等难度。一名称职的工程师用五十行代码就能写出一个可用的 ReAct 循环。框架真正的价值在于那*困难的 20%*：跨故障的持久状态、流式输出、人在回路中断、用于调试的确定性重放、多智能体组合，以及生产级可观测性。2023 年时，这困难的 20% 是一道真正的护城河。到 2026 年，它已是被充分理解的工程问题——这正是该类别获得 **7.5/10 成熟度**评分的原因，也是竞争问题从"哪个框架能做到这一点？"转向"我愿意被锁定在哪个框架的抽象之中？"的原因。
+
+---
+
+## 2026 年 11 月以来的变化（2026 年 12 月更新）
+
+本月的主线是**资金与分发，而非新的抽象**。LangChain 把传闻中的 C 轮变成了正式宣布的一轮：融资 3 亿美元，估值 30 亿美元。这让领先的独立框架有了在运行时和治理上竞争的资本。与此同时，托管运行时开始**走向客户已经运行的任何地方**。Anthropic 现在提供可自托管的 Managed Agents，也可在 Amazon Bedrock 上运行。AWS 把 AgentCore 脚手架改为基于开源的 Strands 脚手架，并托管由 OpenAI 驱动的托管智能体。Microsoft 则利用 Ignite 加固 Foundry 托管智能体的生产能力，而非改动 Agent Framework 本身。截至撰写时（12 月 3 日），AWS re:Invent 仍在进行中。
+
+- **2026 年 11 月 13 日：LangChain 完成 3 亿美元 C 轮融资，估值 30 亿美元**，由 CapitalG 领投，GIC 和 DFJ Growth 参投，累计融资约 4.6 亿美元。这证实了下文 9 月的二级市场报道。*（official，
+  [新闻稿（经 Yahoo Finance）](https://finance.yahoo.com/technology/ai/articles/langchain-raises-300m-enable-every-155300515.html)；
+  [The Next Web](https://thenextweb.com/news/langchain-300m-series-c-3bn-valuation-capitalg-langsmith)）*
+- **2026 年 11 月 19 日：LangSmith Tool Gateway** 进入公开测试。它是一个托管的控制点，管理智能体可以调用哪些工具以及这些调用如何被记录，并可与 MCP 客户端配合使用，包括 Deep Agents、LangChain 托管的 Managed Deep Agents、Claude Code 和 Cursor。*（inferred，[Unite.AI](https://www.unite.ai/langchain-launches-langsmith-tool-gateway-to-govern-agent-tool-calls/)）*
+- **2026 年 11 月 11 日：AgentCore 脚手架迁移到开源的 Strands 脚手架上**（Apache 2.0）。它增加了托管默认设置（如推荐模型和提示缓存）、更多内置工具，以及可允许或拒绝工具调用的确定性生命周期钩子。托管脚手架本身已于 2026 年 6 月 17 日 GA，我们的 11 月更新遗漏了这一点。
+  *（official，[AWS ML 博客](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-harness-adds-strands-harness-defaults-built-in-tools-and-lifecycle-hooks/)；
+  [AWS What's New](https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-harness-generally-available)）*
+- **2026 年 9 月 29 日（遗漏）：Amazon Bedrock Managed Agents（powered by OpenAI）** 在美国三个区域进入公开预览。它在客户的 AWS 账户内、以 IAM 身份运行基于定制版 OpenAI Agents API 的智能体。*（预览状态为 official，
+  [AWS 文档](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-quotas-limitations.html)。
+  日期为 inferred，[InsideAI](https://insideai.news/news/agentic-ai/aws-bedrock-managed-agents-openai/13627/)。）*
+- **2026 年 11 月 12 日：可自托管的 Claude Managed Agents。** 智能体、会话和会话历史都保留在客户自己的基础设施上，模型调用发往客户选择的提供方。需通过 Anthropic 的客户团队开通。**12 月 1 日：Managed Agents 登陆 Amazon Bedrock**（测试版），由 AWS 负责运维和计费。*（official，
+  [发布说明](https://platform.claude.com/docs/en/release-notes/overview)；
+  [Anthropic](https://claude.com/resources/articles/self-hosted-claude-managed-agents)）*
+- **2026 年 11 月 17–20 日：Microsoft Ignite。** Foundry 托管智能体（自 7 月 9 日起 GA）新增 GA 的出站网络控制、共享子网 IP 和可配置的空闲超时。长时运行的弹性执行已 GA，记忆快照（memory snapshots）处于预览阶段，部署到客户自有 AKS 的功能预计 12 月初进入预览。A2A 工具和外部智能体注册已 GA。*（official，[Foundry 博客](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/)；
+  [托管智能体](https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/)）*
+  Ignite 汇总文章还报道 **MAF 的 Durable Task 扩展**已 GA（持久、可恢复的 C#/Python 智能体与工作流）。*（inferred，
+  [Foundry Ignite 回顾](https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/)）*
+- **2026 年 11 月 19 日：Google ADK Python 2.15.0** 新增内置的 SQLite 记忆服务，在 Agent Runtime 上自动配置会话与记忆服务，并按用户或会话隔离沙箱。它还从 ADK Web 中移除了 Visual Agent Builder。*（official，
+  [GitHub releases](https://github.com/google/adk-python/releases)）*
+- **2026 年 11 月 17 日：OpenAI Agents SDK 0.25.0（据报道）。** 该 SDK 仍处于 1.0 之前，这次次版本升级再次引入破坏性变更：移除了测试版的 Runloop 沙箱提供方，并改变了运行上下文的检查点方式。*（inferred，
+  [changelog 镜像](https://www.gradually.ai/en/changelogs/openai-agents-sdk/)）*
+- **2026 年 12 月 1–3 日：AWS re:Invent（进行中）。** AWS 的新闻简报称已有数万家客户在使用 Bedrock AgentCore。主题演讲材料展示了 AgentCore Policy 对经 AgentCore Gateway 路由的每一次工具调用进行检查。我们将把最终的发布清单留作 1 月的条目。*（inferred，
+  [About Amazon](https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates)；
+  [主题演讲文字稿](https://singjupost.com/aws-reinvent-2026-developer-keynote-transcript/)）*
+- **2026 年 4 月 9 日（遗漏）：Mastra 完成 2,200 万美元 A 轮融资**，由 Spark Capital 领投（累计 3,500 万美元），因此它并非我们表格中所写的种子轮阶段。*（official，
+  [Mastra](https://mastra.ai/blog/series-a)）* 同样，Pydantic 最近一轮是 2024 年 10 月的 A 轮，而不是我们融资图中显示的种子轮。*（inferred）*
 
 ---
 
@@ -49,7 +82,7 @@
   *（official，[PyPI langchain](https://pypi.org/project/langchain/)，
   [PyPI deepagents](https://pypi.org/project/deepagents/)，
   [LangSmith Deployment](https://www.langchain.com/langsmith/deployment)）*
-- **2026 年 9 月：有报道称 LangChain 完成约 30 亿美元估值的 C 轮融资，但未经官方宣布。** 唯一来源是 Forge Global 基于申报文件得出的数字。除 2025 年 10 月的 B 轮之外，LangChain 未宣布任何融资。*（speculative（推测））*
+- **2026 年 9 月：有报道称 LangChain 完成约 30 亿美元估值的 C 轮融资，但未经官方宣布。** 唯一来源是 Forge Global 基于申报文件得出的数字。除 2025 年 10 月的 B 轮之外，LangChain 未宣布任何融资。*（speculative（推测））*——*2026 年 12 月：已证实。LangChain 于 11 月 13 日宣布完成 3 亿美元 C 轮融资，估值 30 亿美元。*
 - **2026 年 10 月 9 日：Claude Managed Agents 增加"dynamic workflows"**（测试版）。智能体编写一个程序，分阶段把工作分发给多个智能体，由服务器在后台运行。由模型编写的编排已成为一种托管原语。
   *（official，[Claude 发布说明](https://platform.claude.com/docs/en/release-notes/overview)）*
 - **2026 年 10 月 15 日：OpenAI Agents SDK 0.24.0**（Python；TS 0.21 于 10 月 20 日发布）。它仍处于 1.0 之前，其 `RunState` 模式变更会破坏已保存的运行。*（official，
@@ -194,7 +227,7 @@ flowchart TD
 
 ![独立框架融资情况](../../assets/charts/02_framework_funding.png)
 
-在融资方面，LangChain 是独立框架中明确的商业领跑者——2025 年 10 月完成 1.25 亿美元 B 轮融资，估值 12.5 亿美元（由 IVP 领投，Sequoia、Benchmark、CapitalG、ServiceNow Ventures、Workday Ventures 等参投），累计融资约 2.6 亿美元。（一个归于 2026 年 9 月、约 30 亿美元估值的"C 轮"说法通过二级市场数据流传，但未经宣布——*speculative*。）CrewAI（已披露约 1,800 万美元，最近一轮为 2024 年 10 月）和 LlamaIndex（2,750 万美元，Norwest 领投的 A 轮，2025 年 3 月）远远落后——2026 年 11 月的更新更正了快照中二者偏高的数字。厂商框架没有出现在图中，因为它们由内部资金支持，作为战略性亏本引流产品来拉动模型消耗——这本身就是这一层最重要的竞争动态：**随模型一起提供的框架是免费的，并且"足够好"，因此独立框架必须明显更好才能证明自身存在的价值。**
+在融资方面，LangChain 是独立框架中明确的商业领跑者。继 2025 年 10 月完成 1.25 亿美元 B 轮融资、估值 12.5 亿美元（由 IVP 领投，Sequoia、Benchmark、CapitalG、ServiceNow Ventures、Workday Ventures 等参投）之后，它于 **2026 年 11 月 13 日完成 3 亿美元 C 轮融资，估值 30 亿美元**，由 CapitalG 领投，GIC 和 DFJ Growth 参投，累计融资约 4.6 亿美元 *（official）*。Mastra 是融资第二多的独立框架，累计 3,500 万美元，其中包括 2026 年 4 月由 Spark 领投的 2,200 万美元 A 轮。CrewAI（已披露约 1,800 万美元，最近一轮为 2024 年 10 月）和 LlamaIndex（2,750 万美元，Norwest 领投的 A 轮，2025 年 3 月）远远落后；2026 年 11 月的更新已更正了快照中二者偏高的数字。厂商框架没有出现在图中，因为它们由内部资金支持，作为战略性亏本引流产品来拉动模型消耗——这本身就是这一层最重要的竞争动态：**随模型一起提供的框架是免费的，并且"足够好"，因此独立框架必须明显更好才能证明自身存在的价值。**
 
 ### 竞争对比表 — 编排框架
 
@@ -203,24 +236,24 @@ flowchart TD
 
 | 框架 | 所有者 / 支持方 | 执行模型 | 成熟度 | 状态方案 | 知名采用者（置信度） | 差异化优势 | 主要竞争对手 |
 |---|---|---|---|---|---|---|---|
-| **LangGraph** | LangChain, Inc.（2.6 亿美元，B 轮） | 图 / 循环 | shipped-reliable | 带检查点的图状态 | Uber、LinkedIn、Klarna、Replit、Elastic（official/inferred） | 持久的检查点图；最深厚的生产工具链（LangSmith；LangSmith Deployment 运行时，BYOC）。截至 2026 年 11 月为 v1.2.x | MS Agent Framework、厂商 SDK |
+| **LangGraph** | LangChain, Inc.（约 4.6 亿美元；2026 年 11 月 3 亿美元 C 轮，估值 30 亿美元） | 图 / 循环 | shipped-reliable | 带检查点的图状态 | Uber、LinkedIn、Klarna、Replit、Elastic（official/inferred） | 持久的检查点图；最深厚的生产工具链（LangSmith；LangSmith Deployment 运行时，BYOC；Tool Gateway 测试版，2026 年 11 月）。截至 2026 年 11 月为 v1.2.x | MS Agent Framework、厂商 SDK |
 | **LangChain（核心）** | LangChain, Inc. | 线性链 | shipped-reliable | 内存 / 可插拔 | 在原型中无处不在（inferred） | 最大的生态系统，700+ 集成；v1.4（2026 年 9 月） | LlamaIndex、厂商 SDK |
-| **Deep Agents** *（新增，2026 年 11 月）* | LangChain, Inc. | 基于 LangGraph 的自主脚手架 | demoed-brittle | 文件系统 + 检查点图 | LangChain 用户（official） | 开箱即用的脚手架：文件系统、子智能体、skills、长期记忆（v0.7.x，1.0 之前） | Claude Agent SDK、OpenAI Agents SDK |
+| **Deep Agents** *（新增，2026 年 11 月）* | LangChain, Inc. | 基于 LangGraph 的自主脚手架 | demoed-brittle | 文件系统 + 检查点图 | LangChain 用户（official） | 开箱即用的脚手架：文件系统、子智能体、skills、长期记忆（v0.7.x，1.0 之前）；在 LangSmith 中以 Managed Deep Agents 形式托管（inferred） | Claude Agent SDK、OpenAI Agents SDK |
 | **CrewAI** | CrewAI, Inc.（已披露约 1,800 万美元，A 轮，Insight；2026 年 11 月更正） | 基于角色的顺序式 + 层级式 | shipped-reliable | 外部化的 crew/会话状态 | 声称有约财富 500 强试点（inferred） | 角色/团队隐喻；最快做出可运行的多智能体演示；AMP 企业平台 | MS Agent Framework、LangGraph |
 | **AutoGen** *（2026 年 10 月归档）* | Microsoft Research → 被 MS Agent Framework 取代 | 对话式 / 涌现式 | shipped-reliable（已停止维护） | 消息日志 | 研究 + MS 生态（official） | 仓库已归档；无缺陷/安全修复；迁移至 MAF | CrewAI、MS Agent Framework |
-| **Microsoft Agent Framework** | Microsoft（2026 年 4 月 GA；2026 年 10 月 v1.24） | 图 + 工作流 | shipped-reliable | 持久检查点 | Azure 企业客户群（official） | AutoGen 与 Semantic Kernel 合并；C#/Python/Java；Azure 原生、持久；Agent Harness GA（2026 年 7 月，inferred） | LangGraph、Google ADK |
+| **Microsoft Agent Framework** | Microsoft（2026 年 4 月 GA；2026 年 10 月 v1.24） | 图 + 工作流 | shipped-reliable | 持久检查点 | Azure 企业客户群（official） | AutoGen 与 Semantic Kernel 合并；C#/Python/Java；Azure 原生、持久；Agent Harness GA（2026 年 7 月，inferred）；Durable Task 扩展 GA（Ignite，2026 年 11 月，inferred）；运行于 Foundry 托管智能体（2026 年 7 月 GA） | LangGraph、Google ADK |
 | **LlamaIndex（+ Workflows）** | LlamaIndex, Inc.（2,750 万美元，A 轮；2026 年 11 月更正） | 事件驱动工作流 | shipped-reliable | 事件/上下文存储 | 文档密集型企业（inferred） | 数据/RAG 优先；智能体化文档工作流 | LangChain、向量数据库技术栈 |
-| **OpenAI Agents SDK** | OpenAI（v0.24，2026 年 10 月） | 自主循环 + 移交（handoffs） | shipped-reliable | 托管会话 | OpenAI 平台用户（official） | 随模型一起提供；内置追踪；原生沙箱 + 模型原生脚手架（2026 年 4 月） | Claude Agent SDK、LangGraph |
-| **Claude Agent SDK**（+ Managed Agents） | Anthropic | 自主循环 + 子智能体 | shipped-reliable（SDK）；demoed-brittle（Managed Agents 测试版） | 托管会话 | 为 Claude Code 提供支撑（official） | 经 Claude Code 实战检验；强大的工具使用 + MCP；托管的 Managed Agents，支持动态多智能体工作流（2026 年 10 月） | OpenAI SDK、LangGraph |
-| **Google ADK（Agent Dev Kit）** | Google（约 1.7 万星标；2026 年 10 月 v2.13） | 图 / 工作流（2.0 Workflow 引擎，2026 年 5 月） | shipped-reliable | 会话 + 状态存储；可从检查点恢复的 HITL | Google Cloud / Gemini 用户（official） | 代码优先、模型无关；Gemini Enterprise Agent Platform（原 Vertex），原生支持 A2A | MS Agent Framework、LangGraph |
-| **Pydantic AI** | Pydantic（约 1,700 万美元） | 类型化智能体 + 图 | shipped-reliable | 类型化状态 / 图 | 注重类型安全的 Python 团队（inferred） | 类型安全、校验；V2（2026 年 6 月）可组合"capabilities" + 脚手架包 | LangGraph、LlamaIndex |
+| **OpenAI Agents SDK** | OpenAI（据报道 2026 年 11 月为 v0.25；仍处于 1.0 之前） | 自主循环 + 移交（handoffs） | shipped-reliable | 托管会话 | OpenAI 平台用户（official） | 随模型一起提供；内置追踪；原生沙箱 + 模型原生脚手架（2026 年 4 月）；在 AWS 上以 Bedrock Managed Agents 形式托管（预览，2026 年 9 月） | Claude Agent SDK、LangGraph |
+| **Claude Agent SDK**（+ Managed Agents） | Anthropic | 自主循环 + 子智能体 | shipped-reliable（SDK）；demoed-brittle（Managed Agents 测试版） | 托管会话 | 为 Claude Code 提供支撑（official） | 经 Claude Code 实战检验；强大的工具使用 + MCP；托管的 Managed Agents，支持动态多智能体工作流（2026 年 10 月），现也可自托管（2026 年 11 月）并在 Amazon Bedrock 上运行（测试版，2026 年 12 月） | OpenAI SDK、LangGraph |
+| **Google ADK（Agent Dev Kit）** | Google（约 1.7 万星标；2026 年 11 月 v2.15） | 图 / 工作流（2.0 Workflow 引擎，2026 年 5 月） | shipped-reliable | 会话 + 状态存储；可从检查点恢复的 HITL | Google Cloud / Gemini 用户（official） | 代码优先、模型无关；Gemini Enterprise Agent Platform（原 Vertex），原生支持 A2A；内置 SQLite 记忆服务（2.15） | MS Agent Framework、LangGraph |
+| **Pydantic AI** | Pydantic（约 1,700 万美元；2024 年 10 月 Sequoia 领投的 A 轮） | 类型化智能体 + 图 | shipped-reliable | 类型化状态 / 图 | 注重类型安全的 Python 团队（inferred） | 类型安全、校验；V2（2026 年 6 月）可组合"capabilities" + 脚手架包 | LangGraph、LlamaIndex |
 | **Semantic Kernel** | Microsoft（正并入 MAF） | 插件/规划器 | shipped-reliable | Kernel 上下文 | .NET 企业（official） | 企业级 .NET 传承；正被统一进 MAF | MS Agent Framework |
 | **Haystack（deepset）** | deepset | 管道/图 | shipped-reliable | 管道状态 | 搜索/RAG 企业（inferred） | 成熟的 NLP/RAG 管道、智能体工作流；Haystack 3.0（2026 年 7 月） | LlamaIndex、LangChain |
 | **Swarms / OpenClaw 及其他开源项目** | 社区 | 多样 | demoed-brittle | 多样 | 爱好者 / 早期（inferred） | 轻量、最少抽象的智能体群 | CrewAI、AutoGen |
 | **DSPy** | Stanford / 社区 | 编译式程序 | demoed-brittle→reliable | 程序状态 | 研究型 + 注重优化的团队（inferred） | 优化提示/程序，而非手工调优 | LangChain、Pydantic AI |
-| **AWS Strands / Bedrock Agents** | Amazon | 托管图 | shipped-reliable | 托管 | AWS 企业客户群（official） | 与 AWS 深度集成；托管运行时（Strands v1.63，2026 年 10 月） | Google ADK、MS Agent Framework |
+| **AWS Strands / Bedrock Agents** | Amazon | 托管图 | shipped-reliable | 托管 | AWS 企业客户群（official） | 与 AWS 深度集成；托管运行时（Strands v1.63，2026 年 10 月）；AgentCore 脚手架（2026 年 6 月 GA）基于开源 Strands 脚手架重建，带生命周期钩子（2026 年 11 月） | Google ADK、MS Agent Framework |
 | **Agno** *（新增，2026 年 11 月）* | Agno（原 Phidata） | 轻量智能体 + 工作流 | shipped-reliable | 可插拔的数据库支撑会话 | Python 初创公司（inferred） | 最少抽象、快速的多模态智能体；3.0（2026 年 8 月） | Pydantic AI、CrewAI |
-| **Mastra** *（新增，2026 年 11 月）* | Mastra（种子轮） | TS 工作流 + 智能体 | shipped-reliable | 工作流快照 + 记忆 | TypeScript 产品团队（inferred） | TS 原生的完整编排；2026 年 1 月发布 1.0 | Vercel AI SDK、LangGraph.js |
+| **Mastra** *（新增，2026 年 11 月）* | Mastra（3,500 万美元；2026 年 4 月 Spark 领投的 2,200 万美元 A 轮；2026 年 12 月更正） | TS 工作流 + 智能体 | shipped-reliable | 工作流快照 + 记忆 | TypeScript 产品团队（inferred） | TS 原生的完整编排；2026 年 1 月发布 1.0 | Vercel AI SDK、LangGraph.js |
 
 以上共十八行（十七个仍活跃的参与者加上已归档的 AutoGen），远超 10 个条目的下限。该类别还能容纳更多：Griptape、SmolAgents、Motia 等各自都有真实的细分市场。这种密度本身就是一个成熟度信号：密集、重叠的竞争，正是一个正在商品化的层的样子。
 
@@ -289,12 +322,12 @@ flowchart TD
 
 ## 路线图与展望（附置信度标签）
 
-- **厂商 SDK 持续蚕食低端市场** *（official 发展轨迹；高置信度）。* OpenAI、Anthropic 和 Google 将继续发布与其模型捆绑、能力强且免费的智能体 SDK。基础的单智能体循环已是一个已解决、白送的功能。独立框架要生存，就得支持多模型、更持久，或具备更好的可观测性埋点。——*2026 年 11 月：已证实且正在加速。OpenAI 增加了沙箱和脚手架（4 月），Google 发布了 ADK 2.0（5 月），Anthropic 则凭借托管的 Managed Agents 和 dynamic workflows 更上一层（4 月–10 月）。*
+- **厂商 SDK 持续蚕食低端市场** *（official 发展轨迹；高置信度）。* OpenAI、Anthropic 和 Google 将继续发布与其模型捆绑、能力强且免费的智能体 SDK。基础的单智能体循环已是一个已解决、白送的功能。独立框架要生存，就得支持多模型、更持久，或具备更好的可观测性埋点。——*2026 年 11 月：已证实且正在加速。OpenAI 增加了沙箱和脚手架（4 月），Google 发布了 ADK 2.0（5 月），Anthropic 则凭借托管的 Managed Agents 和 dynamic workflows 更上一层（4 月–10 月）。*——*2026 年 12 月：厂商运行时现在也被部署到其他云和客户数据中心（可自托管及在 Bedrock 上托管的 Claude Managed Agents；由 OpenAI 驱动的 Bedrock Managed Agents）。*
 - **持久性/检查点成为普遍标配** *（inferred；高置信度）。* 到 2026 年底，每个严肃的框架都将汇聚到带检查点、可恢复、支持人在回路的状态——MAF 的 1.0 已经做到，LangGraph 是开创者，厂商 SDK 正在增加。——*2026 年 11 月：基本证实。ADK 2.0 增加了可从检查点恢复的 HITL 关卡，Anthropic 发布了服务器端线程。OpenAI 的 SDK 会持久化 RunState，但在 1.0 之前其模式仍不稳定。*
 - **出现智能体定义可移植性标准** *（speculative；中等置信度）。* 来自厌倦锁定的企业的压力，加上 MCP/A2A 的先例，使得某种声明式智能体规范标准在 2027 年出现成为可能。目前尚无明确胜出者。——*2026 年 11 月：尚未出现。Oracle 的 Open Agent Spec 是唯一值得一提的框架无关提案。AAIF 标准化的是边缘（AGENTS.md、Agent Skills、A2A），而非智能体的内部。*
-- **独立框架的整合** *（speculative；中等置信度）。* 随着厂商 SDK 将核心商品化，预计独立框架之间将出现收购与合并；LangChain 的商业领先地位（LangSmith 收入）使其成为最持久的独立框架。CrewAI 和 LlamaIndex 分别在多智能体易用性和数据/RAG 上实现差异化。——*2026 年 11 月：部分应验。迄今为止的整合发生在 Microsoft 内部，AutoGen 被归档并入 MAF。尚无独立框架被收购，我们也未发现 CrewAI 或 LlamaIndex 在 2026 年有新的融资轮。*
-- **新增（2026 年 11 月）：由模型编写的编排成为托管原语** *（inferred；中等置信度）。* Anthropic 的 dynamic workflows（2026 年 10 月）让智能体编写自己的多智能体程序并在服务器端运行。预计 OpenAI 和 Google 将在大约两个季度内推出同类功能。这模糊了"开发者驱动的图"这一共识，因为图是由模型在运行时编写并被持久执行的。
-- **新增（2026 年 11 月）：框架发布节奏成为企业的负担** *（inferred；中等置信度）。* 每周一次的次版本发布（MAF 七个月内从 1.0→1.24；ADK 五个月内从 2.0→2.13），以及带有破坏性状态模式变更的 1.0 之前厂商 SDK，将在 2027 年推动企业转向托管运行时，或要求框架厂商提供类似 LTS 的支持承诺。
+- **独立框架的整合** *（speculative；中等置信度）。* 随着厂商 SDK 将核心商品化，预计独立框架之间将出现收购与合并；LangChain 的商业领先地位（LangSmith 收入）使其成为最持久的独立框架。CrewAI 和 LlamaIndex 分别在多智能体易用性和数据/RAG 上实现差异化。——*2026 年 11 月：部分应验。迄今为止的整合发生在 Microsoft 内部，AutoGen 被归档并入 MAF。尚无独立框架被收购，我们也未发现 CrewAI 或 LlamaIndex 在 2026 年有新的融资轮。*——*2026 年 12 月：资本在集中，而非整合。LangChain 以 30 亿美元估值融资 3 亿美元（11 月），Mastra 此前已低调完成 2,200 万美元 A 轮（4 月），仍没有独立框架被收购。*
+- **新增（2026 年 11 月）：由模型编写的编排成为托管原语** *（inferred；中等置信度）。* Anthropic 的 dynamic workflows（2026 年 10 月）让智能体编写自己的多智能体程序并在服务器端运行。预计 OpenAI 和 Google 将在大约两个季度内推出同类功能。这模糊了"开发者驱动的图"这一共识，因为图是由模型在运行时编写并被持久执行的。——*2026 年 12 月：OpenAI 和 Google 尚无同类功能。本月的运行时新闻关注的是部署位置和治理钩子（Strands 生命周期钩子、LangSmith Tool Gateway），而非由模型编写的工作流。*
+- **新增（2026 年 11 月）：框架发布节奏成为企业的负担** *（inferred；中等置信度）。* 每周一次的次版本发布（MAF 七个月内从 1.0→1.24；ADK 五个月内从 2.0→2.13），以及带有破坏性状态模式变更的 1.0 之前厂商 SDK，将在 2027 年推动企业转向托管运行时，或要求框架厂商提供类似 LTS 的支持承诺。——*2026 年 12 月：趋势延续。ADK 已到 2.15（11 月 19 日），据报道 OpenAI Agents SDK 0.25 再次破坏了带检查点的运行上下文。本可吸收这种变动的托管运行时，已可部署到客户边界之内。*
 
 ---
 
@@ -326,8 +359,8 @@ flowchart TD
 框架在 notebook 中被演示；它们在基础设施上被*部署*，而部署方面才是一个真实却讨论不足的差异化因素。一个长时运行、可中断、带检查点的智能体，并不是无状态的请求处理器——它更接近一个持久工作流（Temporal/Step-Functions 意义上的），要运行好它，需要原始开源库所不提供的运行时支持。
 
 - **LangSmith Deployment**（原 LangGraph Platform，2025 年 10 月更名；LangChain 的商业部署运行时，现也提供自带云版本）之所以存在，恰恰是因为自托管持久的、人在回路的、水平扩展的图并非易事：你需要一个持久化后端、一个用于恢复暂停运行的任务队列、流式基础设施，以及一套控制 API。这个托管运行时——而非开源库——与 LangSmith 一起构成了 LangChain 商业护城河的很大一部分。
-- **Microsoft** 在 **Azure AI Foundry Agent Service**（现已包含 Foundry 托管智能体）上运行智能体，为 MS Agent Framework 提供了托管的、有 SLA 保障的托管方案，这是一项真正的企业优势：同样的持久执行保证，但由 Azure 运营。
-- **模型厂商**提供托管的智能体运行时（OpenAI 的平台；Google 的 Agent Runtime——原 Vertex Agent Engine，2026 年 4 月在 Gemini Enterprise Agent Platform 旗下更名；以及 Anthropic 的 Claude Managed Agents，自 2026 年 4 月起公开测试），在*自家*模型附近运行*自家* SDK 的智能体——低延迟、统一计费，但锁定程度最高。
+- **Microsoft** 在 **Azure AI Foundry Agent Service**（现已包含 Foundry 托管智能体，自 2026 年 7 月起 GA；2026 年 11 月的 Ignite 增加了 GA 的出站控制和空闲超时，以及部署到客户自有 AKS 的选项）上运行智能体，为 MS Agent Framework 提供了托管的、有 SLA 保障的托管方案，这是一项真正的企业优势：同样的持久执行保证，但由 Azure 运营。
+- **模型厂商**提供托管的智能体运行时（OpenAI 的平台；Google 的 Agent Runtime——原 Vertex Agent Engine，2026 年 4 月在 Gemini Enterprise Agent Platform 旗下更名；以及 Anthropic 的 Claude Managed Agents，自 2026 年 4 月起公开测试），在*自家*模型附近运行*自家* SDK 的智能体——低延迟、统一计费，但锁定程度最高。*2026 年 12 月：*这种锁定在"在哪里运行"这一维度上正在松动，但在"用谁的模型"这一维度上没有。Claude Managed Agents 现在可以自托管（11 月），也可在 Amazon Bedrock 上运行（测试版，12 月）。由 OpenAI 驱动的托管智能体以 Bedrock Managed Agents 的形式在客户的 AWS 账户内运行（自 9 月起预览）。AWS 自己的 AgentCore 脚手架现在构建在开源 Strands 脚手架之上。运行时越来越多地走向客户的云，而不是反过来。
 - **无服务器执行厂商**（E2B、Modal、Daytona，见 §08/§09）提供工具执行型和编码型智能体在其*内部*运行的沙箱化计算，这是一个独立但相邻的运行时关注点。
 
 规律是：**开源框架是亏本引流品；托管运行时才是生意。** 这是编排层中最重要的单一商业动态，它解释了为什么每个框架厂商实际上都是一家运行时与可观测性公司，只是把开源库当作营销外衣。
@@ -383,7 +416,7 @@ flowchart TD
 
 纯框架对比往往低估了一个类别：**云厂商和应用厂商**，它们的智能体框架实际上是通往其平台的入口匝道。这些框架模糊了 §02（框架）与 §14（企业平台）之间的界线，而这种模糊是刻意为之。
 
-- **AWS** 提供 **Bedrock Agents**（托管、更高层级）以及较新的 **Strands Agents** SDK（代码优先、开源、在 Bedrock 范围内模型无关）。其卖点一如既往：框架是通向 Bedrock 模型消耗乃至更广泛 AWS 账单的漏斗。
+- **AWS** 提供 **Bedrock Agents**（托管、更高层级）以及较新的 **Strands Agents** SDK（代码优先、开源、在 Bedrock 范围内模型无关）。其卖点一如既往：框架是通向 Bedrock 模型消耗乃至更广泛 AWS 账单的漏斗。到 2026 年 12 月，AWS 的技术栈分为三层。底层是开源的 Strands 脚手架。托管的 **AgentCore 脚手架**（2026 年 6 月 GA）自 11 月起运行在该脚手架之上，并增加了确定性的生命周期钩子。AWS 还托管其他厂商的运行时：OpenAI 的（以 Bedrock Managed Agents 形式，预览）和 Anthropic 的（以 Amazon Bedrock 上的 Claude Managed Agents 形式，测试版）。
 - **Salesforce**（Agentforce）、**ServiceNow** 和 **Microsoft**（Copilot Studio）推出了低代码智能体构建器，它们是面向非开发者受众的编排框架——控制流在可视化构建器中而非代码中编写，但底层是同样的图/管道。这些内容在 §14 中深入讨论；这里的要点在于，它们与代码优先框架争夺的是*同样的工作负载*，只是在抽象阶梯上高了一级。
 - **Databricks**（Mosaic AI Agent Framework）和 **Snowflake**（Cortex Agents）直接在数据仓库之上嵌入智能体编排，争夺 LlamaIndex 同样瞄准的数据密集型工作负载——因为对许多企业而言，智能体的全部工作就是对已经存放在数据仓库中的数据进行推理，而在数据所在之处运行智能体可以避免大量数据搬运。
 
@@ -429,7 +462,7 @@ flowchart TD
 
 - 市场**按语言一分为二**（Python 赢家 ≠ TypeScript 赢家），并且**两头受压**——下有免费的厂商 SDK，上有低代码企业平台——让持久的、多模型的、代码优先的框架守住一个可防守但狭窄的中间地带。在 MCP 上标准化工具，在 A2A 上标准化智能体边界，在 OpenTelemetry 上标准化追踪，让框架本身成为你唯一需要做出的黏性决策。
 
-*目标字数：7,000 词。本节：2026 年 11 月更新后约 8,500 词（近似值，通过 `wc` 统计）。*
+*目标字数：7,000 词。本节：2026 年 12 月更新后约 9,700 词（近似值，通过 `wc` 统计）。*
 
 ## 参考来源（2026 年 11 月更新）
 
@@ -451,3 +484,24 @@ flowchart TD
 - https://www.npmjs.com/package/ai ; https://www.npmjs.com/package/@mastra/core ; https://www.npmjs.com/package/@openai/agents
 - https://github.com/microsoft/autogen/ ; https://learn.microsoft.com/agent-framework/migration-guide/from-autogen ; https://pypi.org/project/autogen-agentchat/
 - https://aaif.io/blog/a2a-joins-aaif ; https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation
+
+## 参考来源（2026 年 12 月更新）
+
+- https://finance.yahoo.com/technology/ai/articles/langchain-raises-300m-enable-every-155300515.html (LangChain Series C press release)
+- https://thenextweb.com/news/langchain-300m-series-c-3bn-valuation-capitalg-langsmith
+- https://www.unite.ai/langchain-launches-langsmith-tool-gateway-to-govern-agent-tool-calls/
+- https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-harness-adds-strands-harness-defaults-built-in-tools-and-lifecycle-hooks/
+- https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-harness-generally-available
+- https://strandsagents.com/docs/user-guide/harness/
+- https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-quotas-limitations.html
+- https://insideai.news/news/agentic-ai/aws-bedrock-managed-agents-openai/13627/
+- https://platform.claude.com/docs/en/release-notes/overview (self-hosted Managed Agents, Nov 12; Managed Agents on Amazon Bedrock, Dec 1)
+- https://claude.com/resources/articles/self-hosted-claude-managed-agents
+- https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/
+- https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/
+- https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/
+- https://github.com/google/adk-python/releases (ADK Python 2.15.0)
+- https://www.gradually.ai/en/changelogs/openai-agents-sdk/ ; https://pypi.org/project/openai-agents/
+- https://mastra.ai/blog/series-a
+- https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates
+- https://singjupost.com/aws-reinvent-2026-developer-keynote-transcript/

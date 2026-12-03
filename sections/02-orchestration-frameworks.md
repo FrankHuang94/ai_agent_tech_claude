@@ -1,6 +1,6 @@
 # 02 — Agent Orchestration Frameworks
 
-*The control plane. How the loop is structured, where state lives, and who won the framework war. Target: 7,000 words. Snapshot July 22, 2026; current as of November 2026.*
+*The control plane. How the loop is structured, where state lives, and who won the framework war. Target: 7,000 words. Snapshot July 22, 2026; current as of early December 2026.*
 
 ---
 
@@ -38,6 +38,73 @@ By 2026 it is well-understood engineering, which is exactly why the category sco
 **7.5/10 maturity** and why the competitive question has shifted from "which
 framework can do this?" to "which framework's abstraction do I want to be locked
 into?"
+
+---
+
+## What changed since November 2026 (December 2026 update)
+
+The month's story is **money and distribution, not new abstractions**. LangChain turned
+the rumoured Series C into an announced $300M round at a $3B valuation, so the leading
+independent now has the capital to compete on runtime and governance. Meanwhile the
+managed runtimes started to **travel to wherever the customer already runs**. Anthropic
+now offers Managed Agents self-hosted and on Amazon Bedrock. AWS re-based its AgentCore
+harness on the open-source Strands harness and hosts OpenAI-powered managed agents.
+Microsoft used Ignite to harden Foundry hosted agents for production rather than to change
+the Agent Framework itself. AWS re:Invent was still under way at the time of writing (Dec 3).
+
+- **Nov 13, 2026: LangChain raises a $300M Series C at a $3B valuation**, led by CapitalG
+  with GIC and DFJ Growth, for about $460M raised in total. This confirms the September
+  secondary-market report below. *(official,
+  [press release via Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/langchain-raises-300m-enable-every-155300515.html);
+  [The Next Web](https://thenextweb.com/news/langchain-300m-series-c-3bn-valuation-capitalg-langsmith))*
+- **Nov 19, 2026: LangSmith Tool Gateway** enters public beta. It is a managed control point
+  for which tools agents may call and how those calls are logged, and it works with MCP
+  clients including Deep Agents, LangChain's hosted Managed Deep Agents, Claude Code and
+  Cursor. *(inferred, [Unite.AI](https://www.unite.ai/langchain-launches-langsmith-tool-gateway-to-govern-agent-tool-calls/))*
+- **Nov 11, 2026: AgentCore harness moves onto the open-source Strands harness** (Apache
+  2.0). It adds managed defaults such as a recommended model and prompt caching, more
+  built-in tools, and deterministic lifecycle hooks that can allow or deny a tool call. The
+  managed harness itself had reached GA on Jun 17, 2026, which our November update missed.
+  *(official, [AWS ML blog](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-harness-adds-strands-harness-defaults-built-in-tools-and-lifecycle-hooks/);
+  [AWS What's New](https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-harness-generally-available))*
+- **Sep 29, 2026 (missed): Amazon Bedrock Managed Agents, powered by OpenAI**, enters
+  public preview in three US regions. It runs agents on a customized OpenAI Agents API inside
+  the customer's AWS account under IAM. *(official for preview status,
+  [AWS docs](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-quotas-limitations.html).
+  The date is inferred, [InsideAI](https://insideai.news/news/agentic-ai/aws-bedrock-managed-agents-openai/13627/).)*
+- **Nov 12, 2026: self-hosted Claude Managed Agents.** Agents, sessions and session
+  history stay on the customer's infrastructure, and model calls go to a provider of the
+  customer's choice. Access is through Anthropic's account team. **Dec 1: Managed Agents
+  on Amazon Bedrock** (beta), with AWS handling operations and billing. *(official,
+  [release notes](https://platform.claude.com/docs/en/release-notes/overview);
+  [Anthropic](https://claude.com/resources/articles/self-hosted-claude-managed-agents))*
+- **Nov 17–20, 2026: Microsoft Ignite.** Foundry hosted agents (GA since Jul 9) gain GA
+  egress controls, shared subnet IPs and configurable idle timeouts. Long-running
+  resilient execution is GA, memory snapshots are in preview, and deployment to
+  customer-owned AKS is due in preview in early December. The A2A tool and external-agent
+  registration are GA. *(official, [Foundry blog](https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/);
+  [hosted agents](https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/))*
+  Ignite round-ups also report the **Durable Task extension for MAF** as GA (durable,
+  resumable C#/Python agents and workflows). *(inferred,
+  [Foundry Ignite recap](https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/))*
+- **Nov 19, 2026: Google ADK Python 2.15.0** adds a built-in SQLite memory service,
+  auto-configures session and memory services on Agent Runtime, and isolates sandboxes per
+  user or session. It also removes the Visual Agent Builder from ADK Web. *(official,
+  [GitHub releases](https://github.com/google/adk-python/releases))*
+- **Nov 17, 2026: OpenAI Agents SDK 0.25.0 (reported).** The SDK is still pre-1.0, and this
+  minor bump again breaks things: it removes the beta Runloop sandbox provider and changes
+  how run contexts are checkpointed. *(inferred,
+  [changelog mirror](https://www.gradually.ai/en/changelogs/openai-agents-sdk/))*
+- **Dec 1–3, 2026: AWS re:Invent (in progress).** AWS's news briefing says tens of
+  thousands of customers now use Bedrock AgentCore. Keynote material shows AgentCore
+  Policy checking each tool call routed through AgentCore Gateway. We will treat the
+  final launch list as a January item. *(inferred,
+  [About Amazon](https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates);
+  [keynote transcript](https://singjupost.com/aws-reinvent-2026-developer-keynote-transcript/))*
+- **Apr 9, 2026 (missed): Mastra raised a $22M Series A** led by Spark Capital ($35M
+  total), so it is not seed-stage as our tables said. *(official,
+  [Mastra](https://mastra.ai/blog/series-a))* Likewise, Pydantic's last round was its
+  Oct 2024 Series A, not the seed round our funding chart showed. *(inferred)*
 
 ---
 
@@ -101,7 +168,8 @@ Dated log of material developments (confidence per Section 17):
   [LangSmith Deployment](https://www.langchain.com/langsmith/deployment))*
 - **Sep 2026: LangChain Series C at ~$3.0B reported, not announced.** A Forge Global
   figure based on filings is the only source. LangChain has announced nothing beyond
-  its Oct 2025 Series B. *(speculative)*
+  its Oct 2025 Series B. *(speculative)* — *Dec 2026: confirmed. LangChain announced a
+  $300M Series C at $3B on Nov 13.*
 - **Oct 9, 2026: Claude Managed Agents adds "dynamic workflows"** (beta). The agent
   writes a program that fans work out to many agents in phases, and the server runs
   it in the background. Model-authored orchestration has become a hosted primitive.
@@ -363,14 +431,14 @@ punch above their star weight in *enterprise production* usage. Read stars as
 
 ![Independent framework funding](../assets/charts/02_framework_funding.png)
 
-On funding, LangChain is the clear commercial leader among independents — a $125M
-Series B in October 2025 at a $1.25B valuation (led by IVP, with Sequoia, Benchmark,
-CapitalG, ServiceNow Ventures, Workday Ventures, and others), against ~$260M raised
-in total. (A ~$3.0B "Series C" valuation attributed to September 2026 circulates via
-secondary-market data but has not been announced — *speculative*.) CrewAI (~$18M
-disclosed, last round October 2024) and LlamaIndex ($27.5M, Norwest-led Series A,
-March 2025) are well behind — the November 2026 update corrects the snapshot's higher
-figures for both. The vendor
+On funding, LangChain is the clear commercial leader among independents. It followed a
+$125M Series B in October 2025 at a $1.25B valuation (led by IVP, with Sequoia, Benchmark,
+CapitalG, ServiceNow Ventures, Workday Ventures, and others) with a **$300M Series C at a
+$3B valuation on November 13, 2026**, led by CapitalG with GIC and DFJ Growth. That brings
+its total to about $460M *(official)*. Mastra is the next-best-funded independent, with
+$35M including a $22M Spark-led Series A in April 2026. CrewAI (~$18M disclosed, last
+round October 2024) and LlamaIndex ($27.5M, Norwest-led Series A, March 2025) are well
+behind; the November 2026 update corrected the snapshot's higher figures for both. The vendor
 frameworks don't appear because they are funded internally as strategic loss-leaders
 to drive model consumption — which is itself the most important competitive dynamic
 in this layer: **the frameworks that ship with the model are free and
@@ -383,24 +451,24 @@ Confidence tags per Section 17.
 
 | Framework | Owner / backing | Execution model | Maturity | State approach | Notable adopters (confidence) | Differentiator | Main competitors |
 |---|---|---|---|---|---|---|---|
-| **LangGraph** | LangChain, Inc. ($260M, Series B) | Graph / cyclic | shipped-reliable | Checkpointed graph state | Uber, LinkedIn, Klarna, Replit, Elastic (official/inferred) | Durable checkpointed graphs; deepest production tooling (LangSmith; LangSmith Deployment runtime, BYOC). v1.2.x as of Nov 2026 | MS Agent Framework, vendor SDKs |
+| **LangGraph** | LangChain, Inc. (~$460M; $300M Series C at $3B, Nov 2026) | Graph / cyclic | shipped-reliable | Checkpointed graph state | Uber, LinkedIn, Klarna, Replit, Elastic (official/inferred) | Durable checkpointed graphs; deepest production tooling (LangSmith; LangSmith Deployment runtime, BYOC; Tool Gateway beta Nov 2026). v1.2.x as of Nov 2026 | MS Agent Framework, vendor SDKs |
 | **LangChain (core)** | LangChain, Inc. | Linear chains | shipped-reliable | In-memory / pluggable | Ubiquitous in prototypes (inferred) | Largest ecosystem, 700+ integrations; v1.4 (Sep 2026) | LlamaIndex, vendor SDKs |
-| **Deep Agents** *(new, Nov 2026)* | LangChain, Inc. | Autonomous harness on LangGraph | demoed-brittle | Filesystem + checkpointed graph | LangChain users (official) | Batteries-included harness: filesystem, sub-agents, skills, long-term memory (v0.7.x, pre-1.0) | Claude Agent SDK, OpenAI Agents SDK |
+| **Deep Agents** *(new, Nov 2026)* | LangChain, Inc. | Autonomous harness on LangGraph | demoed-brittle | Filesystem + checkpointed graph | LangChain users (official) | Batteries-included harness: filesystem, sub-agents, skills, long-term memory (v0.7.x, pre-1.0); hosted as Managed Deep Agents in LangSmith (inferred) | Claude Agent SDK, OpenAI Agents SDK |
 | **CrewAI** | CrewAI, Inc. (~$18M disclosed, Series A, Insight; corrected Nov 2026) | Role-based sequential + hierarchical | shipped-reliable | Externalized crew/session state | ~Fortune 500 pilots claimed (inferred) | Role/crew metaphor; fastest to a working multi-agent demo; AMP enterprise platform | MS Agent Framework, LangGraph |
 | **AutoGen** *(archived Oct 2026)* | Microsoft Research → superseded by MS Agent Framework | Conversational / emergent | shipped-reliable (unmaintained) | Message-log | Research + MS ecosystem (official) | Repo archived; no bug/security fixes; migrate to MAF | CrewAI, MS Agent Framework |
-| **Microsoft Agent Framework** | Microsoft (GA April 2026; v1.24 Oct 2026) | Graph + workflow | shipped-reliable | Durable checkpointed | Azure enterprise base (official) | AutoGen + Semantic Kernel merged; C#/Python/Java; Azure-native, durable; Agent Harness GA (Jul 2026, inferred) | LangGraph, Google ADK |
+| **Microsoft Agent Framework** | Microsoft (GA April 2026; v1.24 Oct 2026) | Graph + workflow | shipped-reliable | Durable checkpointed | Azure enterprise base (official) | AutoGen + Semantic Kernel merged; C#/Python/Java; Azure-native, durable; Agent Harness GA (Jul 2026, inferred); Durable Task extension GA (Ignite, Nov 2026, inferred); runs on Foundry hosted agents (GA Jul 2026) | LangGraph, Google ADK |
 | **LlamaIndex (+ Workflows)** | LlamaIndex, Inc. ($27.5M, Series A; corrected Nov 2026) | Event-driven workflows | shipped-reliable | Event/context store | Document-heavy enterprises (inferred) | Data/RAG-first; agentic document workflows | LangChain, vector-DB stacks |
-| **OpenAI Agents SDK** | OpenAI (v0.24, Oct 2026) | Autonomous loop + handoffs | shipped-reliable | Managed sessions | OpenAI platform users (official) | Ships with the model; tracing built-in; native sandboxes + model-native harness (Apr 2026) | Claude Agent SDK, LangGraph |
-| **Claude Agent SDK** (+ Managed Agents) | Anthropic | Autonomous loop + sub-agents | shipped-reliable (SDK); demoed-brittle (Managed Agents beta) | Managed sessions | Powers Claude Code (official) | Battle-tested via Claude Code; strong tool-use + MCP; hosted Managed Agents with dynamic multi-agent workflows (Oct 2026) | OpenAI SDK, LangGraph |
-| **Google ADK (Agent Dev Kit)** | Google (~17k stars; v2.13 Oct 2026) | Graph / workflow (2.0 Workflow engine, May 2026) | shipped-reliable | Session + state store; checkpoint-resumable HITL | Google Cloud / Gemini users (official) | Code-first, model-agnostic; Gemini Enterprise Agent Platform (ex-Vertex) and A2A-native | MS Agent Framework, LangGraph |
-| **Pydantic AI** | Pydantic (~$17M) | Typed agent + graph | shipped-reliable | Typed state / graph | Python type-safe shops (inferred) | Type-safety, validation; V2 (Jun 2026) composable "capabilities" + harness package | LangGraph, LlamaIndex |
+| **OpenAI Agents SDK** | OpenAI (v0.25 reported Nov 2026; still pre-1.0) | Autonomous loop + handoffs | shipped-reliable | Managed sessions | OpenAI platform users (official) | Ships with the model; tracing built-in; native sandboxes + model-native harness (Apr 2026); managed on AWS as Bedrock Managed Agents (preview, Sep 2026) | Claude Agent SDK, LangGraph |
+| **Claude Agent SDK** (+ Managed Agents) | Anthropic | Autonomous loop + sub-agents | shipped-reliable (SDK); demoed-brittle (Managed Agents beta) | Managed sessions | Powers Claude Code (official) | Battle-tested via Claude Code; strong tool-use + MCP; hosted Managed Agents with dynamic multi-agent workflows (Oct 2026), now also self-hosted (Nov 2026) and on Amazon Bedrock (beta, Dec 2026) | OpenAI SDK, LangGraph |
+| **Google ADK (Agent Dev Kit)** | Google (~17k stars; v2.15 Nov 2026) | Graph / workflow (2.0 Workflow engine, May 2026) | shipped-reliable | Session + state store; checkpoint-resumable HITL | Google Cloud / Gemini users (official) | Code-first, model-agnostic; Gemini Enterprise Agent Platform (ex-Vertex) and A2A-native; built-in SQLite memory service (2.15) | MS Agent Framework, LangGraph |
+| **Pydantic AI** | Pydantic (~$17M; Sequoia-led Series A, Oct 2024) | Typed agent + graph | shipped-reliable | Typed state / graph | Python type-safe shops (inferred) | Type-safety, validation; V2 (Jun 2026) composable "capabilities" + harness package | LangGraph, LlamaIndex |
 | **Semantic Kernel** | Microsoft (folding into MAF) | Plugin/planner | shipped-reliable | Kernel context | .NET enterprise (official) | Enterprise .NET heritage; being unified into MAF | MS Agent Framework |
 | **Haystack (deepset)** | deepset | Pipeline/graph | shipped-reliable | Pipeline state | Search/RAG enterprises (inferred) | Mature NLP/RAG pipelines, agent workflows; Haystack 3.0 (Jul 2026) | LlamaIndex, LangChain |
 | **Swarms / OpenClaw & other OSS** | Community | Varied | demoed-brittle | Varied | Hobbyist / early (inferred) | Lightweight, minimal-abstraction swarms | CrewAI, AutoGen |
 | **DSPy** | Stanford / community | Compiled programs | demoed-brittle→reliable | Program state | Research + optimization-minded teams (inferred) | Optimizes prompts/programs rather than hand-tuning | LangChain, Pydantic AI |
-| **AWS Strands / Bedrock Agents** | Amazon | Managed graph | shipped-reliable | Managed | AWS enterprise base (official) | Deep AWS integration; managed runtime (Strands v1.63, Oct 2026) | Google ADK, MS Agent Framework |
+| **AWS Strands / Bedrock Agents** | Amazon | Managed graph | shipped-reliable | Managed | AWS enterprise base (official) | Deep AWS integration; managed runtime (Strands v1.63, Oct 2026); AgentCore harness (GA Jun 2026) rebuilt on the open-source Strands harness with lifecycle hooks (Nov 2026) | Google ADK, MS Agent Framework |
 | **Agno** *(new, Nov 2026)* | Agno (ex-Phidata) | Lightweight agent + workflows | shipped-reliable | Pluggable DB-backed sessions | Python startups (inferred) | Minimal-abstraction, fast multi-modal agents; 3.0 (Aug 2026) | Pydantic AI, CrewAI |
-| **Mastra** *(new, Nov 2026)* | Mastra (seed) | TS workflows + agents | shipped-reliable | Workflow snapshots + memory | TypeScript product teams (inferred) | TS-native full orchestration; 1.0 Jan 2026 | Vercel AI SDK, LangGraph.js |
+| **Mastra** *(new, Nov 2026)* | Mastra ($35M; $22M Series A, Spark, Apr 2026; corrected Dec 2026) | TS workflows + agents | shipped-reliable | Workflow snapshots + memory | TypeScript product teams (inferred) | TS-native full orchestration; 1.0 Jan 2026 | Vercel AI SDK, LangGraph.js |
 
 That is eighteen rows (seventeen live players plus the archived AutoGen), well past the
 10-entry floor. The category could support more: Griptape, SmolAgents, Motia and others
@@ -544,7 +612,9 @@ distinct from model, tool, or memory failures:
   giveaway feature. Independents survive by being multi-model, more durable, or
   better-instrumented. — *Nov 2026: confirmed and accelerating. OpenAI added sandboxes
   and a harness (April), Google shipped ADK 2.0 (May), and Anthropic moved up a level
-  with hosted Managed Agents and dynamic workflows (April–October).*
+  with hosted Managed Agents and dynamic workflows (April–October).* — *Dec 2026: the
+  vendor runtimes now also ship into other clouds and customer data centres (self-hosted
+  and Bedrock-hosted Claude Managed Agents; OpenAI-powered Bedrock Managed Agents).*
 - **Durability/checkpointing becomes universal** *(inferred; high confidence).* Every
   serious framework will have converged on checkpointed, resumable, human-in-the-loop
   state by end of 2026 — MAF's 1.0 already did, LangGraph pioneered it, the vendor
@@ -563,18 +633,26 @@ distinct from model, tool, or memory failures:
   durable independent. CrewAI and LlamaIndex differentiate on multi-agent ergonomics
   and data/RAG respectively. — *Nov 2026: partly. The consolidation so far happened
   inside Microsoft, where AutoGen was archived into MAF. No independent framework has
-  been acquired, and we found no new funding rounds for CrewAI or LlamaIndex in 2026.*
+  been acquired, and we found no new funding rounds for CrewAI or LlamaIndex in 2026.* —
+  *Dec 2026: capital is concentrating rather than consolidating. LangChain raised $300M
+  at $3B (November), Mastra had quietly raised a $22M Series A (April), and there is still
+  no acquisition of an independent framework.*
 - **New (Nov 2026): model-authored orchestration becomes a hosted primitive**
   *(inferred; medium confidence).* Anthropic's dynamic workflows (October 2026) let
   the agent write its own multi-agent program and run it server-side. Expect OpenAI and
   Google to ship equivalents within about two quarters. This blurs the "developer-driven
   graph" consensus, because the graph is authored by the model at runtime and executed
-  durably.
+  durably. — *Dec 2026: no OpenAI or Google equivalent yet. The month's runtime news was
+  about deployment location and governance hooks (Strands lifecycle hooks, LangSmith Tool
+  Gateway), not model-authored workflows.*
 - **New (Nov 2026): framework release cadence becomes a liability for enterprises**
   *(inferred; medium confidence).* Weekly minor releases (MAF 1.0→1.24 in seven months;
   ADK 2.0→2.13 in five) and pre-1.0 vendor SDKs with breaking state-schema changes
   will push enterprises toward managed runtimes, or toward LTS-style support
-  commitments from framework vendors, in 2027.
+  commitments from framework vendors, in 2027. — *Dec 2026: the trend continues. ADK
+  reached 2.15 (Nov 19), and OpenAI Agents SDK 0.25 reportedly broke checkpointed run
+  contexts again. The managed runtimes that would absorb this churn became deployable
+  inside customer boundaries.*
 
 ---
 
@@ -667,7 +745,8 @@ requires runtime support that the raw open-source library does not provide.
   the open-source library — is much of LangChain's commercial moat, alongside
   LangSmith.
 - **Microsoft** runs agents on **Azure AI Foundry Agent Service** (now including
-  Foundry hosted agents), giving the MS Agent
+  Foundry hosted agents, GA since July 2026; Ignite in November 2026 added GA egress
+  controls and idle timeouts, plus an option to deploy into customer-owned AKS), giving the MS Agent
   Framework a managed, SLA-backed hosting story that is a genuine enterprise
   advantage: the same durable-execution guarantees, but operated by Azure.
 - **The model vendors** offer hosted agent runtimes (OpenAI's platform, Google's
@@ -675,6 +754,12 @@ requires runtime support that the raw open-source library does not provide.
   Enterprise Agent Platform — and Anthropic's Claude Managed Agents, public beta since
   April 2026) that run *their* SDK's
   agents close to *their* models — low latency, unified billing, but maximal lock-in.
+  *Dec 2026:* that lock-in is loosening on the *where* axis, though not on the *whose
+  model* axis. Claude Managed Agents can now be self-hosted (November) and run on Amazon
+  Bedrock (beta, December). OpenAI-powered managed agents run inside customers' AWS
+  accounts as Bedrock Managed Agents (preview since September). AWS's own AgentCore
+  harness now sits on the open-source Strands harness. The runtime increasingly goes to
+  the customer's cloud, not the other way round.
 - **Serverless-execution vendors** (E2B, Modal, Daytona, covered in §08/§09) provide
   the sandboxed compute that tool-executing and coding agents run *inside*, which is a
   separate but adjacent runtime concern.
@@ -785,7 +870,11 @@ is intentional.
 - **AWS** offers **Bedrock Agents** (managed, higher-level) and the newer **Strands
   Agents** SDK (code-first, open-source, model-agnostic within Bedrock). The pitch is
   the same as always: the framework is the funnel into Bedrock model consumption and
-  the broader AWS bill.
+  the broader AWS bill. By December 2026 the AWS stack has three layers. The open-source
+  Strands harness is at the bottom. The managed **AgentCore harness** (GA June 2026) has
+  run on that harness since November and adds deterministic lifecycle hooks. AWS also
+  hosts other vendors' runtimes: OpenAI's, as Bedrock Managed Agents (preview), and
+  Anthropic's, as Claude Managed Agents on Bedrock (beta).
 - **Salesforce** (Agentforce) and **ServiceNow** and **Microsoft** (Copilot Studio)
   ship low-code agent builders that are orchestration frameworks for a
   non-developer audience — the control flow is authored in a visual builder rather
@@ -919,7 +1008,7 @@ commoditizes.
   narrow middle. Standardize tools on MCP, agent boundaries on A2A, and tracing on
   OpenTelemetry so the framework itself is the only sticky decision you make.
 
-*Word count target: 7,000. This section: ~8,500 after the November 2026 update (approximate, via `wc`).*
+*Word count target: 7,000. This section: ~9,700 after the December 2026 update (approximate, via `wc`).*
 
 ## Sources (November 2026 update)
 
@@ -941,3 +1030,24 @@ commoditizes.
 - https://www.npmjs.com/package/ai ; https://www.npmjs.com/package/@mastra/core ; https://www.npmjs.com/package/@openai/agents
 - https://github.com/microsoft/autogen/ ; https://learn.microsoft.com/agent-framework/migration-guide/from-autogen ; https://pypi.org/project/autogen-agentchat/
 - https://aaif.io/blog/a2a-joins-aaif ; https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation
+
+## Sources (December 2026 update)
+
+- https://finance.yahoo.com/technology/ai/articles/langchain-raises-300m-enable-every-155300515.html (LangChain Series C press release)
+- https://thenextweb.com/news/langchain-300m-series-c-3bn-valuation-capitalg-langsmith
+- https://www.unite.ai/langchain-launches-langsmith-tool-gateway-to-govern-agent-tool-calls/
+- https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-harness-adds-strands-harness-defaults-built-in-tools-and-lifecycle-hooks/
+- https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-harness-generally-available
+- https://strandsagents.com/docs/user-guide/harness/
+- https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-managed-agents-openai-quotas-limitations.html
+- https://insideai.news/news/agentic-ai/aws-bedrock-managed-agents-openai/13627/
+- https://platform.claude.com/docs/en/release-notes/overview (self-hosted Managed Agents, Nov 12; Managed Agents on Amazon Bedrock, Dec 1)
+- https://claude.com/resources/articles/self-hosted-claude-managed-agents
+- https://devblogs.microsoft.com/foundry/whats-new-in-foundry-agent-service-at-ignite-2026/
+- https://devblogs.microsoft.com/foundry/hosted-agents-foundry-agent-service-ignite-2026/
+- https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/
+- https://github.com/google/adk-python/releases (ADK Python 2.15.0)
+- https://www.gradually.ai/en/changelogs/openai-agents-sdk/ ; https://pypi.org/project/openai-agents/
+- https://mastra.ai/blog/series-a
+- https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates
+- https://singjupost.com/aws-reinvent-2026-developer-keynote-transcript/
