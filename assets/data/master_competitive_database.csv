@@ -1,37 +1,40 @@
 company,category,maturity,funding_stage,key_backers,differentiator,main_competitors,source_confidence
 Agno,orchestration,shipped-reliable,unknown,unknown,Minimal-abstraction fast multi-modal agents (ex-Phidata); 3.0 Aug 2026,Pydantic AI;CrewAI,inferred
+Amazon Bedrock Managed Agents (OpenAI),orchestration,demoed-brittle,public,Amazon;OpenAI,Managed runtime running OpenAI Agents API-based agents inside customer AWS accounts under IAM (public preview Sep 2026),Claude Managed Agents;Google Agent Runtime;Azure Foundry Agent Service,official
 AutoGen,orchestration,shipped-reliable,subsidiary,Microsoft,ARCHIVED Oct 2026 (no bug/security fixes); superseded by MS Agent Framework,CrewAI;MS Agent Framework,official
-AWS Strands / Bedrock Agents,orchestration,shipped-reliable,public,Amazon,Managed agent runtime deeply integrated with AWS Bedrock,Google ADK;MS Agent Framework,official
+AWS Strands / Bedrock Agents,orchestration,shipped-reliable,public,Amazon,Managed agent runtime deeply integrated with AWS Bedrock; AgentCore harness (GA Jun 2026) rebuilt on open-source Strands harness with lifecycle hooks (Nov 2026),Google ADK;MS Agent Framework,official
 Claude Agent SDK,orchestration,shipped-reliable,subsidiary,Anthropic,Battle-tested via Claude Code; strong MCP/tool-use; pairs with hosted Claude Managed Agents,OpenAI Agents SDK;LangGraph,official
-Claude Managed Agents,orchestration,demoed-brittle,subsidiary,Anthropic,Hosted agent runtime (public beta Apr 2026) with sandboxes and memory stores; server-run dynamic multi-agent workflows (Oct 2026),Google Agent Runtime;Azure Foundry Agent Service;LangSmith Deployment,official
+Claude Managed Agents,orchestration,demoed-brittle,subsidiary,Anthropic,Hosted agent runtime (public beta Apr 2026) with sandboxes and memory stores; dynamic multi-agent workflows (Oct 2026); self-hosted option (Nov 2026) and on Amazon Bedrock (beta Dec 2026),Google Agent Runtime;Azure Foundry Agent Service;LangSmith Deployment,official
 CrewAI,orchestration,shipped-reliable,series-a,Insight Partners;boldstart;Craft Ventures,Role/crew metaphor; fastest path to multi-agent demo,AutoGen;LangGraph,official
-Deep Agents (LangChain),orchestration,demoed-brittle,series-b,IVP;Sequoia;Benchmark;CapitalG,Batteries-included agent harness on LangGraph: filesystem; sub-agents; skills; long-term memory (pre-1.0),Claude Agent SDK;OpenAI Agents SDK,official
+Deep Agents (LangChain),orchestration,demoed-brittle,series-c,CapitalG;GIC;DFJ Growth;IVP;Sequoia;Benchmark,Batteries-included agent harness on LangGraph: filesystem; sub-agents; skills; long-term memory (pre-1.0); hosted as Managed Deep Agents,Claude Agent SDK;OpenAI Agents SDK,official
 DSPy,orchestration,demoed-brittle,research-lab,Stanford,Compiles/optimizes prompts against a metric instead of hand-tuning,LangChain;Pydantic AI,inferred
-Google ADK,orchestration,shipped-reliable,subsidiary,Google,ADK 2.0 (May 2026) graph Workflow engine with checkpoint-resumable HITL; Gemini Enterprise Agent Platform and A2A native,MS Agent Framework;LangGraph,official
+Google ADK,orchestration,shipped-reliable,subsidiary,Google,ADK 2.0 (May 2026) graph Workflow engine with checkpoint-resumable HITL; v2.15 (Nov 2026) adds built-in SQLite memory service; Gemini Enterprise Agent Platform and A2A native,MS Agent Framework;LangGraph,official
 Haystack (deepset),orchestration,shipped-reliable,series-b,unknown,Haystack 3.0 (Jul 2026): explicit pipeline and agent workflows for RAG,LlamaIndex;LangChain,official
-LangChain,orchestration,shipped-reliable,series-b,IVP;Sequoia;Benchmark;CapitalG,Largest agent ecosystem and integration breadth,LlamaIndex;vendor SDKs,official
-LangGraph,orchestration,shipped-reliable,series-b,IVP;Sequoia;Benchmark;CapitalG,Durable checkpointed graph execution; LangSmith Deployment runtime (ex-LangGraph Platform) incl. BYOC,MS Agent Framework;Google ADK;CrewAI,official
+LangChain,orchestration,shipped-reliable,series-c,CapitalG;GIC;DFJ Growth;IVP;Sequoia;Benchmark,Largest agent ecosystem and integration breadth; $300M Series C at $3B valuation (Nov 2026),LlamaIndex;vendor SDKs,official
+LangGraph,orchestration,shipped-reliable,series-c,CapitalG;GIC;DFJ Growth;IVP;Sequoia;Benchmark,Durable checkpointed graph execution; LangSmith Deployment runtime (ex-LangGraph Platform) incl. BYOC; LangSmith Tool Gateway beta (Nov 2026),MS Agent Framework;Google ADK;CrewAI,official
 LlamaIndex,orchestration,shipped-reliable,series-a,unknown,Data/RAG-first with agentic document workflows,LangChain;Haystack,official
-Mastra,orchestration,shipped-reliable,seed,unknown,TypeScript-native full orchestration framework; stable 1.0 since Jan 2026,Vercel AI SDK;LangGraph.js,official
-Microsoft Agent Framework,orchestration,shipped-reliable,subsidiary,Microsoft,AutoGen successor + Semantic Kernel merged; Azure-native durable execution; weekly releases (v1.24 Oct 2026),LangGraph;Google ADK,official
-OpenAI Agents SDK,orchestration,shipped-reliable,subsidiary,OpenAI,Ships with GPT models; native sandboxes + model-native harness (Apr 2026); still pre-1.0,Claude Agent SDK;LangGraph,official
-Pydantic AI,orchestration,shipped-reliable,seed,unknown,Type-safe Python agents; V2 (Jun 2026) composable capabilities + harness package,LangGraph;LlamaIndex,official
+Mastra,orchestration,shipped-reliable,series-a,Spark Capital;Y Combinator;Gradient,TypeScript-native full orchestration framework; stable 1.0 since Jan 2026; $22M Series A (Apr 2026),Vercel AI SDK;LangGraph.js,official
+Microsoft Agent Framework,orchestration,shipped-reliable,subsidiary,Microsoft,AutoGen successor + Semantic Kernel merged; Azure-native durable execution; Durable Task extension GA (Ignite Nov 2026); runs on Foundry hosted agents (GA Jul 2026),LangGraph;Google ADK,official
+OpenAI Agents SDK,orchestration,shipped-reliable,subsidiary,OpenAI,Ships with GPT models; native sandboxes + model-native harness (Apr 2026); still pre-1.0 (0.25 Nov 2026); managed on AWS as Bedrock Managed Agents (preview Sep 2026),Claude Agent SDK;LangGraph,official
+Pydantic AI,orchestration,shipped-reliable,series-a,Sequoia,Type-safe Python agents; V2 (Jun 2026) composable capabilities + harness package,LangGraph;LlamaIndex,inferred
 Semantic Kernel,orchestration,shipped-reliable,subsidiary,Microsoft,Enterprise .NET heritage; unifying into MS Agent Framework,MS Agent Framework,official
 Vercel AI SDK,orchestration,shipped-reliable,series-e,Accel;GV;Notable Capital,Default thin client for TypeScript web-embedded agents,Mastra;Genkit,official
-Anthropic Memory Tool,memory,shipped-reliable,subsidiary,Anthropic,Transparent file memory + context editing; Managed Agents memory stores; Dreams offline consolidation (research preview),OpenAI memory;Vertex Memory Bank,official
-AWS AgentCore Memory,memory,shipped-reliable,public,Amazon,Managed memory with Mem0 partnership; episodic (reflection) strategy; streaming LTM notifications,Vertex Memory Bank;Azure,official
+Anthropic Memory Tool,memory,shipped-reliable,subsidiary,Anthropic,Transparent file memory + context editing; Managed Agents memory stores (self-hostable since Nov 2026); Dreams offline consolidation (research preview),OpenAI memory;Vertex Memory Bank,official
+AWS AgentCore Memory,memory,shipped-reliable,public,Amazon,Managed memory with Mem0 partnership; episodic (reflection) strategy; streaming LTM notifications; LTM record TTL (Oct 2026); short-term retention up to 10 years (Nov 2026),Vertex Memory Bank;Azure,official
 Chroma,memory,shipped-reliable,series-a,unknown,Developer-friendly embedded vector store,Qdrant;Weaviate,official
 Cognee,memory,demoed-brittle,seed,unknown,Governed org-wide memory control plane (ECL pipeline); 1.0 Apr 2026,Zep;Mem0,inferred
+Graphon Labs,memory,demoed-brittle,series-a,RRE Ventures;Energy Impact Partners;Hitachi Ventures;Gaia VC;HP,Multimodal persistent memory infrastructure linking documents/video/audio/conversations; $35M Series A (Nov 2026),Mem0;Zep;Supermemory,official
 Hindsight (Vectorize),memory,demoed-brittle,unknown,Vectorize,Agent memory system publishing the open Agent Memory Benchmark (AMB),Mem0;Zep;Letta,inferred
-LangMem,memory,shipped-reliable,series-b,IVP;Sequoia,LangGraph-native memory SDK; no release since Oct 2025 as focus shifts to Deep Agents memory,Mem0;Zep,inferred
+LangMem,memory,shipped-reliable,series-c,CapitalG;IVP;Sequoia,LangGraph-native memory SDK; no release since Oct 2025 as focus shifts to Deep Agents memory,Mem0;Zep,inferred
 Letta,memory,shipped-reliable,seed,Felicis,Memory-first stateful agents; OS-style core/archival paging; Letta Code memory-first coding agent,Mem0;LangMem,official
 Mem0,memory,shipped-reliable,series-a,Basis Set Ventures;Kindred Ventures;Peak XV;Y Combinator,Drop-in extracted-fact memory; v2 algorithm (Apr 2026) vendor-reports 92.5 LoCoMo / 94.4 LongMemEval at ~7K tokens; AWS provider,Zep;LangMem;Letta,official
+Microsoft Foundry Agent Service Memory,memory,demoed-brittle,subsidiary,Microsoft,Managed user/session/procedural memory (public preview) wired into MS Agent Framework via FoundryMemoryProvider,AWS AgentCore Memory;Vertex Memory Bank,official
 OpenAI Memory,memory,shipped-reliable,subsidiary,OpenAI,ChatGPT background user profiles; rebuilt Jun 2026 with reviewable memories and free-tier rollout; project-only memory,Anthropic Memory Tool;Google,official
 Pinecone,memory,shipped-reliable,series-b,Andreessen Horowitz;ICONIQ,Managed vector DB substrate moving up into memory,Weaviate;Qdrant,official
 Qdrant,memory,shipped-reliable,series-b,Advance Venture Partners;Spark Capital;Unusual Ventures;Bosch Ventures,High-performance open-source vector DB,Weaviate;Pinecone,inferred
 Redis (Agent Memory),memory,shipped-reliable,public,Redis,Sub-ms KV plus vector for low-latency working memory,Pinecone;pgvector,official
 Supermemory,memory,demoed-brittle,seed,Susa Ventures;Browder Capital;SF1.vc,Universal memory API building a knowledge graph from unstructured data,Mem0;Zep,official
-Vertex Memory Bank,memory,shipped-reliable,subsidiary,Google,Renamed Agent Platform Memory Bank (Apr 2026); memory profiles GA Jul 2026; TTL expiry and revisions,AWS AgentCore Memory;OpenAI,official
+Vertex Memory Bank,memory,shipped-reliable,subsidiary,Google,Renamed Agent Platform Memory Bank (Apr 2026); memory profiles GA Jul 2026; TTL expiry; immutable revisions; event-count/idle-time generation triggers,AWS AgentCore Memory;OpenAI,official
 Weaviate,memory,shipped-reliable,series-b,Index Ventures;Battery,Open-source vector DB with agent memory features,Pinecone;Qdrant,official
 Zep,memory,shipped-reliable,seed,Y Combinator,Bi-temporal knowledge graph (Graphiti); repositioned as context engineering platform (SDK 4.0 Oct 2026),Mem0;Cognee,official
 Arcade.dev,tool-use,shipped-reliable,seed,unknown,Tool calling with per-user delegated OAuth,Composio;native MCP,inferred
@@ -40,35 +43,40 @@ Instructor,tool-use,shipped-reliable,open-source-project,community,Pythonic vali
 Outlines,tool-use,shipped-reliable,open-source-project,community,Grammar-constrained decoding guaranteeing valid structure,XGrammar;llguidance,official
 Pipedream,tool-use,shipped-reliable,series-a,unknown,Thousands of app connectors exposed as MCP tools,Composio;Zapier,official
 Zapier (MCP),tool-use,shipped-reliable,bootstrapped,unknown,Massive integration catalog bridged to agents via MCP,Pipedream;Composio,official
-Anthropic,planning-reasoning,shipped-reliable,series-f,Google;Amazon;Lightspeed,"Always-on adaptive thinking with effort levels (Fable 5.1, Opus 5.5); reasoning that transfers to long agentic tasks",OpenAI;Google DeepMind,official
+Anthropic,planning-reasoning,shipped-reliable,series-f,Google;Amazon;Lightspeed,"Always-on adaptive thinking with effort levels (Fable 5.2 Nov 2026, Opus 5.5); reasoning that transfers to long agentic tasks",OpenAI;Google DeepMind,official
 DeepSeek,planning-reasoning,shipped-reliable,bootstrapped,High-Flyer,Low-cost open-weight reasoning; R-series folded into V4 with thinking/non-thinking modes,Qwen;Moonshot AI (Kimi),inferred
-Google DeepMind,planning-reasoning,shipped-reliable,subsidiary,Alphabet,Gemini 4 Argon (GA Oct 2026) long-horizon reasoning; AlphaProof/search heritage,OpenAI;Anthropic,inferred
-Meta (Llama),planning-reasoning,shipped-reliable,public,Meta,"Open-weight ecosystem plus first closed-weight frontier model (Muse Wonder, Oct 2026)",Qwen;DeepSeek;OpenAI,inferred
-Moonshot AI (Kimi),planning-reasoning,shipped-reliable,unknown,unknown,"Open-weight agentic reasoning models; Kimi K3.1 Pro API Oct 23, 2026",DeepSeek;Qwen (Alibaba),inferred
-OpenAI,planning-reasoning,shipped-reliable,series-e+,Microsoft;Thrive;SoftBank,"Test-time-compute pioneer; GPT-6 Astra/Sol/Luna (Sep 2026) with graded effort and sub-model ""ultra"" mode",Anthropic;Google DeepMind,inferred
-Qwen (Alibaba),planning-reasoning,shipped-reliable,public,Alibaba,Open-weight Qwen3.6 mid tier plus closed-weight Qwen3.7-Max agent flagship,DeepSeek;Moonshot AI (Kimi),inferred
-xAI,planning-reasoning,shipped-reliable,series-d+,Valor;a16z;Sequoia,Grok reasoning with self-play and chain verification,OpenAI;Google DeepMind,inferred
+Google DeepMind,planning-reasoning,shipped-reliable,subsidiary,Alphabet,"Gemini 4 Argon (GA Oct 2026) and Gemini 4 Neon (Nov 2026, long-running agents at low cost per task); AlphaProof/search heritage",OpenAI;Anthropic,official
+Meta (Llama),planning-reasoning,shipped-reliable,public,Meta,"Open-weight ecosystem plus closed-weight frontier Muse Wonder series (Muse Wonder and Muse Wonder Full, Oct 2026)",Qwen;DeepSeek;OpenAI,official
+Moonshot AI (Kimi),planning-reasoning,shipped-reliable,unknown,unknown,Open-weight agentic reasoning models; Kimi K3.1 Pro weights published Nov 2026 under a custom license,DeepSeek;Qwen (Alibaba),inferred
+OpenAI,planning-reasoning,shipped-reliable,series-e+,Microsoft;Thrive;SoftBank,"Test-time-compute pioneer; GPT-6.2 Astra/Sol (Nov 2026) with graded effort and sub-model ""ultra"" mode; ARC-AGI-3 62.7% standard harness (GPT-6 Astra, ARC Prize-verified)",Anthropic;Google DeepMind,official
+Qwen (Alibaba),planning-reasoning,shipped-reliable,public,Alibaba,"Alternating open/closed flagships: Qwen3.8-Max open weights (Aug 2026, custom license), Qwen4-Max closed-weight (Nov 2026)",DeepSeek;Moonshot AI (Kimi),official
+xAI,planning-reasoning,shipped-reliable,series-d+,Valor;a16z;Sequoia,"Grok reasoning with self-play and chain verification; Grok 4.7 flagship, Grok 5 still unreleased as of Dec 2026",OpenAI;Google DeepMind,inferred
 IBM watsonx Orchestrate / BeeAI,multi-agent,shipped-reliable,public,IBM,Enterprise multi-agent orchestration; IBM's ACP merged into A2A (Aug 2025),MS Agent Framework;Google ADK,official
+AWS Context,retrieval,shipped-reliable,public,Amazon,Governed context graph over company data exposed to agents via hosted MCP server; agents inherit IAM permissions (GA at re:Invent Dec 2026),Microsoft Foundry IQ;Pinecone Nexus;Glean,inferred
 Cohere,retrieval,shipped-reliable,series-d+,Inovia;NVIDIA;Salesforce,Enterprise rerank and multimodal embeddings (Embed 5 Pro/Fast shared space; Rerank 4),Voyage AI;OpenAI;Google,official
 Contextual AI,retrieval,shipped-reliable,series-a,Greycroft;Bain Capital Ventures;Lightspeed,Enterprise grounded-RAG platform; CEO and 20+ staff moved to Google DeepMind in May 2026 licence-and-hire deal (standalone future uncertain),Vectara;Glean,inferred
 Elastic,retrieval,shipped-reliable,public,Elastic NV,Mature hybrid BM25+vector search infrastructure,OpenSearch;vector DBs,official
 Exa,retrieval,shipped-reliable,series-c,Andreessen Horowitz;Benchmark;Lightspeed;NEA,Neural web index and search API for agents ($2.2B val May 2026; Exa 3.0 Oct 2026),Parallel Web Systems;Perplexity;Tavily,official
 Glean,retrieval,shipped-reliable,series-f,Kleiner Perkins;Sequoia;Coatue,Enterprise work-wide search and knowledge graph with agents,Vectara;Onyx,official
+LanceDB,retrieval,shipped-reliable,series-b,Bessemer Venture Partners;Innovation Endeavors;Theory Ventures;Y Combinator,Open-source multimodal lakehouse and vector store (Lance format) for retrieval and training data ($57.5M Series B Nov 2026),Pinecone;Qdrant;Weaviate,inferred
+Microsoft Foundry IQ,retrieval,shipped-reliable,subsidiary,Microsoft,Azure AI Search-based knowledge layer for agents; knowledge graphs and Microsoft Retriever 1 retrieval-planning model in preview (Nov 2026),Pinecone Nexus;AWS Context;Google Gemini File Search,official
 Neo4j,retrieval,shipped-reliable,series-f,Eurazeo;GV,Graph database powering graph-RAG,Microsoft GraphRAG,official
 Onyx (Danswer),retrieval,shipped-reliable,seed,Y Combinator,Open-source self-hostable enterprise search and RAG,Glean;Vectara,inferred
-Parallel Web Systems,retrieval,shipped-reliable,series-b,Sequoia;Kleiner Perkins;Index Ventures;Khosla Ventures,"Web search, extract and deep-research Task APIs built for agents ($2B val Apr 2026)",Exa;Perplexity;Tavily,inferred
-Perplexity,retrieval,shipped-reliable,series-d+,IVP;NEA;NVIDIA,Own web index via Search API plus multi-model Agent API (Sonar chat completions retired Sept 2026),Exa;Parallel Web Systems;vendor web search,official
+Parallel Web Systems,retrieval,shipped-reliable,series-b,Sequoia;Kleiner Perkins;Index Ventures;Khosla Ventures,"Web search, extract and deep-research Task APIs built for agents ($2B val Apr 2026)",Exa;Perplexity;Tavily,official
+Perplexity,retrieval,shipped-reliable,series-d+,IVP;NEA;NVIDIA,Own web index via Search API plus multi-model Agent API (Sonar chat completions retired Sept 2026; price cuts and ultra effort level Nov 2026),Exa;Parallel Web Systems;vendor web search,official
+Pinecone Nexus,retrieval,shipped-reliable,series-b,Andreessen Horowitz;ICONIQ,"Knowledge engine above Pinecone's vector DB that compiles enterprise data into governed, cited agent-ready knowledge; runs in customer cloud (GA Aug 2026)",Microsoft Foundry IQ;AWS Context;Glean,official
 Tavily,retrieval,shipped-reliable,subsidiary,Nebius,Search-and-extract web API for agents; acquired by Nebius (announced Feb 2026),Exa;Parallel Web Systems;Brave Search API,official
 Vectara,retrieval,shipped-reliable,series-a,unknown,Managed RAG-as-a-service with hallucination reduction,Contextual AI;Onyx,official
 Voyage AI,retrieval,shipped-reliable,subsidiary,MongoDB,"Domain embeddings and rerankers; Voyage 4 family incl. open-weights nano, in-database auto-embedding",Cohere;OpenAI,official
-Amazon Nova Act,computer-use,demoed-brittle,public,Amazon,AWS-integrated browser action model and SDK,OpenAI CUA;Google Mariner,official
+Amazon Nova Act,computer-use,shipped-reliable,public,Amazon,AWS-integrated browser action model; GA Dec 2025 as a managed service for fleets of UI-workflow agents,OpenAI CUA;Google Mariner,official
 Anchor Browser / Scrapybara,computer-use,shipped-reliable,seed,unknown,Isolated agent browser and computer sandboxes,Browserbase,inferred
-Anthropic Computer Use,computer-use,demoed-brittle,subsidiary,Anthropic,Leading OSWorld scores: Fable 5 85.0% OSWorld-Verified; Opus 5.5 81.8% OSWorld 2.1 (partial),OpenAI Operator;Gemini in Chrome,official
+Anthropic Computer Use,computer-use,demoed-brittle,subsidiary,Anthropic,"Leading OSWorld scores: Fable 5 85.0% OSWorld-Verified; Fable 5.2 89.3% OSWorld 2.1 offline set (partial, Nov 2026); Opus 5 44.3% binary on official OSWorld 2.x board",OpenAI Operator;Gemini in Chrome,official
 Browser Use,computer-use,shipped-reliable,seed,Y Combinator,Popular open-source DOM+vision browser automation library,Stagehand;Skyvern,inferred
-Browserbase,computer-use,shipped-reliable,series-b,Kleiner Perkins;CRV,Managed headless browser sandboxes at scale for agents,Anchor Browser;Scrapybara,inferred
-Claude in Chrome,computer-use,demoed-brittle,subsidiary,Anthropic,In-browser agent extension acting in the user's logged-in Chrome; GA on paid plans Aug 2026 with per-action safety classifier,Gemini in Chrome;Perplexity Comet,inferred
-Google Project Mariner,computer-use,demoed-brittle,subsidiary,Google,Standalone Mariner retired May 2026; navigation stack now powers Gemini Agent and Chrome auto browse,Claude in Chrome;Perplexity Comet,inferred
+Browserbase,computer-use,shipped-reliable,series-b,Notable Capital;Kleiner Perkins;CRV,Managed headless browser sandboxes at scale for agents; $40M Series B at $300M (2025),Anchor Browser;Scrapybara,inferred
+Claude in Chrome,computer-use,demoed-brittle,subsidiary,Anthropic,In-browser agent extension acting in the user's logged-in Chrome; GA on all paid plans Aug 26 2026 with per-action safety classifier and Enterprise domain controls,Gemini in Chrome;Perplexity Comet,official
+Google Project Mariner,computer-use,demoed-brittle,subsidiary,Google,Standalone Mariner shut down May 4 2026; technology folded into Gemini Agent (Chrome auto browse lineage unconfirmed by Google),Claude in Chrome;Perplexity Comet,official
 H Company (Runner H),computer-use,demoed-brittle,seed,Accel;UiPath;Eurazeo,Efficient smaller web-action models (European),Simular;OpenAI,inferred
+Intelligence-Indeed Agent,computer-use,demoed-brittle,unknown,Raycloud Technology,Chinese RPA-heritage agent framework; 90.2% OSWorld-Verified single run (Jul 2026); first entry above 90%,Simular;Anthropic Computer Use,inferred
 Manus,computer-use,demoed-brittle,subsidiary,Meta,"Viral autonomous general agent; acquired by Meta (Dec 2025, reported >$2B) and integrating into Meta AI",OpenAI Operator;Anthropic,official
 OpenAI Operator / CUA,computer-use,demoed-brittle,subsidiary,OpenAI,"Agent browsing folded into ChatGPT desktop app, cloud browser and Chrome extension; Atlas browser discontinued Aug 9 2026",Anthropic Computer Use;Gemini in Chrome,official
 Perplexity Comet,computer-use,demoed-brittle,series-d+,IVP;NEA;NVIDIA,Main surviving standalone agentic browser operating in the user's authenticated context,Gemini in Chrome;Claude in Chrome,inferred
@@ -76,44 +84,47 @@ Simular,computer-use,demoed-brittle,seed,unknown,"Open framework; first to clear
 Skyvern,computer-use,demoed-brittle,seed,Y Combinator,Vision+DOM web workflow and form automation,Browser Use;Reworkd,inferred
 UiPath,computer-use,shipped-reliable,public,UiPath,Enterprise RPA incumbent pivoting to agentic automation,Automation Anywhere;Microsoft Power Automate,official
 Aider,coding,shipped-reliable,open-source-project,community,Popular open-source terminal pair-programmer,Claude Code;Cline,official
-Amazon Q Developer / Kiro,coding,shipped-reliable,public,Amazon,AWS-integrated coding agent,GitHub Copilot;Gemini,official
-Claude Code,coding,shipped-reliable,subsidiary,Anthropic,Opus/Sonnet 5.5 via thin CLI with agentic codebase search; leads Terminal-Bench 4.0 per Anthropic (Sep 2026),Codex CLI;Cursor;GitHub Copilot,official
+Amazon Q Developer / Kiro,coding,shipped-reliable,public,Amazon,AWS-integrated coding agent; Kiro ~8B model requests and shared Kiro Crews team workspaces (re:Invent Dec 2026),GitHub Copilot;Gemini,inferred
+Claude Code,coding,shipped-reliable,subsidiary,Anthropic,Opus/Sonnet 5.5 (plus Fable 5.2 from Nov 2026) via thin CLI with agentic codebase search; leads Terminal-Bench 4.0 per Anthropic; top single-model harness on Terminal-Bench 4.1,Codex CLI;Cursor;GitHub Copilot,official
 Cline / Roo Code,coding,shipped-reliable,open-source-project,community,Open-source agentic VS Code extension,Cursor;GitHub Copilot,inferred
 Codex CLI,coding,shipped-reliable,subsidiary,OpenAI,GPT-6 Astra / GPT-6.1 Sol coding models via CLI,Claude Code;Google Antigravity (CLI + 2.0 desktop),inferred
 Cognition (Devin),coding,demoed-brittle,series-d+,a16z;Accel;Founders Fund;General Catalyst;8VC,Agent-first autonomous software engineering plus Devin Desktop (ex-Windsurf); ~$48B Series E (Sep 2026),GitHub Copilot agent;OpenHands;Cursor,inferred
 Cursor (Anysphere),coding,shipped-reliable,subsidiary,SpaceX (SpaceXAI),AI-native IDE; acquired by SpaceX for $60B all-stock (closed Aug 14 2026); ~$3-4B ARR,GitHub Copilot;Devin Desktop,official
 Gemini Code Assist / CLI,coding,shipped-reliable,subsidiary,Google,Gemini CLI retired for consumer tiers Jun 18 2026 in favor of closed Antigravity CLI; Code Assist continues for enterprise,Codex CLI;Claude Code,official
-GitHub Copilot,coding,shipped-reliable,subsidiary,Microsoft,"Largest install base; Copilot Fusion multi-model routing, multi-repo Projects and cross-client cloud agent sessions (Universe Oct 2026)",Cursor;Claude Code,inferred
+GitHub Copilot,coding,shipped-reliable,subsidiary,Microsoft,"Largest install base; Copilot Fusion multi-model routing (Fusion Max tops Terminal-Bench 4.1 at 71.2%, Nov 2026), multi-repo Projects and cross-client cloud agent sessions",Cursor;Claude Code,inferred
 Google Antigravity (CLI + 2.0 desktop),coding,shipped-reliable,subsidiary,Google,Google's unified agent-first coding surface: Go-based Antigravity CLI with background workflows plus Antigravity 2.0 desktop,Claude Code;Codex CLI;Cursor,official
 JetBrains AI / Junie,coding,shipped-reliable,bootstrapped,JetBrains,Native agent in JetBrains IDEs,Cursor;Copilot,official
-Lovable,coding,shipped-reliable,series-a,Accel,Prompt-to-app builder for web front-ends,v0;Bolt,inferred
+Lovable,coding,shipped-reliable,series-c,Menlo Ventures;Scaleup Europe Fund;Accel,Prompt-to-app builder for web front-ends; $400M Series C at $13.3B (Aug 2026); ~$500-600M ARR,v0;Bolt;Replit Agent,inferred
 OpenHands (All Hands AI),coding,shipped-reliable,seed,unknown,Open-source autonomous software engineering agent and SDK,Devin;Aider,inferred
-Replit Agent,coding,shipped-reliable,series-b,a16z;Coatue,Build-and-deploy full apps in the browser,Lovable;Cursor,inferred
-Amazon Nova Sonic,voice-multimodal,shipped-reliable,public,Amazon,"Nova 2 Sonic (Dec 2025, May 2026 refresh): AWS-integrated speech-to-speech model",OpenAI Realtime;Google,official
+Replit Agent,coding,shipped-reliable,series-d+,a16z;Coatue,Build-and-deploy full apps in the browser; $400M round at $9B valuation (Mar 2026),Lovable;Cursor,inferred
+Alibaba Qwen Audio Live,voice-multimodal,demoed-brittle,public,Alibaba,qwen-audio-3.1-live full-duplex voice model that keeps conversing while a backend model works (Nov 2026),OpenAI Realtime API;Google Gemini Live,inferred
+Amazon Nova Sonic,voice-multimodal,shipped-reliable,public,Amazon,"Nova 2.5 Sonic (GA Oct 2026): AWS-integrated speech-to-speech model with improved reasoning and tool calling, 256K context",OpenAI Realtime;Google,official
 AssemblyAI,voice-multimodal,shipped-reliable,series-c,Accel;Insight,Speech-to-text with rich audio intelligence,Deepgram;Whisper,official
 Bland AI,voice-multimodal,shipped-reliable,series-a,Emergence;Scale angels,Outbound voice calling at scale,Vapi;Retell AI,inferred
 Block Dessa,voice-multimodal,research-only,public,Block,Full-duplex S2S model trained only on conversational audio; claims local inference; research access only (Oct 2026),OpenAI Realtime API;Sesame,official
 Cartesia,voice-multimodal,shipped-reliable,series-a,Index Ventures;Lightspeed,Ultra-low first-audio-latency TTS,ElevenLabs;PlayHT,inferred
 Decagon,voice-multimodal,shipped-reliable,series-d+,a16z;Accel;Coatue;Index Ventures,AI customer-support agents for enterprises; $4.5B valuation (Jan 2026),Sierra;Salesforce Agentforce,official
 Deepgram,voice-multimodal,shipped-reliable,series-c,AVP;Tiger Global;In-Q-Tel;Y Combinator,Fast accurate streaming speech-to-text; $1.3B valuation (Jan 2026),AssemblyAI;Whisper,official
-ElevenLabs,voice-multimodal,shipped-reliable,series-d+,a16z;ICONIQ;Sequoia;Wellington;T. Rowe Price,Best-in-class voice quality and multilingual TTS with agent stack; $22B tender valuation (Sep 2026),Cartesia;PlayHT,official
+ElevenLabs,voice-multimodal,shipped-reliable,series-d+,a16z;ICONIQ;Sequoia;Wellington;T. Rowe Price,"Best-in-class voice quality and multilingual TTS with agent stack, now adding streaming STT (Scribe v3); $22B tender valuation (Sep 2026), reported talks at ~$33B (Nov 2026)",Cartesia;PlayHT;Deepgram,official
 Google Gemini Live,voice-multimodal,shipped-reliable,subsidiary,Google,Gemini 3.8 Live / Extended Thinking (Sep 2026): voice+vision S2S with async tool calls while speaking,OpenAI Realtime;Amazon,official
 LiveKit,voice-multimodal,shipped-reliable,series-c,Index Ventures;Altimeter;Redpoint;Salesforce Ventures,Real-time WebRTC media infra plus Agents framework; $1B valuation (Jan 2026),Daily/Pipecat,official
-OpenAI Realtime API,voice-multimodal,shipped-reliable,subsidiary,OpenAI,"Reasoning-capable native S2S (GPT-Realtime-2.1) plus full-duplex GPT-Live-1 API (Sep 2026, $0.05/min voice layer)",Google Gemini Live;Amazon Nova Sonic;xAI Grok Voice,official
+Microsoft MAI Realtime,voice-multimodal,demoed-brittle,subsidiary,Microsoft,MAI Realtime 1 speech-to-speech model at $0.01/audio-min plus reasoning tokens; OpenAI Realtime-API-compatible; limited preview in Foundry (Nov 2026),OpenAI Realtime API;Google Gemini Live;Amazon Nova Sonic,official
+OpenAI Realtime API,voice-multimodal,shipped-reliable,subsidiary,OpenAI,"Reasoning-capable native S2S (GPT-Realtime-2.1) plus full-duplex GPT-Live API (GPT-Live-1 Sep 2026, $0.05/min voice layer; GPT-Live-1.1 Nov 2026 with standby billing)",Google Gemini Live;Amazon Nova Sonic;xAI Grok Voice;Microsoft MAI Realtime,official
 Pipecat (Daily),voice-multimodal,shipped-reliable,series-b,unknown,Open-source voice-agent pipeline framework,LiveKit Agents,official
 Retell AI,voice-multimodal,shipped-reliable,seed,Y Combinator,HIPAA-ready low-latency voice-agent orchestration,Vapi;Bland AI,inferred
-Sierra,voice-multimodal,shipped-reliable,series-d+,Sequoia;Benchmark;Tiger Global;GV,Enterprise customer-experience voice and chat agents; $15.8B valuation (May 2026),Decagon;Salesforce Agentforce,official
+Sierra,voice-multimodal,shipped-reliable,series-d+,Sequoia;Benchmark;Tiger Global;GV;Greenoaks;Lightspeed,Enterprise customer-experience voice and chat agents; $1.75B Series F at $30B (Nov 2026); >$400M ARR (company-reported),Decagon;Salesforce Agentforce;Fin,official
 Vapi,voice-multimodal,shipped-reliable,series-b,Peak XV;Bessemer;Abstract,Modular multi-provider voice-agent orchestration platform; 1B calls (May 2026),Retell AI;Bland AI,official
 xAI Grok Voice,voice-multimodal,shipped-reliable,unknown,xAI,"Hosted speech-to-speech API (Grok Voice 3.0, Oct 2026, ~$0.08/min); vendor-claimed top S2S benchmark",OpenAI Realtime API;Google Gemini Live,inferred
 ARC Prize / Epoch AI,eval-observability,shipped-reliable,research-lab,unknown,Builds frontier reasoning benchmarks (ARC-AGI/FrontierMath),internal evals,official
-Arize AI,eval-observability,shipped-reliable,series-c,TCV;Battery,Enterprise-scale LLM/agent production monitoring; OSS Phoenix,Braintrust;Datadog,official
+Arize AI,eval-observability,shipped-reliable,subsidiary,Dynatrace,"Enterprise-scale LLM/agent evaluation and production monitoring with OSS Phoenix; acquired by Dynatrace for $915M (closed Oct 1, 2026)",Braintrust;Datadog LLM Observability;Galileo,official
 Braintrust,eval-observability,shipped-reliable,series-b,ICONIQ;a16z;Greylock,Unified eval and observability as one quality-management workflow,LangSmith;Arize,inferred
 Confident AI (DeepEval),eval-observability,shipped-reliable,seed,Y Combinator,Pytest-style open-source LLM evaluation framework,Langfuse;Latitude,inferred
 Datadog LLM Observability,eval-observability,shipped-reliable,public,Datadog,LLM observability integrated into existing APM suite,Arize;New Relic,official
+Fiddler AI,eval-observability,shipped-reliable,unknown,CrowdStrike (acquisition pending),"Agent observability, evaluation and explainability; becoming CrowdStrike Falcon Observe (deal announced Nov 3, 2026; close expected by Jan 2027)",Arize AI;Galileo;Datadog LLM Observability,official
 Galileo,eval-observability,shipped-reliable,subsidiary,Cisco,"Production evaluators plus guardrails, now Splunk Agent Observability (acquisition closed May 2026)",Datadog;Arize;Braintrust,official
 Helicone,eval-observability,shipped-reliable,subsidiary,Mintlify,Proxy-based LLM gateway and logging; maintenance mode after Mintlify acquisition (Mar 2026),Langfuse;LangSmith,official
 Langfuse,eval-observability,shipped-reliable,subsidiary,ClickHouse,Open-source (MIT core) self-hostable OTel-native tracing and eval; acquired by ClickHouse Jan 2026,Arize Phoenix;LangSmith,official
-LangSmith,eval-observability,shipped-reliable,series-b,IVP;Sequoia;Benchmark,Tightest LangGraph-integrated trace and eval for builders,Braintrust;Arize,official
+LangSmith,eval-observability,shipped-reliable,series-c,CapitalG;IVP;Sequoia;Benchmark,Tightest LangGraph-integrated trace and eval for builders; LangChain raised $300M at $3B led by CapitalG (Nov 2026),Braintrust;Arize AI,inferred
 Latitude,eval-observability,demoed-brittle,seed,Y Combinator,Agent-first open-source evaluation,Langfuse;LangSmith,inferred
 Patronus AI,eval-observability,shipped-reliable,series-a,Lightspeed;Datadog,Automated eval and hallucination/safety detection,Galileo;Arize,inferred
 Promptfoo,eval-observability,shipped-reliable,subsidiary,OpenAI,Open-source eval and red-teaming CLI; being folded into OpenAI Frontier (acquisition announced Mar 2026),Confident AI (DeepEval);Patronus AI,official
@@ -124,56 +135,63 @@ Dreadnode,guardrails-security,demoed-brittle,unknown,CrowdStrike (acquisition pe
 Guardrails AI,guardrails-security,shipped-reliable,seed,Zetta;GV,Open composable output and policy guardrails,NeMo Guardrails;LLM Guard,inferred
 HiddenLayer,guardrails-security,shipped-reliable,series-b,M12;Ten Eleven,Model-focused AI threat detection and response,Protect AI;Lakera,inferred
 Lakera,guardrails-security,shipped-reliable,subsidiary,Check Point,Runtime prompt-injection and policy guardrails,Palo Alto Prisma AIRS;HiddenLayer,official
+Microsoft Agent 365 security,guardrails-security,demoed-brittle,public,Microsoft,MCP Firewall in Entra Global Secure Access plus Dynamic Agent Risk scoring across Entra/Defender/Purview (preview; Ignite Nov 2026),CrowdStrike Falcon AI security;Palo Alto Prisma AIRS;Cisco AI Defense,official
 Mindgard,guardrails-security,shipped-reliable,seed,unknown,Continuous automated AI red-teaming,Lakera;garak,inferred
 NeMo Guardrails,guardrails-security,shipped-reliable,subsidiary,NVIDIA,Programmable open-source guardrail framework,Guardrails AI;LLM Guard,official
 Obsidian Security,guardrails-security,shipped-reliable,series-d+,Crescent Cove Advisors,SaaS and AI-agent security posture and threat detection ($1.1B valuation Aug 2026),Zenity;Wiz,official
+Pillar Security,guardrails-security,shipped-reliable,unknown,Vanta (acquisition announced Nov 2026),AI/agent discovery plus adversarial testing and runtime protection; Vanta agreed to acquire Nov 2026 (reported ~$150M; disputed),Zenity;Straiker,official
 Protect AI,guardrails-security,shipped-reliable,subsidiary,Palo Alto Networks,MLSecOps and AI security lifecycle (now Prisma AIRS),Robust Intelligence;HiddenLayer,official
 Rein Security,guardrails-security,demoed-brittle,series-a,Glilot Capital;Sienna Venture Capital,Securing enterprise-built AI agents and blocking attacking agents,Zenity;Straiker,official
 Robust Intelligence,guardrails-security,shipped-reliable,subsidiary,Cisco,AI firewall and validation (now Cisco AI Defense),Protect AI;Lakera,official
-Straiker,guardrails-security,demoed-brittle,seed,unknown,Full-chain agent runtime security and telemetry,Zenity;Lakera,inferred
+Straiker,guardrails-security,demoed-brittle,series-a,Marathon Management Partners;Bain Capital Ventures;Lightspeed,Full-chain agent runtime security and telemetry ($64M Series A Jun 2026; $85M total),Zenity;Lakera,official
 Wiz,guardrails-security,shipped-reliable,public,Google,AI security posture management within cloud security,Palo Alto;Orca,official
 Zenity,guardrails-security,shipped-reliable,series-b,Intel Capital;DTCP,Security and governance for enterprise agents and copilots,Wiz;Straiker,inferred
 Agentic Commerce Protocol,identity-auth,demoed-brittle,subsidiary,OpenAI;Stripe,Delegated checkout tokens; refocused on merchant feeds after ChatGPT Instant Checkout wound down (Mar 2026),AP2;Universal Commerce Protocol;x402,inferred
-AP2 (Agent Payments Protocol),identity-auth,demoed-brittle,open-source-project,Google;FIDO Alliance,Signed spend mandates for agent payments (donated to FIDO Alliance; v0.2 human-not-present),Agentic Commerce Protocol;x402,inferred
+AP2 (Agent Payments Protocol),identity-auth,demoed-brittle,open-source-project,Google;FIDO Alliance,Signed spend mandates for agent payments (FIDO Alliance; v0.2); powers Gemini Tasks checkout via Google Pay (Nov 2026),Agentic Commerce Protocol;x402,official
+AWS AgentCore Identity,identity-auth,shipped-reliable,public,Amazon,Agent credential vault plus On-Behalf-Of token exchange (GA Apr 2026) inside the AgentCore runtime,Microsoft Entra Agent ID;Okta / Auth0,official
+ChatGPT Wallet,identity-auth,demoed-brittle,subsidiary,OpenAI,Agent purchases with card-network tokens and per-purchase biometric approval (US Pro launch Nov 2026),Visa Intelligent Commerce;AP2 (Agent Payments Protocol),official
 CyberArk,identity-auth,shipped-reliable,subsidiary,Palo Alto Networks,Privileged access management extended to agent identities,Okta / Auth0;SailPoint,inferred
 Descope,identity-auth,shipped-reliable,series-a,Lightspeed;GGV,Flow-based agentic authentication,Stytch;WorkOS,inferred
 Entro Security,identity-auth,shipped-reliable,subsidiary,SailPoint,NHI and AI-agent secrets/identity security,Oasis Security;Astrix,inferred
-Mastercard Agent Pay,identity-auth,demoed-brittle,public,Mastercard,Agent Pay tokens on card rails (US and EU issuers enabled) with Verifiable Intent,Visa;ACP,inferred
-Microsoft Entra Agent ID,identity-auth,shipped-reliable,subsidiary,Microsoft,Agents as governed first-class identities (GA 2026; Conditional Access for agents),Okta;Google,official
-Oasis Security,identity-auth,shipped-reliable,unknown,Cyera (acquisition announced Jul 2026),Non-human identity and AI-agent access governance,Astrix;Entro Security,inferred
-Okta / Auth0,identity-auth,shipped-reliable,public,Okta,Cross App Access (ID-JAG) plus Agent SSO and agent gateway; acquiring Permiso,Microsoft Entra;WorkOS,official
-Permiso,identity-auth,shipped-reliable,unknown,Okta (acquisition announced Jul 2026),Identity threat detection and response across human/NHI/agent identities,Oasis Security;CrowdStrike,inferred
+Mastercard Agent Pay,identity-auth,demoed-brittle,public,Mastercard,Agent Pay tokens on card rails (US and EU issuers enabled) with Verifiable Intent; Pay by Bank agent pilots (Nov-Dec 2026),Visa;ACP,inferred
+Microsoft Entra Agent ID,identity-auth,shipped-reliable,subsidiary,Microsoft,Agents as governed first-class identities (GA 2026; Conditional Access for agents; discovery of 60 local agent types in preview Nov 2026),Okta;Google,official
+Oasis Security,identity-auth,shipped-reliable,subsidiary,Cyera,Non-human identity and AI-agent access governance; now operates as Cyera Identity (~$1B acquisition completed Sep 2026),Astrix;Entro Security,official
+Okta / Auth0,identity-auth,shipped-reliable,public,Okta,Cross App Access (ID-JAG) plus Agent SSO and agent gateway; Permiso acquisition closed Aug 2026,Microsoft Entra;WorkOS,official
+Permiso,identity-auth,shipped-reliable,subsidiary,Okta,Identity threat detection and response across human/NHI/agent identities (acquired by Okta; closed Aug 26 2026),Oasis Security;CrowdStrike,official
 SGNL,identity-auth,shipped-reliable,subsidiary,CrowdStrike,Context-aware runtime authorization for human/machine/agent identities,Okta / Auth0;CyberArk,official
 Stytch,identity-auth,shipped-reliable,series-b,Coatue;Benchmark,Embedded agent and user authentication,WorkOS;Descope,inferred
 Universal Commerce Protocol,identity-auth,demoed-brittle,open-source-project,Google,Agent checkout/commerce protocol carrying AP2 with A2A/MCP bindings,Agentic Commerce Protocol;AP2 (Agent Payments Protocol),official
-Visa Intelligent Commerce,identity-auth,demoed-brittle,public,Visa,Tokenized agent card credentials with spend controls,Mastercard Agent Pay;ACP,official
+Visa Intelligent Commerce,identity-auth,demoed-brittle,public,Visa,Tokenized agent card credentials with spend controls; Agentic Ready opened to 140+ merchants/PSPs (Nov 2026),Mastercard Agent Pay;ACP,official
 WorkOS,identity-auth,shipped-reliable,series-b,Sequoia;a16z,Developer-first auth infrastructure for AI apps and agents,Stytch;Descope,inferred
 x402,identity-auth,demoed-brittle,open-source-project,Coinbase;Cloudflare;Linux Foundation,HTTP 402 stablecoin micropayments under x402 Foundation (real commercial volume small),AP2;card networks,inferred
 Adobe AEP Agent Orchestrator,enterprise-platform,shipped-reliable,public,Adobe,Marketing/creative-data-native agents,Salesforce;Microsoft,official
 Atlassian Rovo,enterprise-platform,shipped-reliable,public,Atlassian,Agents across dev/collaboration tools,Microsoft;Glean,official
-AWS Bedrock AgentCore,enterprise-platform,shipped-reliable,public,Amazon,"Model-agnostic managed enterprise agent runtime (harness GA, runtime instances, evaluations); legacy Bedrock Agents moved to Classic",Google Gemini Enterprise;Azure,official
+AWS Bedrock AgentCore,enterprise-platform,shipped-reliable,public,Amazon,"Model-agnostic managed enterprise agent runtime (harness GA, runtime instances, evaluations); re:Invent Dec 2026 adds per-agent/fleet cost visibility, 10x cheaper built-in evals, IAM for Agents and Greenlight policy (preview)",Google Gemini Enterprise;Azure;OpenAI Frontier,official
 Dust,enterprise-platform,shipped-reliable,series-a,Sequoia,Neutral cross-app employee agent platform,Glean;Copilot Studio,inferred
+Fin (formerly Intercom),enterprise-platform,shipped-reliable,subsidiary,Salesforce,"Standalone AI customer-service agent acquired by Salesforce for ~$3.6B (announced Jun 2026, closed by Q3 FY27); run alongside Agentforce",Sierra;Decagon;Zendesk,official
 Google Agentspace / Gemini Enterprise,enterprise-platform,shipped-reliable,subsidiary,Google,Open cross-system enterprise agent layer; A2A-native; Vertex AI folded into Gemini Enterprise Agent Platform (Apr 2026); 8M+ paid seats,Copilot Studio;AWS;OpenAI Frontier,official
 Harvey,enterprise-platform,shipped-reliable,series-d+,Sequoia;Kleiner Perkins;GV,Legal-domain agent platform,Legora;incumbents,inferred
 Kore.ai,enterprise-platform,shipped-reliable,series-d+,Vistara;NVIDIA,Vendor-neutral enterprise CX/conversational agents,Agentforce;Sierra,inferred
-Microsoft Copilot Studio,enterprise-platform,shipped-reliable,public,Microsoft,M365-ubiquitous low-code employee agents (~160k orgs) plus Agent 365 control plane (GA May 2026; 50M+ registered agents),Agentforce;Google Gemini Enterprise,official
+Microsoft Copilot Studio,enterprise-platform,shipped-reliable,public,Microsoft,"M365-ubiquitous low-code employee agents (~160k orgs) plus Agent 365 control plane (50M+ registered agents; Ignite Nov 2026 adds local/shadow-agent discovery, cost management and Entra Agent ID for third-party-platform agents)",Agentforce;Google Gemini Enterprise;AWS Bedrock AgentCore,official
 OpenAI Frontier,enterprise-platform,demoed-brittle,subsidiary,OpenAI,"Model-vendor enterprise platform to build, deploy and manage agents (Feb 2026, limited availability)",Google Gemini Enterprise;AWS Bedrock AgentCore;Microsoft Copilot Studio,official
-Salesforce Agentforce,enterprise-platform,shipped-reliable,public,Salesforce,"CRM-native customer-facing agents; >$1.5B Agentforce ARR (Q2 FY27, broadened definition); multi-model incl. Claude and Bedrock",Microsoft Copilot Studio;ServiceNow;Sierra,official
+Salesforce Agentforce,enterprise-platform,shipped-reliable,public,Salesforce,CRM-native customer-facing agents; >$1.5B Agentforce ARR (Q2 FY27); Q3 FY27 reports 7.2B Agentic Work Units and no ARR; acquired Fin (ex-Intercom) for ~$3.6B; multi-model incl. Claude and Bedrock,Microsoft Copilot Studio;ServiceNow;Sierra,official
 SAP Joule,enterprise-platform,shipped-reliable,public,SAP,ERP/business-process-native agents billed in AI Units; adoption lagging per 2026 DSAG survey,Microsoft;Workday,inferred
-ServiceNow AI Agents,enterprise-platform,shipped-reliable,public,ServiceNow,Workflow-data-fabric IT/HR service agents with cross-system AI Control Tower and AI Passport; $1.7B 2026 AI-ACV target,Copilot Studio;Agentforce,official
+ServiceNow AI Agents,enterprise-platform,shipped-reliable,public,ServiceNow,Workflow-data-fabric IT/HR service agents with cross-system AI Control Tower and AI Passport; $1.7B 2026 AI-ACV target; Action Fabric gateway to meter outside agents,Copilot Studio;Agentforce,official
 UiPath Agentic Automation,enterprise-platform,shipped-reliable,public,UiPath,Agents plus deterministic RPA execution,Automation Anywhere;Microsoft,official
 Workday Illuminate,enterprise-platform,shipped-reliable,public,Workday,"HR/finance-data-native agents with Sana as front door, distributed into Copilot, Gemini Enterprise, Slack and Claude",SAP Joule;Microsoft,official
-A2A (Agent2Agent),standards,shipped-reliable,open-source-project,Linux Foundation (Agentic AI Foundation);Google;AWS;Microsoft;Salesforce;SAP;ServiceNow,Leading agent-to-agent standard; v1.0 stable (Mar 2026); joined AAIF Aug 2026; absorbed IBM ACP,AGNTCY;ANP;MCP Tasks,official
+A2A (Agent2Agent),standards,shipped-reliable,open-source-project,Linux Foundation (Agentic AI Foundation);Google;AWS;Microsoft;Salesforce;SAP;ServiceNow,Leading agent-to-agent standard; v1.0 stable (Mar 2026); joined AAIF Aug 2026; absorbed IBM ACP; A2A tool GA in Microsoft Foundry (Nov 2026),AGNTCY;ANP;MCP Tasks,official
 Agent Router (ex-Envoy AI Gateway),standards,shipped-reliable,open-source-project,Linux Foundation (Agentic AI Foundation);Tetrate,Envoy-based AI gateway with OpenAI-compatible model API and MCP gateway; AAIF project since Sep 2026,agentgateway;proprietary AI gateways,official
 Agent Skills,standards,shipped-reliable,open-source-project,Linux Foundation (Agentic AI Foundation);Anthropic,Portable packaging of reusable agent instructions and resources; contributed to AAIF Oct 2026,AGENTS.md;framework-specific agent definitions,official
 AGENTS.md,standards,shipped-reliable,open-source-project,Linux Foundation (Agentic AI Foundation);OpenAI,Repo-level instruction file for coding agents; AAIF founding project,Agent Skills;vendor-specific rules files,official
 AGNTCY / OASF,standards,demoed-brittle,open-source-project,Linux Foundation;Cisco;Dell;Google Cloud;Oracle;Red Hat,OASF agent schema + SLIM secure messaging transport; complements A2A Agent Cards (separate LF project outside AAIF),A2A Agent Cards;ANP,inferred
 ANP (Agent Network Protocol),standards,research-only,open-source-project,open community,Decentralized DID-based P2P agent networks,A2A,inferred
+IETF agentproto / DAWN,standards,research-only,open-source-project,IETF,IETF working groups chartered Oct 2026 for agent communication building blocks (agentproto) and DNS/mDNS-based agent discovery (DAWN); first met at IETF 127 (Nov 2026),AGNTCY / OASF;W3C community groups,official
 Linux Foundation (Agentic AI Foundation),standards,shipped-reliable,open-source-project,Anthropic;OpenAI;Block;Google;Microsoft;AWS;300+ members,Neutral home for MCP and A2A plus AGENTS.md; goose; agentgateway; Agent Router; Agent Skills; Open Responses; OpenEnv; OpenSandbox (10 projects; Oct 2026),vendor control;IETF;W3C community groups,official
-MCP (Model Context Protocol),standards,shipped-reliable,open-source-project,Linux Foundation (Agentic AI Foundation);Anthropic;OpenAI;Google;Microsoft;AWS,Won the tool/context layer; stateless 2026-07-28 spec; ~half-billion monthly Tier-1 SDK downloads,A2A (Tasks boundary),official
+MCP (Model Context Protocol),standards,shipped-reliable,open-source-project,Linux Foundation (Agentic AI Foundation);Anthropic;OpenAI;Google;Microsoft;AWS,Won the tool/context layer; stateless 2026-07-28 spec; 5B+ cumulative SDK downloads at 2nd anniversary (Nov 2026); Events and Skills extensions in beta; fixed six-month spec cadence (next 2027-03-30),A2A (Tasks boundary),official
 OAuth 2.1 / OIDC,standards,shipped-reliable,open-source-project,IETF,Delegated-authorization foundation reused for agents,proprietary auth,official
 Open Responses,standards,demoed-brittle,open-source-project,Linux Foundation (Agentic AI Foundation);OpenAI,Interoperable model-API specification for agents; contributed to AAIF Oct 2026,vendor model APIs,official
 OpenTelemetry (GenAI),standards,shipped-reliable,open-source-project,CNCF;community,Vendor-neutral agent tracing/observability standard,vendor tracing,official
-WebMCP,standards,demoed-brittle,open-source-project,W3C Web Machine Learning CG;Google;Microsoft,Browser API for web pages to expose tools to in-browser agents; Chrome origin trial,MCP Apps;browser-automation agents,inferred
+WebMCP,standards,demoed-brittle,open-source-project,W3C Web Machine Learning CG;Google;Microsoft,Browser API for web pages to expose tools to in-browser agents; Chrome origin trial from Chrome 149 (ship planned for 157) plus Microsoft Edge origin trial,MCP Apps;browser-automation agents,official
+Daytona,infrastructure,shipped-reliable,series-b,unknown,Fast-starting sandboxes for AI-generated code; ~$1B valuation (Oct 2026),E2B;Modal,inferred
 E2B,infrastructure,shipped-reliable,series-a,unknown,Sandboxed code-execution environments for agents,Modal;Daytona;Browserbase,inferred
-Modal,infrastructure,shipped-reliable,series-a,Redpoint;a16z,Serverless sandboxed compute for agent code execution,E2B;Daytona,inferred
+Modal,infrastructure,shipped-reliable,series-c,Redpoint;a16z,Serverless sandboxed compute for agent code execution; ~$4.65B valuation (May 2026),E2B;Daytona,inferred

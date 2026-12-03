@@ -3,7 +3,7 @@
 A structured technical and competitive reference on the core technologies behind
 autonomous AI agents: the architecture layers, the engineering challenges at each
 layer, the roadmap direction, and the competitive/standards landscape as of
-**November 2026** (updated from the original July 2026 snapshot).
+**early December 2026** (updated from the original July 2026 snapshot, with November and December 2026 refreshes).
 
 This is an **internal technical reference**, not a product roadmap or a single
 company's strategy document. It is organized as one Markdown file per technical
@@ -11,14 +11,33 @@ category, backed by generated charts (matplotlib) and native GitHub-rendered
 Mermaid diagrams. Every competitive claim is tagged with a confidence level and a
 delivery-maturity label (see [methodology](sections/17-appendix-glossary-methodology.md)).
 
-> **Generation date:** 2026-07-22 (original snapshot) · **Last updated:** 2026-11-04
+> **Generation date:** 2026-07-22 (original snapshot) · **Last updated:** 2026-12-03 (previous update 2026-11-04)
 > **Scope:** 15 technical categories + executive summary + master database + appendix (17 files)
-> **Total length:** ~130,000 words across all section files
-> **Master database:** 178 deduplicated companies/entities across 15 categories ([CSV](assets/data/master_competitive_database.csv))
+> **Total length:** ~150,000 words across all section files
+> **Master database:** 196 deduplicated companies/entities across 15 categories ([CSV](assets/data/master_competitive_database.csv))
 > **Visuals:** 34 generated charts + native Mermaid diagrams in every section
 > **中文版 (Chinese):** a Simplified Chinese reference translation is in [`zh-CN/`](zh-CN/README.md) — 仅供参考，以英文原文为准
 
 ---
+
+## December 2026 update
+
+A one-month refresh (November 4 – December 3, 2026). Each of §02–§15 gained a
+**"What changed since November 2026 (December 2026 update)"** log above the November log and a
+**"Sources (December 2026 update)"** list; several November claims were corrected (and the corrections
+flagged), affected charts were regenerated, and the master database grew from 178 to 196 entities
+(18 added, 55 revised). Headlines (details and confidence tags in §01):
+
+- The hyperscalers turned the agent control plane into an identity-and-cost layer: Microsoft Ignite
+  (Agent 365 shadow-agent discovery and per-agent cost management, an MCP Firewall preview, Entra Agent
+  ID) and AWS AgentCore (identity, per-fleet cost visibility, Strands-based runtime).
+- Point releases (Claude Fable 5.2, GPT-6.2, Gemini 4 Neon, Qwen4-Max) competed on cost per long-running
+  task; scores on harder benchmarks increasingly depend on the harness (e.g., Terminal-Bench 4.1 led by a
+  multi-model router).
+- Corrections: OSWorld full-task completion is ~44%, not ~21%; Arize was acquired by Dynatrace; Fin
+  (formerly Intercom) is now part of Salesforce.
+- MCP turned two (5B+ SDK downloads, a fixed six-month spec cycle, next spec 2027-03-30); the first
+  mainstream agent checkouts arrived (ChatGPT Wallet, Gemini via AP2) with a human approving each purchase.
 
 ## November 2026 update
 
@@ -72,7 +91,7 @@ Roadmap and capability claims additionally carry a **confidence level**:
 | 13 | [Agent Identity and Authentication](sections/13-agent-identity-authentication.md) | OAuth-for-agents, delegated credentials, agentic payments |
 | 14 | [Enterprise Agent Platforms](sections/14-enterprise-agent-platforms.md) | Agentforce, Copilot Studio, ServiceNow, vertical platforms |
 | 15 | [Standards and Interoperability](sections/15-standards-interoperability.md) | MCP/A2A status, consolidation path, historical analogues |
-| 16 | [Master Competitive Database](sections/16-master-competitive-database.md) | Consolidated 178-entity table; CSV export; summary charts |
+| 16 | [Master Competitive Database](sections/16-master-competitive-database.md) | Consolidated 196-entity table; CSV export; summary charts |
 | 17 | [Appendix: Glossary and Methodology](sections/17-appendix-glossary-methodology.md) | Terms; confidence-level methodology |
 
 ---
@@ -105,12 +124,13 @@ python3 scripts/<section>_charts.py
 
 ## Caveats
 
-This is a fast-moving field; competitive data is a **November 2026 snapshot** (refreshing the
-original July 2026 snapshot) and will age. Funding stages, adopter lists, and standards status change monthly. Where a
+This is a fast-moving field; competitive data is an **early December 2026 snapshot** (refreshing the
+original July 2026 snapshot via November and December 2026 updates) and will age. Funding stages, adopter lists, and standards status change monthly. Where a
 claim could not be verified to an official source, it is tagged `inferred` or
-`speculative` and should be treated accordingly. During the November 2026 update many primary sites
-could not be fetched directly, so a larger share of new claims rest on secondary reporting and carry
-the `inferred` tag.
+`speculative` and should be treated accordingly. During the November and December 2026 updates many
+primary sites could not be fetched directly, so a larger share of new claims rest on secondary reporting
+and carry the `inferred` tag. AWS re:Invent 2026 was still under way at the December cut-off; its full
+launch list will be picked up in the next refresh.
 
 The Simplified Chinese translation in `zh-CN/` is provided for reference only; where it differs from
 the English text, the English text is authoritative. Charts are not translated.

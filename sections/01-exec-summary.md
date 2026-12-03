@@ -1,13 +1,62 @@
 # 01 — Executive Summary
 
-*Cross-category challenge map for the AI agent stack. Current as of November 2026 (updated from the
-July 22, 2026 snapshot; see "What changed since July 2026" below).*
+*Cross-category challenge map for the AI agent stack. Current as of early December 2026 (builds on the
+July 22, 2026 snapshot, with November and December 2026 updates; see the "What changed" logs below).*
 
 ---
 
 ## The one-paragraph version
 
 The AI agent field in mid-2026 is not one technology maturing evenly; it is fifteen loosely-coupled layers maturing at wildly different rates. The layers closest to the model — tool calling, single-agent orchestration, retrieval, and autonomous coding — have crossed from "demoed" into "shipped and reliable enough to build businesses on." The layers that make agents *safe, accountable, and interoperable* — memory, security, identity, evaluation, and cross-vendor protocols — are still a mix of active engineering bottlenecks and unresolved standards fights. The November 2026 update does not change that picture so much as sharpen it: a new frontier-model generation shipped, the benchmarks that defined the capability layers saturated or were exposed as gameable, the interop standards consolidated further under one neutral foundation, and capital and acquirers moved decisively into the bottleneck layers. The single most important structural fact of 2026 is that the **bottleneck has moved off the model and onto the scaffolding around it**. Frontier models are no longer the limiting reagent for most agent tasks; the limiting reagents are durable memory, trustworthy tool execution, permissioning, and the ability to measure whether an agent is getting better or worse. This document maps all fifteen layers, scores their maturity, names the players in each, and flags where the standards are genuinely unsettled versus where a de-facto winner has already emerged.
+
+---
+
+## What changed since November 2026 (December 2026 update)
+
+A one-month refresh (November 4 – December 3, 2026), dominated by Microsoft Ignite (Nov 17–20), MCP's
+second anniversary (Nov 24–25) and the opening days of AWS re:Invent (from Nov 30; its full launch list
+will be picked up in the next refresh). The month's theme: **the hyperscalers turned the agent control
+plane into an identity-and-cost layer that reaches agents on rival platforms**, while the capability
+layers kept posting gains — measured, increasingly, on harder benchmarks whose scores depend on the
+harness. Details, dates and sources are in the December logs at the top of §02–§15.
+
+- **Models (§04, §05).** Point releases competed on cost per task for long-running agents rather than
+  per-call accuracy: Claude Fable 5.2 / Mythos 5.2 (Nov 9), GPT-6.2 Astra/Sol (Nov 17), Gemini 4 Neon
+  (Nov 18) *(official)* and a closed-weight Qwen4-Max (Nov 16) *(official)*. ARC Prize data showed the
+  harness gap starkly — GPT-6 Astra at 62.7% on the standard harness vs. 99.9% on its vendor's own
+  *(official)* — and METR's Q4 update puts time-horizon doubling at ~3.6 months *(inferred figures)*.
+  Long-loop state is moving into vendor APIs (Anthropic message threads, GPT-6 asynchronous tool calls).
+- **Orchestration and memory (§02, §03).** LangChain raised $300M at $3B (Nov 13) *(official)*; managed
+  runtimes moved into customers' own clouds (Claude Managed Agents self-hosting and on Bedrock; AgentCore
+  rebuilt on the open Strands harness) *(official)*. Memory poisoning became a benchmarked risk
+  *(inferred)*.
+- **Computer use (§08) — a correction.** The OSWorld 2.x leaderboard lists Claude Opus 5 at ~44% full-task
+  completion and ~78% partial credit *(inferred)*, so November's "no clear full-task progress above
+  ~21%" was too pessimistic: full completion roughly doubled, though it remains far from production-grade.
+- **Coding (§09).** A multi-model router, GitHub Copilot Fusion Max, topped Terminal-Bench 4.1 at 71.2%
+  *(official, vendor claim)*, ahead of single-model harnesses; vendor-run SWE-bench Pro is approaching
+  saturation (~90–93%) *(inferred)*.
+- **Retrieval and eval (§07, §11).** Dynatrace's $915M purchase of Arize (closed Oct 1) *(official)*
+  corrects November's description of Arize as independent; CrowdStrike–Fiddler awaits closing. A
+  managed "knowledge layer" is forming between vector DBs and agents (Pinecone Nexus, Microsoft Foundry
+  IQ, AWS Context). OpenTelemetry's GenAI conventions are still not Stable *(official)*.
+- **Security and identity (§12, §13).** Ignite previewed an MCP Firewall, a Dynamic Agent Risk score and
+  Entra Agent ID discovery of local coding agents *(official, preview)*; MCP connections are now drawing
+  CVEs. The first mainstream agent checkouts arrived — ChatGPT Wallet (Nov 13) and Gemini checkout via
+  AP2 (Nov 17) — on card-network tokens with a human approving or capping each purchase *(official)*.
+- **Enterprise and voice (§10, §14).** Agent 365 discovers shadow agents and adds per-agent cost
+  management; AgentCore adds per-agent and per-fleet cost visibility *(official)*. Salesforce stopped
+  reporting Agentforce ARR in favour of "Agentic Work Units" (Q3 FY27) and had closed its ~$3.6B purchase
+  of Fin (formerly Intercom) in September *(official)*; Sierra raised at $30B with >$400M ARR *(official)*.
+  Speech-to-speech list prices reached ~$0.01/min (Microsoft MAI Realtime, preview) *(inferred)*.
+- **Standards (§06, §15).** MCP turned two with 5B+ cumulative SDK downloads, Events and Skills
+  extensions in beta, and a fixed six-month spec cycle — next spec 2027-03-30 *(official)*. A2A is GA in
+  Microsoft Foundry, and the IETF chartered the `agentproto` and DAWN working groups *(official)*.
+
+**Net effect on the scores.** Two cells changed this month (July values remain in parentheses):
+**computer-use** severity 7.5 → 7.0 (full-task completion roughly doubled), and **identity & auth**
+maturity 3.5 → 4.0 (per-agent identities from Microsoft and AWS that span platforms; first mainstream
+agent checkouts). Security, evaluation and planning remain the three highest-severity layers.
 
 ---
 
@@ -177,7 +226,7 @@ These layers have a dominant approach, multiple interchangeable vendors, and rel
 These layers work in demos and break in production. They are the current frontier of *engineering* (not necessarily research) effort.
 
 - **Memory systems (§03).** No settled architecture for durable, consolidating, forgetting memory. Every serious agent product is building bespoke memory, and it is the number-one cause of "the agent forgot what we established yesterday."
-- **Computer-use / browser agents (§08).** Screen understanding and action reliability are demoed-brittle. Task success rates on realistic benchmarks (OSWorld, WebArena-class) remain far below what production use requires.
+- **Computer-use / browser agents (§08).** Screen understanding and action reliability are demoed-brittle. Partial-credit scores on long OSWorld tasks now approach 80–90%, but full-task completion (~44% at best by December 2026) remains far below what production use requires.
 - **Guardrails & security (§12).** Prompt injection remains fundamentally unsolved — there is no robust defense, only defense-in-depth mitigation. This is the single highest-severity bottleneck in the stack because it gates enterprise deployment.
 - **Evaluation & observability (§11).** You cannot reliably measure whether an agent regressed. Benchmarks are gameable and don't predict production behavior; tracing tooling is improving but non-standard.
 - **Identity & auth (§13).** "How does an agent act on my behalf without holding my password" is still being invented. OAuth-for-agents and delegated-credential standards are early.
@@ -209,9 +258,9 @@ The second chart positions each layer on two axes — how mature it is and how c
 
 ## Maturity scoring across all fifteen categories
 
-The table below is the quantitative backbone of this summary. **Maturity** (1–10) captures how close the layer is to commoditized reliability. **Contestedness** (1–10) captures how unsettled the dominant approach and standards are. **Severity** (1–10) captures how much the layer drags on end-to-end reliability. **Bucket** assigns each to one of the three strategic buckets above. Scores are analyst judgment calibrated against the detailed sections, not measured metrics. **November 2026 re-score:** where a score changed since the July snapshot, the July value is shown in parentheses.
+The table below is the quantitative backbone of this summary. **Maturity** (1–10) captures how close the layer is to commoditized reliability. **Contestedness** (1–10) captures how unsettled the dominant approach and standards are. **Severity** (1–10) captures how much the layer drags on end-to-end reliability. **Bucket** assigns each to one of the three strategic buckets above. Scores are analyst judgment calibrated against the detailed sections, not measured metrics. **November/December 2026 re-score:** where a score changed since the July snapshot, the July value is shown in parentheses (December changed computer-use severity and identity maturity).
 
-| # | Category | Maturity | Contested | Severity | Bucket | Dominant approach (Nov 2026) | Leading players |
+| # | Category | Maturity | Contested | Severity | Bucket | Dominant approach (Dec 2026) | Leading players |
 |---|---|:--:|:--:|:--:|---|---|---|
 | 02 | Orchestration frameworks | 8.0 (7.5) | 5.5 (6.0) | 4.0 | Commoditizing | Graph runtimes + hosted agent platforms | LangGraph, MS Agent Framework, Google ADK, vendor SDKs/managed runtimes |
 | 03 | Memory systems | 5.0 (4.5) | 7.5 | 7.5 (8.0) | Bottleneck | Managed memory + offline consolidation, no standard | Mem0, Zep, Letta, vendor-native (Anthropic, Google, AWS) |
@@ -219,12 +268,12 @@ The table below is the quantitative backbone of this summary. **Maturity** (1–
 | 05 | Planning & reasoning | 5.5 (5.0) | 5.0 | 8.0 (8.5) | Bottleneck | Always-on adaptive in-model reasoning | Anthropic, OpenAI, Google, DeepSeek, Qwen |
 | 06 | Multi-agent coordination | 4.5 (4.0) | 7.5 (8.5) | 7.0 | Standards fight | A2A (AAIF) + supervisor/role patterns | AAIF A2A, MS, Anthropic, CrewAI, LangGraph |
 | 07 | Retrieval / grounding | 7.0 | 4.5 (4.0) | 5.0 | Commoditizing | Agentic RAG + agent-native web search APIs | Vector DBs, Exa, Parallel, Perplexity, vendor retrieval |
-| 08 | Computer-use / browser | 4.5 (4.0) | 6.0 | 7.5 (8.0) | Bottleneck | VLM screen understanding + in-browser agents | Anthropic, OpenAI, Google, Perplexity |
+| 08 | Computer-use / browser | 4.5 (4.0) | 6.0 | 7.0 (8.0) | Bottleneck | VLM screen understanding + in-browser agents | Anthropic, OpenAI, Google, Perplexity |
 | 09 | Coding agents | 8.0 (7.5) | 5.5 | 3.5 | Commoditizing | Agentic harness on frontier model | Claude Code, Cursor (SpaceX), Codex, Devin, Copilot |
 | 10 | Voice & multimodal | 6.5 (6.0) | 5.0 | 5.5 (6.0) | Bottleneck-ish | Full-duplex speech-to-speech models | OpenAI, Google, ElevenLabs, xAI, startups |
-| 11 | Evaluation & observability | 5.0 (4.5) | 6.0 (6.5) | 8.5 | Bottleneck | Tracing + LLM-as-judge; vendors consolidating | LangSmith, Braintrust, Arize, Langfuse (ClickHouse), Datadog/Splunk |
+| 11 | Evaluation & observability | 5.0 (4.5) | 6.0 (6.5) | 8.5 | Bottleneck | Tracing + LLM-as-judge; vendors consolidating | LangSmith, Braintrust, Arize (Dynatrace), Langfuse (ClickHouse), Datadog/Splunk |
 | 12 | Guardrails & security | 3.5 | 7.0 | 9.0 | Bottleneck | Defense-in-depth, no robust fix | Check Point/Lakera, Palo Alto, CrowdStrike, Cisco, vendor |
-| 13 | Identity & auth | 3.5 (3.0) | 7.5 (8.0) | 7.5 | Standards fight | OAuth/MCP enterprise auth, agent IDs | Okta/Auth0, Microsoft Entra, CyberArk, card networks |
+| 13 | Identity & auth | 4.0 (3.0) | 7.5 (8.0) | 7.5 | Standards fight | OAuth/MCP enterprise auth, cross-platform agent IDs | Okta/Auth0, Microsoft Entra, AWS, CyberArk, card networks |
 | 14 | Enterprise platforms | 6.5 (6.0) | 7.5 (7.0) | 5.0 | Contested | Cross-vendor agent control planes | Microsoft, Salesforce, ServiceNow, Google, OpenAI |
 | 15 | Standards & interop | 5.0 (4.0) | 7.0 (9.0) | 6.0 (6.5) | Standards fight | MCP + A2A under AAIF | Agentic AI Foundation (LF), all majors |
 | — | Infrastructure / runtime | 6.5 | 5.0 | 5.5 | Commoditizing | Sandboxed execution + serverless | E2B, Modal, Daytona, cloud vendors |
@@ -255,7 +304,7 @@ A second view of the same data, collapsed to the three-bucket verdict and the si
 
 Threads that recur across every section, stated once here.
 
-**1. The model is no longer the bottleneck for most tasks.** Frontier models in late 2026 (Claude Opus 5.5 / Fable 5.1, the GPT-6 family, Gemini 4, and strong open weights such as DeepSeek V4, Qwen3.6 and Kimi K3) are individually capable enough that agent failures overwhelmingly trace to memory loss, tool-execution errors, bad long-horizon planning, or missing guardrails — not to the model being unable to reason. This inverts the 2023–2024 situation and reorients where the value accrues: toward the scaffolding companies.
+**1. The model is no longer the bottleneck for most tasks.** Frontier models in late 2026 (Claude Fable 5.2 / Opus 5.5, GPT-6.2, Gemini 4 Neon/Argon, and strong open weights such as DeepSeek V4, Qwen3.8 and Kimi K3.1) are individually capable enough that agent failures overwhelmingly trace to memory loss, tool-execution errors, bad long-horizon planning, or missing guardrails — not to the model being unable to reason. This inverts the 2023–2024 situation and reorients where the value accrues: toward the scaffolding companies.
 
 **2. Standards consolidated faster than expected at the tool layer, then at the agent layer too.** MCP going from an Anthropic experiment (late 2024) to a Linux-Foundation-governed standard (via the Agentic AI Foundation, December 2025) backed by OpenAI, Google, Microsoft, and AWS is one of the fastest standards convergences in recent computing history — closer to the speed of a de-facto winner like JSON than a committee standard like SOAP. A2A followed about a year behind: v1.0 in March 2026 and into the same foundation in August 2026, with IBM's competing ACP already folded in. The open standards questions have moved to identity, payments, and the MCP/A2A boundary. This is covered in depth in §15.
 
@@ -319,4 +368,4 @@ as possible.
 
 Sections 02–15 each take one layer, describe the dominant approaches and their failure modes, tabulate the competitive/standards landscape (10+ players where the category supports it), and provide diagrams and charts. Section 16 consolidates every company mentioned into a single 100+ row master table (also exported as CSV). Section 17 is the glossary and the confidence-level methodology that governs every claim in the document. Throughout, three labels recur — **shipped-reliable**, **demoed-brittle**, **research-only** — and every roadmap claim carries a confidence tag of **official**, **inferred**, or **speculative**.
 
-*(Section word count target: 2,500. This section: ~3,800 including the November 2026 update.)*
+*(Section word count target: 2,500. This section: ~4,400 including the November and December 2026 updates.)*

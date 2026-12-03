@@ -1,7 +1,7 @@
 # 17 — Appendix: Glossary and Methodology
 
 *Terms of art used throughout, and the confidence/maturity methodology that governs every claim in
-this document. Target: 3,000 words. Updated November 2026.*
+this document. Target: 3,000 words. Updated December 2026.*
 
 ---
 
@@ -100,6 +100,17 @@ A few notes on how this document was built, for the reader's calibration:
   vendor-reported benchmark scores — with that in mind. Where sources conflicted (common for
   benchmark numbers and funding figures), the document notes the uncertainty rather than picking a
   false precision.
+- **December 2026 update.** A second refresh (covering roughly Nov 4 – Dec 3, 2026) added a
+  "What changed since November 2026 (December 2026 update)" log above the November log in §01–§16
+  and, in §02–§15, a "Sources (December 2026 update)" list after the November sources. The master database grew from
+  178 to 196 entities (18 added, 55 revised), mostly ownership changes and new retrieval/memory,
+  identity and voice entries. Several November claims were **corrected rather than silently
+  overwritten** — e.g., Arize's acquirer (Dynatrace), the OSWorld full-task completion figure (~44%,
+  not ~21%), and the funding stages of Mastra and Pydantic AI — and each correction is called out in
+  the relevant section's December log. AWS re:Invent 2026 was still in progress at the cut-off, so
+  late-week announcements may be missing or described from early coverage; those claims are tagged
+  `inferred`. As before, many claims rest on search-result summaries and secondary press rather than
+  fetched primary pages.
 - **Quantitative figures are directional.** Benchmark scores, funding amounts, adoption counts, and
   market sizes are approximate and often vendor-reported or single-source; they are used to convey
   *magnitude and trend*, not exact truth. Charts explicitly label their data as inferred/illustrative
@@ -268,14 +279,14 @@ Five threads recur across the sections and are collected here for reference:
 ## Document metadata
 
 - **Generation date:** 2026-07-22 (original snapshot)
-- **Last updated:** 2026-11-04 (November 2026 update across all sections)
+- **Last updated:** 2026-12-03 (December 2026 update across all sections; previous update 2026-11-04)
 - **Scope:** 15 technical categories + executive summary + master database + this appendix (17 files)
-- **Total length:** ~130,000 words across all section files (English)
-- **Master database:** 178 deduplicated entities across 15 categories (exported CSV)
+- **Total length:** ~150,000 words across all section files (English)
+- **Master database:** 196 deduplicated entities across 15 categories (exported CSV)
 - **Charts:** generated via matplotlib from data in `assets/data/`, regenerable via `scripts/`
 - **Diagrams:** Mermaid, rendered natively by GitHub
 - **Translation:** a Simplified Chinese reference translation lives in `zh-CN/` (reference only; the English text is authoritative)
-- **Caveat:** a November 2026 snapshot of a monthly-moving field; competitive specifics (funding,
+- **Caveat:** a December 2026 snapshot of a monthly-moving field; competitive specifics (funding,
   ownership, benchmark numbers) age fastest, the categorical structure ages slowest.
 
-*Word count target: 3,000. This section: ~3,500 (verified via `wc`).*
+*Word count target: 3,000. This section: ~3,600 (verified via `wc`).*
