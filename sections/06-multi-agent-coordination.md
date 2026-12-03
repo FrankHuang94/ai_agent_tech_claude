@@ -2,7 +2,8 @@
 
 *How agents work together. Agent-to-agent protocols (MCP, A2A, ACP), delegation and
 role specialization, and the coordination failure modes that make multi-agent systems
-brittle. Target: 7,000 words. Current as of November 2026 (snapshot of July 22, 2026, updated).*
+brittle. Target: 7,000 words. Current as of early December 2026 (builds on the July 22, 2026
+snapshot; updated November and December 2026).*
 
 ---
 
@@ -27,6 +28,66 @@ These are different claims about different things. The *coordination* is hard an
 often brittle; the *plumbing* for coordination is standardizing rapidly. This section
 covers both — the engineering reality of getting agents to cooperate reliably, and the
 standards landscape that is settling how they talk.
+
+---
+
+## What changed since November 2026 (December 2026 update)
+
+The month did not change this section's verdict, but it moved both halves in the expected
+direction. On the *plumbing* side, the MCP/A2A boundary flagged in November got sharper. Around its
+second anniversary MCP shipped the first of its "agentic messaging primitives", an Events extension
+at beta. A2A became a generally available delegation tool in Microsoft's cloud and reportedly has a
+v1.1 release candidate with live two-way messaging. On the *coordination* side, no new controlled
+study changed the evidence. The big vendor conferences (Microsoft Ignite, AWS re:Invent) spent their
+agent announcements on governing fleets of agents: registries, inventories, firewalls and per-agent
+identities. That fits this section's view that trust and governance, not message formats, are what
+hold multi-agent systems back.
+
+**Dated log of material developments:**
+
+- **Aug 2026 (missed): AWS Agent Registry reaches GA.** It catalogs agents, tools, skills and MCP
+  servers across accounts, and an agent record can be described by an A2A Agent Card or an MCP
+  server descriptor *(official)*
+  ([AWS](https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available/)).
+- **Oct 29, 2026 (missed): A2A v1.1.0 release candidate**, reportedly. It adds `SendLiveMessage` for
+  two-way streaming while a task runs, lets clients write artifacts, and defines an
+  `application/a2a-agent-card+json` media type. The stable release is still v1.0.1 *(inferred; single
+  secondary source)* ([PPC Land](https://ppc.land/agent2agent-protocol-a2a/)).
+- **Nov 11, 2026: MCP moves to a fixed six-month specification cadence** (SEP-3398). The next
+  revision is targeted for 2027-03-30, replacing an earlier December 2026 target. Proposals that are
+  not ready slip to a later cycle instead of delaying a release *(official)*
+  ([MCP blog](https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/)). Moving Tasks into the
+  core spec therefore cannot happen before March 2027 *(inferred)*.
+- **Nov 17–20, 2026 (Microsoft Ignite): A2A goes GA in Microsoft Foundry.** The A2A tool, on
+  protocol v1.0, lets Foundry agents delegate to other Foundry agents or to external A2A agents. A2A
+  endpoints are GA on prompt agents and in preview on hosted agents *(official)*
+  ([Foundry blog](https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/);
+  [Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/agent-to-agent?pivots=python)).
+  Recaps also report a GA Durable Task extension for Microsoft Agent Framework (durable, resumable
+  multi-agent workflows) and A2A hand-offs in Azure SRE Agent (preview) *(inferred)*
+  ([Ignite list](https://github.com/matthansen0/matts-ignite-2026-list)).
+- **Nov 24–25, 2026: MCP turns two.** The maintainers report more than 5 billion cumulative SDK
+  downloads, over 4.5 billion of them in the past year. The **Events** extension (SEP-3415), which
+  lets servers proactively notify clients of state changes, is at beta, and a file-transfer extension
+  is in draft *(official)* ([MCP blog](https://blog.modelcontextprotocol.io/posts/mcp-turns-two/);
+  [Events extension](https://modelcontextprotocol.io/extensions/events/overview)). Anthropic marked
+  the date by bringing Skills, long-running Tasks and file uploads over MCP to Claude *(official, via
+  trade press)* ([The New Stack](https://thenewstack.io/mcp-skills-tasks-claude/)).
+- **Nov 2026: research turns to discovery trust.** A new paper studies how to secure A2A Agent Cards
+  at the operational trust boundary, which is the "discovery and trust" step in the hand-off diagram
+  below *(inferred; paper)* ([arXiv 2611.18887](https://arxiv.org/abs/2611.18887)).
+- **Dec 1–3, 2026 (AWS re:Invent, in progress): fleet governance, not new protocols.** AWS added
+  per-agent and per-fleet cost visibility to Bedrock AgentCore *(official)*
+  ([AWS](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/)).
+  Recaps report previews of IAM identities for agents and a cross-cloud agent inventory (AWS
+  Continuum) *(inferred; secondary recaps)*
+  ([Logicata recap](https://www.logicata.com/blog/31-announcements-aws-reinvent-2026-keynote/)). No new
+  A2A or MCP protocol announcement had been found as of December 3.
+
+**Net effect.** "When is delegated work an MCP Task and when is it an A2A task?" is now a sharper
+question. MCP has Tasks plus Events, A2A is adding live messaging inside a task, and the AAIF has not
+yet published guidance on the boundary. Coordination reliability is unchanged. This month's new
+tooling helps operators *manage* many agents; it does not make agents cooperate better.
 
 ---
 
@@ -139,7 +200,8 @@ different layer, and they compose rather than compete head-to-head**:
   discover each other (via "Agent Cards" advertising capabilities), delegate tasks, and
   exchange results across organizational and framework boundaries. Google-originated,
   Linux-Foundation-governed (inside the Agentic AI Foundation since August 2026), v1.0
-  stable since March 2026, 150+ supporting organizations. This is the leading
+  stable since March 2026, 150+ supporting organizations, and a generally available
+  delegation tool in Microsoft Foundry since November 2026. This is the leading
   agent-to-agent standard.
 - **ACP (Agent Communication Protocol)**, from IBM Research's BeeAI project, mapped agent
   interactions onto REST/HTTP verbs (POST to create a task, GET status, etc.) — a
@@ -169,7 +231,10 @@ by merger in 2025), not across them. *Nov 2026 caveat:* with MCP's Tasks extensi
 roadmap toward server-initiated events, MCP is growing primitives for long-running
 delegated work, so the boundary between the layers needs a design rule. A reasonable one is
 to use MCP when the remote side is a *capability you invoke* and A2A when it is an *autonomous
-agent you delegate to* *(inferred)*.
+agent you delegate to* *(inferred)*. *Dec 2026:* the overlap grew. MCP's Events extension reached
+beta in November and Claude now runs long-running Tasks over MCP, while A2A's v1.1 release candidate
+reportedly adds live two-way messaging inside a running task *(official / inferred)*. The design
+rule above still holds.
 
 ---
 
@@ -181,12 +246,16 @@ The adoption trajectory is one of the faster standards convergences in computing
 
 MCP went from an Anthropic experiment (late 2024) to hundreds of supporting
 organizations and 18,000+ community-indexed servers within ~18 months. By October 2026,
-third-party censuses counted roughly 43,000–47,500 servers in its registry *(inferred)*,
-and its Tier-1 SDKs reported close to half a billion downloads a month *(official)*. A2A
+third-party censuses counted roughly 43,000–47,500 servers in its registry *(inferred)*.
+Its Tier-1 SDKs reported close to half a billion downloads a month in July *(official)*, and by
+MCP's second anniversary in November 2026 its SDKs had passed 5 billion cumulative downloads,
+4.5 billion of them in the preceding year *(official)*. A2A
 launched (April 2025), reached 50+ partners at donation to the Linux Foundation, and passed
-150 organizations within its first year. Both are now in the Linux Foundation's
+150 organizations within its first year; in November 2026 Microsoft made it a generally
+available delegation tool in Foundry. Both are now in the Linux Foundation's
 **Agentic AI Foundation** (MCP since December 2025, A2A since August 17, 2026), whose
-membership passed 300 organizations in October 2026. That is the decisive governance
+membership passed 300 organizations in October 2026 (305; no newer count had been published
+by early December). That is the decisive governance
 signal: **the major vendors chose vendor-neutral stewardship over
 proprietary control**, dramatically de-risking adoption. When OpenAI, Google, Microsoft,
 AWS, and Anthropic all back Linux-Foundation-governed protocols, the "which standard
@@ -367,8 +436,8 @@ in standards (not products), the table mixes protocols and implementers.
 
 | Entity | Type | Maturity | Layer addressed | Backers (confidence) | Differentiator | Competes with |
 |---|---|---|---|---|---|---|
-| **MCP** | Standard | shipped-reliable | Tool/context connection (+ Tasks extension) | LF Agentic AI Foundation; all majors (official) | Won the tool layer; stateless `2026-07-28` spec; tens of thousands of servers | (none in its layer); A2A at the Tasks boundary |
-| **A2A** | Standard | demoed→reliable | Agent-to-agent | Google→LF→AAIF (Aug 2026); 150+ orgs (official) | Leading agent-to-agent standard; Agent Cards; v1.0 (Mar 2026) | MCP Tasks (boundary), AGNTCY |
+| **MCP** | Standard | shipped-reliable | Tool/context connection (+ Tasks, Events extensions) | LF Agentic AI Foundation; all majors (official) | Won the tool layer; stateless `2026-07-28` spec; Events extension beta (Nov 2026); 5B+ cumulative SDK downloads | (none in its layer); A2A at the Tasks boundary |
+| **A2A** | Standard | demoed→reliable | Agent-to-agent | Google→LF→AAIF (Aug 2026); 150+ orgs (official) | Leading agent-to-agent standard; Agent Cards; v1.0 (Mar 2026); GA tool in Microsoft Foundry (Nov 2026); v1.1 RC (inferred) | MCP Tasks/Events (boundary), AGNTCY |
 | **ACP (IBM)** | Standard | merged (Aug 2025) | Agent-to-agent messaging | IBM→LF; folded into A2A (official) | REST/HTTP-verb agent messaging; repo archived, migration guide to A2A | (now part of A2A) |
 | **ANP** | Standard | research→demoed | Decentralized agent networks | Open community (inferred) | DID identity, P2P, JSON-LD graphs | A2A (different vision) |
 | **AP2** | Standard | demoed-brittle | Agent payments | Google→FIDO Alliance (Apr 2026); Mastercard (official) | Authorized agent transactions (§13); v0.2 | x402, card-network schemes |
@@ -376,16 +445,19 @@ in standards (not products), the table mixes protocols and implementers.
 | **AGNTCY (OASF / SLIM)** | Standard | demoed-brittle | Agent discovery/identity/transport | Cisco, Dell, Google Cloud, Oracle, Red Hat; LF (official) | Open agent schema (maps to Agent Cards); SLIM secure messaging (inferred) | A2A Agent Cards |
 | **LangGraph (multi-agent)** | Framework | shipped-reliable | Implementation | LangChain (official) | Graph-based multi-agent w/ supervisor patterns | CrewAI, MS Agent Framework |
 | **CrewAI** | Framework | shipped-reliable | Implementation | Insight (official) | Role/crew multi-agent ergonomics | MS Agent Framework, LangGraph |
-| **MS Agent Framework (ex-AutoGen)** | Framework | shipped-reliable | Implementation | Microsoft (official) | 1.0 GA Apr 2026; AutoGen + Semantic Kernel successor; A2A v1 support | CrewAI, LangGraph, Google ADK |
+| **MS Agent Framework (ex-AutoGen)** | Framework | shipped-reliable | Implementation | Microsoft (official) | 1.0 GA Apr 2026; AutoGen + Semantic Kernel successor; A2A v1 support; Durable Task extension GA (Nov 2026, inferred) | CrewAI, LangGraph, Google ADK |
 | **Google ADK + A2A** | Framework+std | shipped-reliable | Implementation | Google (official) | A2A-native multi-agent; 2.x graph-based engine (inferred) | MS Agent Framework |
 | **OpenAI Agents SDK (handoffs)** | Framework | shipped-reliable | Implementation | OpenAI (official) | Agent "handoffs" primitive | Claude sub-agents |
-| **Claude Agent SDK (sub-agents)** | Framework | shipped-reliable | Implementation | Anthropic (official) | Sub-agent spawning w/ isolation; MCP Tasks for long-running calls (inferred) | OpenAI handoffs |
+| **Claude Agent SDK (sub-agents)** | Framework | shipped-reliable | Implementation | Anthropic (official) | Sub-agent spawning w/ isolation; long-running Tasks, Skills and file uploads over MCP in Claude (Nov 2026) | OpenAI handoffs |
 | **IBM BeeAI / watsonx Orchestrate** | Platform | shipped-reliable | Enterprise multi-agent | IBM (official) | Enterprise orchestration; ACP heritage now channelled into A2A (inferred) | MS, Google |
+| **Microsoft Foundry Agent Service** | Platform | shipped-reliable | Enterprise multi-agent + A2A delegation | Microsoft (official) | A2A tool GA on protocol v1.0 (Nov 2026); delegates to Foundry or external A2A agents | AWS AgentCore, Gemini Enterprise Agent Platform |
+| **AWS Agent Registry (AgentCore)** | Platform | shipped-reliable | Agent discovery / registry | AWS (official) | GA Aug 2026; indexes agents, tools, skills and MCP servers, with A2A Agent Cards as a record type | Microsoft Agent 365, AGNTCY directory (inferred) |
 | **Cisco / Outshift (AGNTCY)** | Consortium | demoed-brittle | Standards + infra | Cisco (official) | "Internet of Agents" infra push; now complementary to A2A (inferred) | — |
 | **Agentic AI Foundation (AAIF)** | Governance body | shipped-reliable | Neutral home for MCP, A2A + 8 projects | Linux Foundation; 300+ members (official) | Single foundation for tool and agent-to-agent layers | — |
 
-That is sixteen entries spanning standards, frameworks, platforms, and governance — well
-past ten. The structural read: **the standards have consolidated under one Linux
+That is eighteen entries spanning standards, frameworks, platforms, and governance — well
+past ten (the December 2026 update added Microsoft Foundry and AWS Agent Registry, the two
+hyperscaler products that now carry A2A delegation and Agent Card discovery). The structural read: **the standards have consolidated under one Linux
 Foundation umbrella (the AAIF) with broad backing, while the *implementation* is done by
 the same frameworks from §02.** Multi-agent competitive dynamics are therefore a mix of a
 standards story and the framework story already told. The snapshot named **A2A vs. ACP**
@@ -471,7 +543,9 @@ standards wars of the past. — *Nov 2026: outcomes (1) and (2) are what happene
 into A2A under shared LF governance in August 2025, and A2A then
 joined MCP in the Agentic AI Foundation in August 2026.* The next reconciliation to watch is
 between **MCP's Tasks extension and A2A's task model**, two long-running-delegation
-designs now governed by the same foundation *(speculative)*.
+designs now governed by the same foundation *(speculative)*. — *Dec 2026: the overlap widened.
+MCP's Events extension reached beta and A2A's v1.1 release candidate reportedly adds live in-task
+messaging; no AAIF-level boundary guidance has appeared yet.*
 
 ## When multi-agent actually wins: three concrete cases
 
@@ -739,7 +813,8 @@ multi-agent *plumbing* took off.
 specific jobs* (parallelism, isolation, scoping) rather than a default, now backed by
 controlled studies of when coordination pays. The protocols consolidated under one roof:
 A2A v1.0 in March, MCP's stateless `2026-07-28` spec with long-running Tasks in July, and A2A
-joining MCP in the Agentic AI Foundation in August. The frontier has moved to the trust/
+joining MCP in the Agentic AI Foundation in August. In November MCP turned two with an Events
+extension at beta, and A2A became a GA delegation tool in Microsoft Foundry. The frontier has moved to the trust/
 identity substrate needed for the more ambitious cross-org and open-network visions. The
 arc rhymes with the rest of the stack — hype, reckoning, sober synthesis — and lands in
 the same place: a real capability with a real, bounded set of appropriate uses, plus a
@@ -759,14 +834,18 @@ standards layer maturing faster than the reliability layer beneath it.
   constraint on inter-organizational multi-agent, and a major 2026–2027 focus. — *Nov
   2026: confirmed as the focus. Agent identity and delegation is a named priority on MCP's
   August roadmap, NIST's CAISI initiative and FIDO's new working groups target it, and it
-  dominated the October AAIF conference agenda. It is not yet solved.*
+  dominated the October AAIF conference agenda. It is not yet solved.* — *Dec 2026: still the
+  focus. Ignite and re:Invent centered on agent identities, inventories and MCP access controls,
+  and the IETF's new `agentproto` and DAWN working groups held their first meetings in November.*
 - **Coordination reliability improves slowly** *(inferred; medium confidence).* The
   distributed-systems-plus-nondeterminism difficulty is fundamental; tooling
   (verification, tracing across agents, coordination primitives) improves gradually, but
   multi-agent stays harder to make reliable than single-agent for the foreseeable
   future. Supervised patterns with verification remain the reliable default. — *Nov 2026:
   consistent with new evidence. Controlled studies (Dec 2025, Sep 2026) find gains bounded by
-  task structure; no step-change in coordination reliability has been reported.*
+  task structure; no step-change in coordination reliability has been reported.* — *Dec 2026:
+  unchanged. New GA tooling (for example Microsoft's Durable Task extension) makes multi-agent
+  workflows more durable, not better coordinated.*
 - **The "internet of agents" vision stays largely aspirational** *(speculative; medium
   confidence).* Decentralized, open, permissionless agent networks (ANP's vision) are
   compelling but gated on identity, trust, security, and economic-incentive problems that
@@ -781,7 +860,10 @@ standards layer maturing faster than the reliability layer beneath it.
   *(speculative; medium confidence).* With MCP Tasks heading into the core spec and
   server-initiated events on MCP's roadmap, both AAIF protocols now model asynchronous
   delegated work. Expect AAIF-level guidance, bridging or profile work in 2027 that clarifies
-  "invoke a capability" (MCP) versus "delegate to an agent" (A2A), rather than a turf war.
+  "invoke a capability" (MCP) versus "delegate to an agent" (A2A), rather than a turf war. — *Dec
+  2026: convergence continuing, guidance not yet. MCP Events reached beta and A2A v1.1 is in release
+  candidate (reported). MCP's next spec is fixed for 2027-03-30, so any move of Tasks into the core
+  waits until then.*
 - **New (Nov 2026): sandboxes and environments become standard multi-agent infrastructure**
   *(inferred; medium confidence).* OpenSandbox and OpenEnv joining the AAIF suggests the
   execution environment that sub-agents run in, and the environments used to evaluate
@@ -864,8 +946,8 @@ reliable than a single agent, which is why the "only when needed" guidance stand
   MCP's Tasks extension now makes the *boundary* between them a real design decision.
 - **Standards are consolidating fast under the Linux Foundation** with broad vendor
   backing — MCP won its layer; A2A leads the agent-to-agent layer ~1 year behind. As of
-  Nov 2026 both sit in the Agentic AI Foundation (300+ members), and the former ACP
-  alternative has merged into A2A.
+  early Dec 2026 both sit in the Agentic AI Foundation (300+ members), the former ACP
+  alternative has merged into A2A, and hyperscalers ship A2A delegation as a GA product.
 - **Coordination reintroduces every distributed-systems hard problem** (dropped/
   duplicated tasks, error cascade, deadlock, drift, fragmentation) plus non-determinism,
   with immature tooling — which is why the layer scores low on maturity.
@@ -878,7 +960,7 @@ reliable than a single agent, which is why the "only when needed" guidance stand
   concretely require it** — otherwise a single well-tooled agent avoids all the
   coordination difficulty.
 
-*Word count target: 7,000. This section: ~8,700 (verified via `wc`; includes the November 2026 update).*
+*Word count target: 7,000. This section: ~9,900 (verified via `wc`; includes the November and December 2026 updates).*
 
 ## Sources (November 2026 update)
 
@@ -902,3 +984,19 @@ reliable than a single agent, which is why the "only when needed" guidance stand
 - Coinbase — x402 Foundation: https://docs.cdp.coinbase.com/x402/support/x402-foundation
 - LocalCan — State of MCP server development (Oct 2026 registry census): https://www.localcan.com/blog/state-of-mcp-server-development
 
+
+## Sources (December 2026 update)
+
+- MCP blog — MCP turns two (Nov 2026; 5B+ cumulative SDK downloads, Events beta, file-transfer draft): https://blog.modelcontextprotocol.io/posts/mcp-turns-two/
+- MCP blog — release cycle (SEP-3398; next spec 2027-03-30) (Nov 11, 2026): https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/
+- MCP — Events extension overview (SEP-3415, beta): https://modelcontextprotocol.io/extensions/events/overview
+- The New Stack — Anthropic brings Skills, long-running Tasks and file uploads over MCP to Claude (Nov 24, 2026): https://thenewstack.io/mcp-skills-tasks-claude/
+- PPC Land — A2A status (v1.0.1 stable; v1.1.0 RC tagged Oct 29, 2026; secondary): https://ppc.land/agent2agent-protocol-a2a/
+- Microsoft Foundry blog — What's new in Microsoft Foundry at Ignite 2026 (A2A tool GA): https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/
+- Microsoft Learn — Connect to an A2A agent endpoint from Foundry Agent Service: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/agent-to-agent?pivots=python
+- Community list of Microsoft Ignite 2026 updates (secondary): https://github.com/matthansen0/matts-ignite-2026-list
+- AWS — AWS Agent Registry generally available (Aug 2026): https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available/
+- AWS — AgentCore cost visibility for agents and fleets (re:Invent, Dec 2026): https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/
+- Logicata — announcements from Matt Garman's re:Invent 2026 keynote (secondary): https://www.logicata.com/blog/31-announcements-aws-reinvent-2026-keynote/
+- arXiv 2611.18887 — Securing Agent Cards at the Operational Trust Boundary of the Agent2Agent Protocol: https://arxiv.org/abs/2611.18887
+- IETF blog — new working groups at IETF 127 (agentproto, DAWN): https://www.ietf.org/blog/ietf127-new-topics/

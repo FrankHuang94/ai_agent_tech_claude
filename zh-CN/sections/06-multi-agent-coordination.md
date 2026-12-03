@@ -2,7 +2,7 @@
 
 > **说明：** 本文为英文原文 [`sections/06-multi-agent-coordination.md`](../../sections/06-multi-agent-coordination.md) 的简体中文参考译文，仅供参考；如有出入，以英文原文为准。
 
-*智能体如何协同工作。智能体间协议（MCP、A2A、ACP）、委派与角色专业化，以及使多智能体系统变得脆弱的协调失效模式。目标篇幅：7,000 词。内容截至 2026 年 11 月（基于 2026 年 7 月 22 日快照更新）。*
+*智能体如何协同工作。智能体间协议（MCP、A2A、ACP）、委派与角色专业化，以及使多智能体系统变得脆弱的协调失效模式。目标篇幅：7,000 词。内容截至 2026 年 12 月初（基于 2026 年 7 月 22 日快照，并于 2026 年 11 月和 12 月更新）。*
 
 ---
 
@@ -14,6 +14,34 @@
 2. **用于智能体间通信的*协议*正在迅速整合**——MCP 赢得了工具层，A2A 正在赢得智能体间层（它在 2025 年吸收了 IBM 的竞争协议 ACP），两者如今都隶属于 Linux 基金会旗下的 Agentic AI Foundation（A2A 自 2026 年 8 月起加入），互操作性技术栈正呈现出清晰可辨的形态。
 
 这是关于不同事物的不同论断。*协调*很难，而且常常很脆弱；而协调所需的*管道*正在迅速标准化。本节同时涵盖两者——既包括让智能体可靠协作的工程现实，也包括正在确定智能体之间如何对话的标准格局。
+
+---
+
+## 2026 年 11 月以来的变化（2026 年 12 月更新）
+
+本月并未改变本节的结论，但两半都沿预期方向前进了一步。在*管道*一侧，11 月指出的 MCP/A2A 边界问题变得更加尖锐：MCP 在两周年前后发布了其"智能体消息传递原语"中的第一项——处于 beta 阶段的 Events 扩展；A2A 则在微软云中成为正式可用（GA）的委派工具，据报道还有一个支持实时双向消息传递的 v1.1 候选版本。在*协调*一侧，没有新的受控研究改变现有证据。各大厂商会议（Microsoft Ignite、AWS re:Invent）把智能体相关发布都集中在治理智能体集群上：注册表、清单、防火墙以及每个智能体的独立身份。这与本节的观点一致：制约多智能体系统的是信任与治理，而不是消息格式。
+
+**重要进展日志（按日期）：**
+
+- **2026 年 8 月（遗漏）：AWS Agent Registry 正式可用（GA）。** 它跨账户编目智能体、工具、技能和 MCP 服务器，智能体记录可以用 A2A Agent Card 或 MCP 服务器描述符来描述 *(official)*
+  ([AWS](https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available/))。
+- **2026 年 10 月 29 日（遗漏）：A2A v1.1.0 候选版本**（据报道）。它新增了 `SendLiveMessage`，可在任务运行期间进行双向流式通信；允许客户端写入产出物（artifacts）；并定义了 `application/a2a-agent-card+json` 媒体类型。稳定版本仍为 v1.0.1 *(inferred；单一二手来源)* ([PPC Land](https://ppc.land/agent2agent-protocol-a2a/))。
+- **2026 年 11 月 11 日：MCP 改为固定的六个月规范发布周期**（SEP-3398）。下一版修订的目标日期为 2027-03-30，取代此前 2026 年 12 月的目标。尚未就绪的提案顺延到后续周期，而不是推迟发布 *(official)*
+  ([MCP blog](https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/))。因此，将 Tasks 移入核心规范最早也要到 2027 年 3 月 *(inferred)*。
+- **2026 年 11 月 17–20 日（Microsoft Ignite）：A2A 在 Microsoft Foundry 中正式可用。** 基于协议 v1.0 的 A2A 工具让 Foundry 智能体可以把工作委派给其他 Foundry 智能体或外部 A2A 智能体。A2A 端点在 prompt 智能体上已 GA，在托管（hosted）智能体上处于预览阶段 *(official)*
+  ([Foundry blog](https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/)；
+  [Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/agent-to-agent?pivots=python))。
+  会议综述还提到 Microsoft Agent Framework 的 Durable Task 扩展已 GA（支持持久、可恢复的多智能体工作流），以及 Azure SRE Agent 支持 A2A 交接（预览） *(inferred)*
+  ([Ignite list](https://github.com/matthansen0/matts-ignite-2026-list))。
+- **2026 年 11 月 24–25 日：MCP 两周年。** 维护者报告 SDK 累计下载量超过 50 亿次，其中逾 45 亿次来自过去一年。**Events** 扩展（SEP-3415）允许服务器主动向客户端通知状态变化，目前处于 beta 阶段；文件传输扩展仍为草案 *(official)* ([MCP blog](https://blog.modelcontextprotocol.io/posts/mcp-turns-two/)；
+  [Events extension](https://modelcontextprotocol.io/extensions/events/overview))。Anthropic 以此为契机，为 Claude 带来了基于 MCP 的 Skills、长时运行 Tasks 和文件上传 *(official，经行业媒体报道)* ([The New Stack](https://thenewstack.io/mcp-skills-tasks-claude/))。
+- **2026 年 11 月：研究转向发现环节的信任。** 一篇新论文研究如何在运行时信任边界上保护 A2A Agent Card，这正是下文交接图中的"发现与信任"环节 *(inferred；论文)* ([arXiv 2611.18887](https://arxiv.org/abs/2611.18887))。
+- **2026 年 12 月 1–3 日（AWS re:Invent，进行中）：重在集群治理，而非新协议。** AWS 为 Bedrock AgentCore 增加了按智能体和按集群的成本可见性 *(official)*
+  ([AWS](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/))。
+  会议综述报道了面向智能体的 IAM 身份以及跨云智能体清单（AWS Continuum）的预览 *(inferred；二手综述)*
+  ([Logicata recap](https://www.logicata.com/blog/31-announcements-aws-reinvent-2026-keynote/))。截至 12 月 3 日，尚未发现新的 A2A 或 MCP 协议发布。
+
+**净效应。**"委派的工作何时是 MCP Task、何时是 A2A 任务？"如今成了一个更尖锐的问题：MCP 已有 Tasks 和 Events，A2A 正在增加任务内的实时消息传递，而 AAIF 尚未发布关于这一边界的指导。协调可靠性没有变化。本月的新工具帮助运维者*管理*大量智能体，但并不能让智能体更好地协作。
 
 ---
 
@@ -69,13 +97,13 @@
 逐行看下来，分工十分清晰——**每个协议掌管不同的层，它们是相互组合，而非正面竞争**：
 
 - **MCP（Model Context Protocol）** 掌管**工具/上下文层**：智能体如何连接到工具、数据资源和提示词。它是"智能体 ↔ 工具/数据"的标准，在 §04 和 §15 中有深入讨论。它是根基最稳固的协议，实际上已是其所在层的胜出标准。
-- **A2A（Agent2Agent）** 掌管**智能体间层**：独立的智能体如何相互发现（通过宣告能力的"Agent Cards"）、委派任务，并跨越组织和框架边界交换结果。它由 Google 发起，由 Linux 基金会治理（自 2026 年 8 月起隶属 Agentic AI Foundation），自 2026 年 3 月起 v1.0 稳定，拥有 150 多家支持组织。这是领先的智能体间标准。
+- **A2A（Agent2Agent）** 掌管**智能体间层**：独立的智能体如何相互发现（通过宣告能力的"Agent Cards"）、委派任务，并跨越组织和框架边界交换结果。它由 Google 发起，由 Linux 基金会治理（自 2026 年 8 月起隶属 Agentic AI Foundation），自 2026 年 3 月起 v1.0 稳定，拥有 150 多家支持组织，并自 2026 年 11 月起成为 Microsoft Foundry 中正式可用的委派工具。这是领先的智能体间标准。
 - **ACP（Agent Communication Protocol）** 出自 IBM Research 的 BeeAI 项目，它将智能体交互映射到 REST/HTTP 动词上（POST 创建任务、GET 查询状态等）——一种与运行时无关的消息传递方式。在 **2025 年 8 月并入 A2A** 之前，它一直是 A2A 在同一层上的主要替代方案 *(official)*。另一个由 Cisco 牵头的 **AGNTCY** 联盟（成员包括 Dell、Google Cloud、Oracle、Red Hat 等）贡献了 OASF 智能体模式（schema）、SLIM 消息传输以及其自有的 Agent Connect Protocol。如今它将这些定位为 A2A 的补充，而非竞争对手 *(inferred)*。
 - **ANP（Agent Network Protocol）** 面向**去中心化**的智能体网络——基于 DID 的身份、点对点发现、JSON-LD 能力图谱——服务于开放、无需许可的"智能体互联网"愿景，而非企业集成。
 - **AP2（Agent Payments Protocol）** 由 Google 发起，并于 2026 年 4 月捐赠给 FIDO 联盟，掌管**智能体商务**层：智能体如何在授权额度内进行资金交易（见 §13）。x402（现归属 Linux 基金会旗下的 x402 Foundation）则覆盖智能体与服务之间的 HTTP 原生微支付。
 - **厂商 SDK API** 在单一厂商的生态系统内充当*事实上的*协议——当你全面押注某一厂商时，这是阻力最小的路径。
 
-2026 年严肃部署中形成的共识架构是：**MCP 负责工具和上下文，A2A 负责跨边界的智能体间委派，身份/发现层（OASF/ANP）负责查找和认证智能体，AP2 负责支付，厂商 SDK 负责内部推理循环。** 这些是层层堆叠的；你不是从中选一个，而是组装你需要的层。相较于 2025 年把"MCP 对 A2A"视为竞争对手的框架，这是一次重大澄清——它们从来都不是对手；它们处理的是不同的层，真正的竞争发生在层*内部*（智能体间层的 A2A 对 ACP，已于 2025 年以合并告终），而不是跨层。*2026 年 11 月补充说明：* 随着 MCP 推出 Tasks 扩展并在路线图中规划服务器发起的事件，MCP 正在增加用于长时运行委派工作的原语，因此层与层之间的边界需要一条设计规则。一条合理的规则是：当远端是*你所调用的一种能力*时使用 MCP，当远端是*你所委派的一个自主智能体*时使用 A2A *(inferred)*。
+2026 年严肃部署中形成的共识架构是：**MCP 负责工具和上下文，A2A 负责跨边界的智能体间委派，身份/发现层（OASF/ANP）负责查找和认证智能体，AP2 负责支付，厂商 SDK 负责内部推理循环。** 这些是层层堆叠的；你不是从中选一个，而是组装你需要的层。相较于 2025 年把"MCP 对 A2A"视为竞争对手的框架，这是一次重大澄清——它们从来都不是对手；它们处理的是不同的层，真正的竞争发生在层*内部*（智能体间层的 A2A 对 ACP，已于 2025 年以合并告终），而不是跨层。*2026 年 11 月补充说明：* 随着 MCP 推出 Tasks 扩展并在路线图中规划服务器发起的事件，MCP 正在增加用于长时运行委派工作的原语，因此层与层之间的边界需要一条设计规则。一条合理的规则是：当远端是*你所调用的一种能力*时使用 MCP，当远端是*你所委派的一个自主智能体*时使用 A2A *(inferred)*。*2026 年 12 月：* 两者的重叠进一步扩大。MCP 的 Events 扩展于 11 月进入 beta，Claude 现已通过 MCP 运行长时运行 Tasks；而据报道，A2A 的 v1.1 候选版本增加了在运行中的任务内进行实时双向消息传递的能力 *(official / inferred)*。上述设计规则依然成立。
 
 ---
 
@@ -85,7 +113,7 @@
 
 ![智能体协议采用情况随时间变化](../../assets/charts/06_protocol_adoption.png)
 
-MCP 在约 18 个月内，从 Anthropic 的一项实验（2024 年末）发展到拥有数百家支持组织和 18,000 多个社区收录的服务器。到 2026 年 10 月，第三方统计显示其注册表中约有 43,000–47,500 个服务器 *(inferred)*，其一级（Tier-1）SDK 的月下载量接近 5 亿次 *(official)*。A2A 于 2025 年 4 月发布，在捐赠给 Linux 基金会时已有 50 多家合作伙伴，并在发布第一年内突破 150 家组织。两者如今都隶属 Linux 基金会的 **Agentic AI Foundation**（MCP 自 2025 年 12 月起，A2A 自 2026 年 8 月 17 日起），该基金会的成员在 2026 年 10 月已超过 300 家组织。这是决定性的治理信号：**主要厂商选择了厂商中立的管理，而非专有控制**，从而大幅降低了采用风险。当 OpenAI、Google、Microsoft、AWS 和 Anthropic 都支持由 Linux 基金会治理的协议时，通常会让企业采用陷入停滞的"哪个标准会胜出"风险，在工具层和智能体层基本消失了——这正是 §15 认为标准之争正进入整合阶段的原因。
+MCP 在约 18 个月内，从 Anthropic 的一项实验（2024 年末）发展到拥有数百家支持组织和 18,000 多个社区收录的服务器。到 2026 年 10 月，第三方统计显示其注册表中约有 43,000–47,500 个服务器 *(inferred)*。其一级（Tier-1）SDK 在 7 月报告的月下载量接近 5 亿次 *(official)*；到 2026 年 11 月 MCP 两周年时，其 SDK 累计下载量已超过 50 亿次，其中 45 亿次来自此前一年 *(official)*。A2A 于 2025 年 4 月发布，在捐赠给 Linux 基金会时已有 50 多家合作伙伴，并在发布第一年内突破 150 家组织；2026 年 11 月，Microsoft 将其作为正式可用的委派工具纳入 Foundry。两者如今都隶属 Linux 基金会的 **Agentic AI Foundation**（MCP 自 2025 年 12 月起，A2A 自 2026 年 8 月 17 日起），该基金会的成员在 2026 年 10 月已超过 300 家组织（305 家；截至 12 月初尚无更新的统计）。这是决定性的治理信号：**主要厂商选择了厂商中立的管理，而非专有控制**，从而大幅降低了采用风险。当 OpenAI、Google、Microsoft、AWS 和 Anthropic 都支持由 Linux 基金会治理的协议时，通常会让企业采用陷入停滞的"哪个标准会胜出"风险，在工具层和智能体层基本消失了——这正是 §15 认为标准之争正进入整合阶段的原因。
 
 一年滞后的模式值得注意：A2A 在发布和采用两方面都落后 MCP 大约一年，这合乎情理——你会先标准化*工具连接*，再标准化*智能体间协作*，因为智能体需要工具先于需要彼此，而且智能体间问题更难规范（它涉及任务生命周期、发现和信任，而不仅仅是一次调用/响应）。预计智能体间层将在 2026–2027 年间持续成熟，大致沿着 MCP 的路径、落后一年前进。（图中各协议的支持者曲线是截至 2026 年年中的分析师估计；此后尚未发布可比的新统计。虚线加入了 AAIF 的官方成员数——2026 年 5 月 190 家、8 月 247 家、10 月 300 多家——作为 MCP/A2A 合并治理基础的当前最佳代理指标。）
 
@@ -179,8 +207,8 @@ sequenceDiagram
 
 | 实体 | 类型 | 成熟度 | 所针对的层 | 支持方（置信度） | 差异化特点 | 竞争对象 |
 |---|---|---|---|---|---|---|
-| **MCP** | 标准 | shipped-reliable | 工具/上下文连接（+ Tasks 扩展） | LF Agentic AI Foundation；所有主要厂商 (official) | 赢得了工具层；无状态的 `2026-07-28` 规范；数以万计的服务器 | （在其所在层无对手）；在 Tasks 边界上与 A2A 相交 |
-| **A2A** | 标准 | demoed→reliable | 智能体间 | Google→LF→AAIF（2026 年 8 月）；150+ 组织 (official) | 领先的智能体间标准；Agent Cards；v1.0（2026 年 3 月） | MCP Tasks（边界）、AGNTCY |
+| **MCP** | 标准 | shipped-reliable | 工具/上下文连接（+ Tasks、Events 扩展） | LF Agentic AI Foundation；所有主要厂商 (official) | 赢得了工具层；无状态的 `2026-07-28` 规范；Events 扩展进入 beta（2026 年 11 月）；SDK 累计下载量超 50 亿次 | （在其所在层无对手）；在 Tasks 边界上与 A2A 相交 |
+| **A2A** | 标准 | demoed→reliable | 智能体间 | Google→LF→AAIF（2026 年 8 月）；150+ 组织 (official) | 领先的智能体间标准；Agent Cards；v1.0（2026 年 3 月）；在 Microsoft Foundry 中作为工具正式可用（2026 年 11 月）；v1.1 候选版本 (inferred) | MCP Tasks/Events（边界）、AGNTCY |
 | **ACP (IBM)** | 标准 | merged (Aug 2025) | 智能体间消息传递 | IBM→LF；并入 A2A (official) | 基于 REST/HTTP 动词的智能体消息传递；仓库已归档，提供迁移到 A2A 的指南 | （现已成为 A2A 的一部分） |
 | **ANP** | 标准 | research→demoed | 去中心化智能体网络 | 开放社区 (inferred) | DID 身份、P2P、JSON-LD 图谱 | A2A（不同愿景） |
 | **AP2** | 标准 | demoed-brittle | 智能体支付 | Google→FIDO Alliance（2026 年 4 月）；Mastercard (official) | 经授权的智能体交易（§13）；v0.2 | x402、卡组织方案 |
@@ -188,15 +216,17 @@ sequenceDiagram
 | **AGNTCY (OASF / SLIM)** | 标准 | demoed-brittle | 智能体发现/身份/传输 | Cisco、Dell、Google Cloud、Oracle、Red Hat；LF (official) | 开放的智能体模式（可映射到 Agent Cards）；SLIM 安全消息传递 (inferred) | A2A Agent Cards |
 | **LangGraph (multi-agent)** | 框架 | shipped-reliable | 实现 | LangChain (official) | 基于图的多智能体，支持监督者模式 | CrewAI、MS Agent Framework |
 | **CrewAI** | 框架 | shipped-reliable | 实现 | Insight (official) | 角色/团队式多智能体的易用性 | MS Agent Framework、LangGraph |
-| **MS Agent Framework (ex-AutoGen)** | 框架 | shipped-reliable | 实现 | Microsoft (official) | 2026 年 4 月 1.0 正式发布；AutoGen + Semantic Kernel 的继任者；支持 A2A v1 | CrewAI、LangGraph、Google ADK |
+| **MS Agent Framework (ex-AutoGen)** | 框架 | shipped-reliable | 实现 | Microsoft (official) | 2026 年 4 月 1.0 正式发布；AutoGen + Semantic Kernel 的继任者；支持 A2A v1；Durable Task 扩展 GA（2026 年 11 月，inferred） | CrewAI、LangGraph、Google ADK |
 | **Google ADK + A2A** | 框架+标准 | shipped-reliable | 实现 | Google (official) | A2A 原生的多智能体；2.x 基于图的引擎 (inferred) | MS Agent Framework |
 | **OpenAI Agents SDK (handoffs)** | 框架 | shipped-reliable | 实现 | OpenAI (official) | 智能体"handoffs"（移交）原语 | Claude 子智能体 |
-| **Claude Agent SDK (sub-agents)** | 框架 | shipped-reliable | 实现 | Anthropic (official) | 带隔离的子智能体派生；用 MCP Tasks 处理长时运行调用 (inferred) | OpenAI handoffs |
+| **Claude Agent SDK (sub-agents)** | 框架 | shipped-reliable | 实现 | Anthropic (official) | 带隔离的子智能体派生；Claude 中基于 MCP 的长时运行 Tasks、Skills 与文件上传（2026 年 11 月） | OpenAI handoffs |
 | **IBM BeeAI / watsonx Orchestrate** | 平台 | shipped-reliable | 企业多智能体 | IBM (official) | 企业编排；ACP 的遗产现已汇入 A2A (inferred) | MS、Google |
+| **Microsoft Foundry Agent Service** | 平台 | shipped-reliable | 企业多智能体 + A2A 委派 | Microsoft (official) | 基于协议 v1.0 的 A2A 工具正式可用（2026 年 11 月）；可委派给 Foundry 或外部 A2A 智能体 | AWS AgentCore、Gemini Enterprise Agent Platform |
+| **AWS Agent Registry (AgentCore)** | 平台 | shipped-reliable | 智能体发现 / 注册表 | AWS (official) | 2026 年 8 月 GA；为智能体、工具、技能和 MCP 服务器建立索引，并以 A2A Agent Card 作为一种记录类型 | Microsoft Agent 365、AGNTCY 目录 (inferred) |
 | **Cisco / Outshift (AGNTCY)** | 联盟 | demoed-brittle | 标准 + 基础设施 | Cisco (official) | 推动"智能体互联网"（Internet of Agents）基础设施；现与 A2A 互补 (inferred) | — |
 | **Agentic AI Foundation (AAIF)** | 治理机构 | shipped-reliable | MCP、A2A 及另外 8 个项目的中立归属 | Linux Foundation；300+ 成员 (official) | 工具层与智能体间层的单一基金会 | — |
 
-以上共十六个条目，涵盖标准、框架、平台和治理机构——远超十个。从结构上看：**标准已经在 Linux 基金会的统一伞下（AAIF）完成整合，并获得广泛支持，而*实现*则由 §02 中的那些框架完成。** 因此，多智能体的竞争态势是标准故事与已讲过的框架故事的混合。快照曾把 **A2A 对 ACP** 列为真正悬而未决的竞争问题。但事实上，它早在 2025 年 8 月就已解决——IBM 将 ACP 并入了 A2A，这恰恰是 §15 所预测的趋同结局。剩下的互操作问题是一个边界问题，而非对抗：MCP 日益增长的长时运行任务原语与 A2A 的任务模型如何划分委派工作。
+以上共十八个条目，涵盖标准、框架、平台和治理机构——远超十个（2026 年 12 月更新新增了 Microsoft Foundry 和 AWS Agent Registry，这两款超大规模云厂商产品如今承载着 A2A 委派和 Agent Card 发现）。从结构上看：**标准已经在 Linux 基金会的统一伞下（AAIF）完成整合，并获得广泛支持，而*实现*则由 §02 中的那些框架完成。** 因此，多智能体的竞争态势是标准故事与已讲过的框架故事的混合。快照曾把 **A2A 对 ACP** 列为真正悬而未决的竞争问题。但事实上，它早在 2025 年 8 月就已解决——IBM 将 ACP 并入了 A2A，这恰恰是 §15 所预测的趋同结局。剩下的互操作问题是一个边界问题，而非对抗：MCP 日益增长的长时运行任务原语与 A2A 的任务模型如何划分委派工作。
 
 ---
 
@@ -217,7 +247,7 @@ sequenceDiagram
 
 两者的相似之处多于不同：都对智能体如何委派任务和交换结果进行了标准化；都被捐赠给了 Linux 基金会；都有重量级的支持者。A2A 来自 Google，采用任务/Agent-Card 模型；ACP 来自 IBM Research（BeeAI），将智能体交互映射到 REST/HTTP 动词上，并强调与运行时无关的消息传递。（快照错误地将 ACP 归于 Cisco 牵头的 AGNTCY 联盟。AGNTCY 是一个独立的 Linux 基金会项目，其 OASF 模式和 SLIM 传输与 A2A 并存，而非与之竞争。）两者的差异是真实的，但并非鸿沟。这类差异在历史上往往会被调和，而不是斗个你死我活——事实也正是如此。
 
-历史类比（在 §15 中有完整展开）颇具启发性。这看起来不太像 **VHS 对 Betamax**（格式互不兼容，必有一方消亡），而更像 **SOAP 对 REST** 或**容器格式**之争——要么一方凭借开发者体验明显胜出（REST 以更简单取胜），要么各标准在共同的治理机构下*趋同*（正如许多 Web 标准在 W3C/IETF 下所经历的那样）。A2A 和 ACP *都*在 Linux 基金会旗下、且支持者相互重叠，这一事实使直接趋同或顺畅互操作的可能性远高于一场焦土式的标准战争——治理结构本身就是为调和而非对抗设计的。最可能的结局按大致顺序为：(1) A2A 成为主导的智能体间标准，ACP 的概念被吸收进来，或 ACP 服务于与运行时无关的细分场景；(2) 两者在 LF 的管理下正式趋同；(3) 两者稳定共存，并在其间搭建桥接。一场惨烈的赢家通吃是*最不*可能的结局，恰恰因为治理就是为避免这种局面而设计的——这本身就是这个领域在吸取过去标准战争的教训。——*2026 年 11 月：实际发生的是结局 (1) 和 (2)。ACP 于 2025 年 8 月在共同的 LF 治理下并入 A2A，随后 A2A 于 2026 年 8 月加入 MCP 所在的 Agentic AI Foundation。* 下一个值得关注的调和，将发生在 **MCP 的 Tasks 扩展与 A2A 的任务模型**之间——这两种长时运行委派设计如今由同一个基金会治理 *(speculative（推测）)*。
+历史类比（在 §15 中有完整展开）颇具启发性。这看起来不太像 **VHS 对 Betamax**（格式互不兼容，必有一方消亡），而更像 **SOAP 对 REST** 或**容器格式**之争——要么一方凭借开发者体验明显胜出（REST 以更简单取胜），要么各标准在共同的治理机构下*趋同*（正如许多 Web 标准在 W3C/IETF 下所经历的那样）。A2A 和 ACP *都*在 Linux 基金会旗下、且支持者相互重叠，这一事实使直接趋同或顺畅互操作的可能性远高于一场焦土式的标准战争——治理结构本身就是为调和而非对抗设计的。最可能的结局按大致顺序为：(1) A2A 成为主导的智能体间标准，ACP 的概念被吸收进来，或 ACP 服务于与运行时无关的细分场景；(2) 两者在 LF 的管理下正式趋同；(3) 两者稳定共存，并在其间搭建桥接。一场惨烈的赢家通吃是*最不*可能的结局，恰恰因为治理就是为避免这种局面而设计的——这本身就是这个领域在吸取过去标准战争的教训。——*2026 年 11 月：实际发生的是结局 (1) 和 (2)。ACP 于 2025 年 8 月在共同的 LF 治理下并入 A2A，随后 A2A 于 2026 年 8 月加入 MCP 所在的 Agentic AI Foundation。* 下一个值得关注的调和，将发生在 **MCP 的 Tasks 扩展与 A2A 的任务模型**之间——这两种长时运行委派设计如今由同一个基金会治理 *(speculative（推测）)*。——*2026 年 12 月：重叠进一步扩大。MCP 的 Events 扩展进入 beta，而据报道 A2A 的 v1.1 候选版本增加了任务内实时消息传递；AAIF 层面尚未出现关于边界的指导。*
 
 ## 多智能体真正胜出的时候：三个具体案例
 
@@ -321,16 +351,16 @@ sequenceDiagram
 
 **2025 年**既是清算之年，也是标准发布之年：从业者以惨痛的方式认识到，多智能体会重新引入分布式系统的难度（上述失效模式变得广为人知），该领域的指导意见也逐渐成熟，转向"单智能体优先"。*与此同时*，各种协议纷纷登场——A2A（2025 年 4 月）、ACP、MCP 生态爆发——标准的故事正式开启。因此，2025 年同时存在两个看似相反的事实：多智能体*协调*经历了一次现实检验，而多智能体*管道*则开始腾飞。
 
-**2026 年**是当下的综合阶段：多智能体被理解为*用于特定工作的特定工具*（并行性、隔离、范围划分），而非默认选项，如今还有了关于协调何时值得的受控研究作为支撑。各协议在同一屋檐下完成了整合：3 月的 A2A v1.0、7 月带有长时运行 Tasks 的 MCP 无状态 `2026-07-28` 规范，以及 8 月 A2A 加入 MCP 所在的 Agentic AI Foundation。前沿已转向更宏大的跨组织和开放网络愿景所需的信任/身份基础。这条弧线与技术栈其他部分遥相呼应——炒作、清算、冷静的综合——并落脚于同一处：一项真实的能力，拥有一组真实而有限的适用场景，外加一个比其下方的可靠性层成熟得更快的标准层。
+**2026 年**是当下的综合阶段：多智能体被理解为*用于特定工作的特定工具*（并行性、隔离、范围划分），而非默认选项，如今还有了关于协调何时值得的受控研究作为支撑。各协议在同一屋檐下完成了整合：3 月的 A2A v1.0、7 月带有长时运行 Tasks 的 MCP 无状态 `2026-07-28` 规范，以及 8 月 A2A 加入 MCP 所在的 Agentic AI Foundation。11 月，MCP 迎来两周年，Events 扩展进入 beta，A2A 也成为 Microsoft Foundry 中正式可用的委派工具。前沿已转向更宏大的跨组织和开放网络愿景所需的信任/身份基础。这条弧线与技术栈其他部分遥相呼应——炒作、清算、冷静的综合——并落脚于同一处：一项真实的能力，拥有一组真实而有限的适用场景，外加一个比其下方的可靠性层成熟得更快的标准层。
 
 ## 路线图与展望（附置信度标注）
 
 - **智能体间标准在 Linux 基金会下完成整合** *(official 轨迹；高置信度)。* A2A 领先，ACP 是主要替代方案，两者都由 LF 治理且支持者重叠；趋同或稳定共存比赢家通吃更有可能，而"MCP 对 A2A"的框架已被理解为范畴错误（二者处于不同层）。——*2026 年 11 月：已得到证实。ACP 已并入 A2A（2025 年 8 月），A2A 也已加入 MCP 所在的 Agentic AI Foundation（2026 年 8 月 17 日）。*
-- **智能体身份/信任成为关键门槛问题** *(inferred；高置信度)。* 跨组织的智能体间委派需要智能体身份和授权（§13），而这是最不成熟的相邻层；预计它将成为组织间多智能体的约束性限制，也是 2026–2027 年的重点之一。——*2026 年 11 月：已被证实为重点。智能体身份与委派是 MCP 8 月路线图中明确列出的优先事项，NIST 的 CAISI 计划和 FIDO 的新工作组都瞄准了这一问题，它也主导了 10 月 AAIF 大会的议程。但它尚未得到解决。*
-- **协调可靠性缓慢提升** *(inferred；中等置信度)。* 分布式系统加非确定性的难度是根本性的；工具（验证、跨智能体追踪、协调原语）会逐步改进，但在可预见的未来，多智能体仍比单智能体更难做到可靠。带验证的受监督模式仍是可靠的默认选择。——*2026 年 11 月：与新证据一致。受控研究（2025 年 12 月、2026 年 9 月）发现收益受任务结构限制；尚无协调可靠性出现阶跃式提升的报告。*
+- **智能体身份/信任成为关键门槛问题** *(inferred；高置信度)。* 跨组织的智能体间委派需要智能体身份和授权（§13），而这是最不成熟的相邻层；预计它将成为组织间多智能体的约束性限制，也是 2026–2027 年的重点之一。——*2026 年 11 月：已被证实为重点。智能体身份与委派是 MCP 8 月路线图中明确列出的优先事项，NIST 的 CAISI 计划和 FIDO 的新工作组都瞄准了这一问题，它也主导了 10 月 AAIF 大会的议程。但它尚未得到解决。*——*2026 年 12 月：仍是重点。Ignite 和 re:Invent 都围绕智能体身份、智能体清单和 MCP 访问控制展开，IETF 新成立的 `agentproto` 和 DAWN 工作组也于 11 月举行了首次会议。*
+- **协调可靠性缓慢提升** *(inferred；中等置信度)。* 分布式系统加非确定性的难度是根本性的；工具（验证、跨智能体追踪、协调原语）会逐步改进，但在可预见的未来，多智能体仍比单智能体更难做到可靠。带验证的受监督模式仍是可靠的默认选择。——*2026 年 11 月：与新证据一致。受控研究（2025 年 12 月、2026 年 9 月）发现收益受任务结构限制；尚无协调可靠性出现阶跃式提升的报告。*——*2026 年 12 月：未变。新的正式可用工具（例如 Microsoft 的 Durable Task 扩展）让多智能体工作流更持久，但并未让协调更好。*
 - **"智能体互联网"愿景在很大程度上仍停留于愿景** *(speculative；中等置信度)。* 去中心化、开放、无需许可的智能体网络（ANP 的愿景）很有吸引力，但受制于远未解决的身份、信任、安全和经济激励问题；近期的现实是信任边界内的企业多智能体，而非开放的智能体网络。——*2026 年 11 月：未变；仍停留于愿景。*
 - **多智能体仍是"按需使用"的工具，而非默认选项** *(inferred；高置信度)。* 该领域的认识已经超越了 2024 年"一切都应该是一个团队"的炒作，走向"先用配备良好工具的单智能体，在并行性/隔离/范围划分有需要时再用多智能体"——这种冷静的框架很可能会持续下去。——*2026 年 11 月：保持不变。*
-- **新增（2026 年 11 月）：MCP 与 A2A 在长时运行委派上趋向共同模型** *(speculative；中等置信度)。* 随着 MCP Tasks 正在进入核心规范、服务器发起的事件被列入 MCP 路线图，这两个 AAIF 协议如今都在对异步委派工作进行建模。预计 2027 年会出现 AAIF 层面的指导、桥接或配置规范（profile）工作，用以厘清"调用一项能力"（MCP）与"委派给一个智能体"（A2A）之间的区别，而不是一场地盘之争。
+- **新增（2026 年 11 月）：MCP 与 A2A 在长时运行委派上趋向共同模型** *(speculative；中等置信度)。* 随着 MCP Tasks 正在进入核心规范、服务器发起的事件被列入 MCP 路线图，这两个 AAIF 协议如今都在对异步委派工作进行建模。预计 2027 年会出现 AAIF 层面的指导、桥接或配置规范（profile）工作，用以厘清"调用一项能力"（MCP）与"委派给一个智能体"（A2A）之间的区别，而不是一场地盘之争。——*2026 年 12 月：趋同仍在继续，但尚无指导。MCP Events 进入 beta，A2A v1.1 处于候选版本阶段（据报道）。MCP 下一版规范已定于 2027-03-30 发布，因此将 Tasks 移入核心的任何举措都要等到那时。*
 - **新增（2026 年 11 月）：沙箱和环境成为标准的多智能体基础设施** *(inferred；中等置信度)。* OpenSandbox 和 OpenEnv 加入 AAIF 表明，子智能体运行所在的执行环境，以及用于评估多智能体行为的环境，将是下一批走向中立标准化的对象。
 
 ---
@@ -362,13 +392,13 @@ sequenceDiagram
 
 - 将**连接**（协议/管道问题，正由标准解决）与**协调**（可靠性问题，根本上很难）区分开来。对多智能体的大部分失望，其实是把协调的难度误读为技术不成熟。
 - 互操作性技术栈是**分层且互补的，而非单一赢家**：MCP（工具）、A2A（智能体间；已于 2025 年吸收 IBM 的 ACP）、ANP/OASF（发现/身份）、AP2/x402（支付）、厂商 SDK（内部循环）。"MCP 对 A2A"一直是范畴错误——不过 MCP 的 Tasks 扩展如今使二者之间的*边界*成为一个真正的设计决策。
-- **标准正在 Linux 基金会下迅速整合**，并获得广泛的厂商支持——MCP 赢得了其所在层；A2A 以约 1 年的滞后领跑智能体间层。截至 2026 年 11 月，两者都隶属 Agentic AI Foundation（300 多家成员），而昔日的替代方案 ACP 已并入 A2A。
+- **标准正在 Linux 基金会下迅速整合**，并获得广泛的厂商支持——MCP 赢得了其所在层；A2A 以约 1 年的滞后领跑智能体间层。截至 2026 年 12 月初，两者都隶属 Agentic AI Foundation（300 多家成员），昔日的替代方案 ACP 已并入 A2A，而超大规模云厂商已将 A2A 委派作为正式可用的产品推出。
 - **协调重新引入了分布式系统的每一个难题**（任务遗漏/重复、错误级联、死锁、漂移、碎片化），再加上非确定性，而工具尚不成熟——这正是这一层成熟度得分偏低的原因。
 - **当角色专业化带来上下文隔离或权限范围划分时，它是工程；当它只是人设时，它是表演。** 带有明确任务契约和结果验证的监督者/工作者模式是可靠的默认模式。
 - **智能体身份/信任（§13）是跨组织多智能体的关键门槛约束**——管道已基本就绪；信任层却没有。
 - **仅当并行性、上下文隔离或权限范围划分有具体需求时**才使用多智能体——否则，一个配备良好工具的单智能体就能避开所有协调难题。
 
-*目标篇幅：7,000 词。本节：约 8,700 词（经 `wc` 核实；含 2026 年 11 月更新）。*
+*目标篇幅：7,000 词。本节：约 9,900 词（经 `wc` 核实；含 2026 年 11 月和 12 月更新）。*
 
 ## 参考来源（2026 年 11 月更新）
 
@@ -391,3 +421,19 @@ sequenceDiagram
 - Google — AP2 donated to the FIDO Alliance (Apr 2026): https://blog.google/products-and-platforms/platforms/google-pay/agent-payments-protocol-fido-alliance/
 - Coinbase — x402 Foundation: https://docs.cdp.coinbase.com/x402/support/x402-foundation
 - LocalCan — State of MCP server development (Oct 2026 registry census): https://www.localcan.com/blog/state-of-mcp-server-development
+
+## 参考来源（2026 年 12 月更新）
+
+- MCP blog — MCP turns two (Nov 2026; 5B+ cumulative SDK downloads, Events beta, file-transfer draft): https://blog.modelcontextprotocol.io/posts/mcp-turns-two/
+- MCP blog — release cycle (SEP-3398; next spec 2027-03-30) (Nov 11, 2026): https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/
+- MCP — Events extension overview (SEP-3415, beta): https://modelcontextprotocol.io/extensions/events/overview
+- The New Stack — Anthropic brings Skills, long-running Tasks and file uploads over MCP to Claude (Nov 24, 2026): https://thenewstack.io/mcp-skills-tasks-claude/
+- PPC Land — A2A status (v1.0.1 stable; v1.1.0 RC tagged Oct 29, 2026; secondary): https://ppc.land/agent2agent-protocol-a2a/
+- Microsoft Foundry blog — What's new in Microsoft Foundry at Ignite 2026 (A2A tool GA): https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/
+- Microsoft Learn — Connect to an A2A agent endpoint from Foundry Agent Service: https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/agent-to-agent?pivots=python
+- Community list of Microsoft Ignite 2026 updates (secondary): https://github.com/matthansen0/matts-ignite-2026-list
+- AWS — AWS Agent Registry generally available (Aug 2026): https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available/
+- AWS — AgentCore cost visibility for agents and fleets (re:Invent, Dec 2026): https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/
+- Logicata — announcements from Matt Garman's re:Invent 2026 keynote (secondary): https://www.logicata.com/blog/31-announcements-aws-reinvent-2026-keynote/
+- arXiv 2611.18887 — Securing Agent Cards at the Operational Trust Boundary of the Agent2Agent Protocol: https://arxiv.org/abs/2611.18887
+- IETF blog — new working groups at IETF 127 (agentproto, DAWN): https://www.ietf.org/blog/ietf127-new-topics/

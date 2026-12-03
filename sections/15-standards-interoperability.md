@@ -2,7 +2,7 @@
 
 *The connective tissue. MCP, A2A, and competing proposals; the consolidation path; and what
 historical standards fights tell us about where this goes. Target: 6,500 words. Current as of
-November 2026 (snapshot of July 22, 2026, updated).*
+early December 2026 (builds on the July 22, 2026 snapshot; updated November and December 2026).*
 
 ---
 
@@ -33,6 +33,74 @@ parts. The standards are the difference between fifteen brilliant layers that sn
 fifteen brilliant layers that don't. That is why this "non-technology" layer is one of the most
 strategically important in the document, and why its unusually fast, unusually cooperative
 consolidation is such a consequential piece of good news for the field.
+
+---
+
+## What changed since November 2026 (December 2026 update)
+
+This month mostly turned the consolidation described below into routine operation. MCP marked its
+second anniversary with more than 5 billion cumulative SDK downloads, moved to a fixed six-month
+release train, and shipped its first agentic-messaging extension to beta. The formal bodies moved
+from discussion to structure: the IETF chartered two agent working groups, which met for the first
+time in November. The hyperscalers announced no new protocols; they built products on the existing
+ones, with A2A going GA in Microsoft Foundry and new MCP access controls. Two November claims are
+refined: the IETF had chartered working groups (in October), and Microsoft Edge was also trialling
+WebMCP.
+
+**Dated log of material developments:**
+
+- **Jul 14, 2026 (missed detail): the x402 Foundation becomes operational.** The Linux Foundation
+  had announced it in April, and about 40 organizations joined between announcement and launch
+  *(official)* ([LF press](https://www.linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications)).
+- **Aug 2026 (missed): AWS Agent Registry reaches GA.** It indexes agents, tools, skills and MCP
+  servers, with A2A Agent Cards and MCP server descriptors as record types *(official)*
+  ([AWS](https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available/)).
+- **Oct 2026: the IETF charters `agentproto` and DAWN.** `agentproto` (ART area) will define
+  building blocks for agents to communicate with tools and with other agents. DAWN (Internet area)
+  covers interoperable agent discovery using mechanisms such as DNS and mDNS, and coordinates with the
+  WIMSE and OAuth groups. Both held first meetings at IETF 127 in mid-November *(official)*
+  ([IETF blog](https://www.ietf.org/blog/ietf127-new-topics/);
+  [DAWN](https://datatracker.ietf.org/wg/dawn/about/)).
+- **Oct 29, 2026: A2A v1.1.0 release candidate**, reportedly, with live in-task messaging
+  (`SendLiveMessage`), client-written artifacts and an `application/a2a-agent-card+json` media type;
+  v1.0.1 remains the stable release *(inferred; single secondary source)*
+  ([PPC Land](https://ppc.land/agent2agent-protocol-a2a/)).
+- **Nov 11, 2026: MCP adopts a six-month release cycle** (SEP-3398). Specs ship on fixed dates (the
+  last Tuesday of March and September), the next one targeted for 2027-03-30 instead of December
+  2026. Unready proposals slip rather than delay a release, and Tier-1 SDKs ship betas about six weeks
+  before each release *(official)* ([MCP blog](https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/);
+  [SEP-3398](https://modelcontextprotocol.io/seps/3398-release-cycle-updates)).
+- **Nov 17–20, 2026 (Microsoft Ignite):** the A2A tool and A2A v1.0 are GA in Microsoft Foundry
+  *(official)*. An **Entra MCP Firewall** entered preview to control access to MCP servers, tools,
+  resources, prompts, protocols and transports *(official)*
+  ([Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/);
+  [Microsoft Learn](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/agent-to-agent?pivots=python)).
+- **Nov 24–25, 2026: MCP turns two.** SDKs passed 5 billion cumulative downloads, 4.5 billion in the
+  past year *(official)*; trade press puts current volume above 700 million a month *(inferred)*
+  ([MCP blog](https://blog.modelcontextprotocol.io/posts/mcp-turns-two/);
+  [Let's Data Science](https://letsdatascience.com/news/mcp-tops-700-million-monthly-sdk-downloads-adds-agent-featur-f4e01c8c)).
+  The Events extension (SEP-3415) and the Skills extension (SEP-2640) are at beta, and a
+  file-transfer extension is in draft *(official)*
+  ([Events](https://modelcontextprotocol.io/extensions/events/overview);
+  [Skills](https://modelcontextprotocol.io/extensions/skills/overview)). Anthropic opened Skills over
+  MCP as a public beta in Claude on Nov 24 *(official, via trade press)*
+  ([The New Stack](https://thenewstack.io/mcp-skills-tasks-claude/)).
+- **Nov 2026: WebMCP is still in origin trial.** Chrome's trial runs from Chrome 149, and its Intent
+  to Experiment plans shipping in Chrome 157 (a plan, not a date). Microsoft Edge ran its own trial,
+  listed as expiring Nov 17, 2026 *(official)*
+  ([Chrome](https://developer.chrome.com/docs/ai/webmcp);
+  [Edge](https://developer.microsoft.com/en-us/microsoft-edge/origin-trials/trials/0b76fe60-b266-458e-a285-04e375c0c31a)).
+- **Dec 1–3, 2026 (AWS re:Invent, in progress):** no new protocol announcement found. AgentCore
+  Gateway already supports the `2026-07-28` spec *(official)*
+  ([AWS ML blog](https://aws.amazon.com/blogs/machine-learning/how-agentcore-gateway-supports-the-mcp-2026-07-28-spec/)),
+  and recaps report governance previews (IAM for agents, AWS Greenlight) *(inferred)*.
+- **No change:** the official MCP Registry is still labeled preview. The AAIF's last published count
+  is 305 members and 10 projects (October). No new AGNTCY or NIST CAISI deliverable was found for the
+  window.
+
+**Net effect.** The tool layer now follows a predictable release process. Hyperscalers are building
+the agent-to-agent layer into their products, and agent discovery and communication have chartered
+IETF homes. The payments layer did not materially change this month.
 
 ---
 
@@ -193,6 +261,9 @@ agents to tools, data resources, and prompts, it was adopted with startling spee
   (TypeScript, Python, Go, C#, with Ruby promoted to Tier 1 on Oct 30) report close to half a billion
   downloads a month *(official)*. Third-party censuses count roughly 43,000–47,500 active servers in
   the official registry, which is still in preview *(inferred)*.
+- **November 2026 (second anniversary):** the SDKs passed 5 billion cumulative downloads, 4.5 billion
+  of them in the past year. The Events extension reached beta, and the project moved to a fixed
+  six-month spec cadence with the next release targeted for 2027-03-30 *(official)*.
 
 **Why MCP won so decisively:** it solved a real, universal pain (every agent needed to connect to
 tools, and everyone was building bespoke glue), it was *simple* and *open* from the start (a
@@ -244,7 +315,10 @@ The pattern is unmistakable — **both MCP and A2A launched, gained rival adopti
 Linux Foundation governance within ~1 year**, with A2A trailing MCP by roughly that year. If A2A
 completes the template (which its trajectory suggests), the agent-to-agent layer settles on A2A over
 2026–2027, much as the tool layer settled on MCP. *Nov 2026: the governance half of the template is
-complete (both in AAIF); what remains is adoption depth, which is still far behind MCP.*
+complete (both in AAIF); what remains is adoption depth, which is still far behind MCP.* *Dec
+2026:* that depth is now arriving through hyperscaler products. Microsoft made A2A delegation GA in
+Foundry (November 2026), and AWS's Agent Registry (GA August 2026) accepts A2A Agent Cards as a record
+type *(official)*.
 
 ---
 
@@ -292,9 +366,10 @@ card networks' rails plus one or two platform/crypto options coexisting.
 *Nov 2026 update:* the payments protocols have repeated the neutral-governance move, though the
 commercial contest continues. In April 2026 Google donated **AP2 to the FIDO Alliance**, together
 with Mastercard's Verifiable Intent framework, and FIDO formed agentic-authentication and payments
-working groups *(official)*. Also in April 2026, **x402 moved to a new x402 Foundation under the Linux
-Foundation**, co-developed by Coinbase, Cloudflare and Stripe with roughly 40 launch members including
-Google, Visa and Mastercard *(official)*. Usage signals are mixed. Analysts report x402 monthly
+working groups *(official)*. Also in April 2026, the Linux Foundation announced an **x402 Foundation**
+to take over x402, co-developed by Coinbase, Cloudflare and Stripe. *Dec 2026 clarification:* the
+foundation became operational on July 14, 2026, by which time roughly 40 organizations, including
+Google, Visa and Mastercard, had joined *(official)*. Usage signals are mixed. Analysts report x402 monthly
 transactions well below their late-2025 peak, and the counts do not show how many payments agents
 actually initiated *(inferred)*. The Agentic Commerce Protocol spec continues on GitHub, while OpenAI
 reportedly scaled back its Instant Checkout surface in 2026 *(inferred; secondary reports conflict on
@@ -389,8 +464,8 @@ heading.
 
 | Standard | Layer | Status | Governance | Backers (confidence) | Likely outcome | Historical analogue |
 |---|---|---|---|---|---|---|
-| **MCP** | Tool/context | **Won** | LF Agentic AI Foundation | Anthropic, OpenAI, Google, MS, AWS; spec `2026-07-28` (official) | Settled standard | JSON |
-| **A2A** | Agent-to-agent | Leading → consolidating | LF Agentic AI Foundation (since Aug 2026) | Google, AWS, Cisco, IBM, MS, Salesforce, SAP, ServiceNow, 150+ (official) | Likely settles; v1.0 shipped | REST |
+| **MCP** | Tool/context | **Won** | LF Agentic AI Foundation | Anthropic, OpenAI, Google, MS, AWS; spec `2026-07-28`, next 2027-03-30 (official) | Settled standard; 5B+ cumulative SDK downloads | JSON |
+| **A2A** | Agent-to-agent | Leading → consolidating | LF Agentic AI Foundation (since Aug 2026) | Google, AWS, Cisco, IBM, MS, Salesforce, SAP, ServiceNow, 150+ (official) | Likely settles; v1.0 shipped; GA in Microsoft Foundry (Nov 2026) | REST |
 | **ACP (IBM)** | Agent-to-agent | **Merged into A2A (Aug 2025)** | Linux Foundation | IBM (official) | Folded into A2A; repo archived | SOAP-ish |
 | **ANP** | Decentralized discovery | Emerging | Community | Open community (inferred) | Niche (decentralized vision) | — |
 | **AGNTCY (OASF / SLIM / Agent Connect)** | Discovery/identity/transport | Emerging | Linux Foundation (outside AAIF) | Cisco, Dell, Google Cloud, Oracle, Red Hat (official) | Complements A2A Cards; transport niche (inferred) | — |
@@ -402,8 +477,8 @@ heading.
 | **AGUI / agent-UI protocols** | Agent-UI | Emerging | Community | Various (inferred) | Early; MCP Apps extension overlaps | — |
 | **Agent Skills + AGENTS.md** | Agent instructions/packaging | Emerging → adopted | LF Agentic AI Foundation | Anthropic, OpenAI, coding-agent vendors (official) | Partial answer to agent-definition gap | — |
 | **Open Responses** | Model API | Emerging | LF Agentic AI Foundation (Oct 2026) | OpenAI (official) | Portable model-call interface | — |
-| **WebMCP** | Agent-to-web page | Draft (Chrome origin trial) | W3C Web ML Community Group | Google, Microsoft editors (inferred) | Early; browser-side tool exposure | — |
-| **IETF agentproto / DAWN** | Agent comms / discovery | BoF stage (Jul 2026) | IETF | Multi-vendor (inferred) | Uncertain; may formalize A2A/MCP-adjacent pieces | — |
+| **WebMCP** | Agent-to-web page | Draft (Chrome and Edge origin trials; Chrome plans to ship in 157) | W3C Web ML Community Group | Google, Microsoft (official) | Early; browser-side tool exposure | — |
+| **IETF agentproto / DAWN** | Agent comms / discovery | Working groups chartered Oct 2026; first met Nov 2026 | IETF | Multi-vendor (official) | Uncertain; may formalize A2A/MCP-adjacent pieces | — |
 
 That is fifteen distinct standards/proposals spanning the stack's layers — well past ten — at very
 different maturity stages (one, IBM's ACP, now merged away). The through-line: **the foundational and
@@ -463,6 +538,14 @@ matter strategically. First, MCP is now designed for **cloud-scale, gateway-fron
 Second, it is growing **agentic primitives** (Tasks, and server-initiated events on the August 2026
 roadmap) that edge toward A2A's territory, so the MCP/A2A boundary is worth watching *(inferred)*.
 
+*Dec 2026:* the extensions framework is now where MCP grows. The **Events** extension (SEP-3415)
+lets servers proactively notify clients of state changes. It requires the `2026-07-28` revision and
+explicit opt-in from both client and server, and it reached beta around MCP's second anniversary. The
+**Skills** extension (SEP-2640) lets servers publish reusable skills alongside their tools, also at
+beta. A file-transfer extension for moving large files without passing them through the model's
+context is in draft *(official)*. Under the new six-month cadence (SEP-3398), the next core revision
+is due 2027-03-30.
+
 ## The embrace-extend risk and conformance
 
 A real risk to any standard, learned from decades of standards history, is **embrace-extend-
@@ -480,6 +563,8 @@ This is the "standard-in-name-only" failure, and it's a genuine risk as adoption
   SDK tiering system scored against conformance tests. For example, the Ruby SDK reached Tier 1 on
   Oct 30, 2026 with 100% conformance on both scored spec versions *(official)*. MCP also has a formal
   extensions framework, which gives vendors a sanctioned place for additions instead of forks.
+  *Dec 2026:* SEP-3398 ties the SDKs to the spec calendar. Tier-1 SDKs publish betas about six
+  weeks before each spec release and have stable versions ready before it ships *(official)*.
 - **The countervailing force.** The whole *point* of adopting the standard is interoperability, so
   vendors have an incentive *not* to fragment it (fragmenting defeats the purpose they adopted it
   for). The network effects that make the standard valuable also punish fragmenting it.
@@ -523,7 +608,10 @@ worth mapping, because "agent standards" is broader than MCP/A2A:
   the MCP umbrella *(official)*.
 - **Agent-to-web: emerging (WebMCP).** WebMCP lets web pages expose tools to in-browser agents. As of
   October 2026 it is a Draft Community Group Report in the W3C Web Machine Learning CG, with a Chrome
-  origin trial; other browsers have not committed *(inferred)*.
+  origin trial; other browsers have not committed *(inferred)*. *Dec 2026 correction:* Microsoft Edge
+  also ran a WebMCP origin trial (listed as expiring Nov 17, 2026). Chrome's Intent to Experiment plans
+  shipping in Chrome 157, and Google says it will request a W3C TAG review first. Non-Chromium browsers
+  have still not committed *(official / inferred)*.
 - **Agent environments and sandboxes: newly under governance.** OpenEnv (Hugging Face; training and
   evaluation environments) and OpenSandbox (Alibaba; managed execution environments) joined the AAIF
   on Oct 22, 2026 *(official)*. It is too early to call either a standard.
@@ -687,14 +775,19 @@ would need to mature to realize it, because it clarifies what's built and what's
   find each other. Emerging, especially for the enterprise/federated case; the open decentralized case
   (ANP) is earlier. *Nov 2026:* MCP's Server Card working group (`.well-known` server metadata) and
   the IETF DAWN discovery BoF are pulling discovery toward web-native conventions *(official /
-  inferred)*.
+  inferred)*. *Dec 2026:* DAWN is now a chartered IETF working group (October 2026) working on
+  DNS/mDNS-style initial discovery. On the product side, AWS's Agent Registry (GA August 2026) indexes
+  A2A Agent Cards and MCP servers *(official)*.
 - **Identity and trust (the gap).** Verifiable agent identity and trust across organizations (§13) is
   the hard, largely-missing piece — the plumbing exists but the trust infrastructure (verifiable
   credentials, reputation) doesn't. This is the gating gap, as §06 and §13 both emphasize. *Nov
   2026:* it is now the explicit priority of every major venue. Examples are MCP's agent-identity
   roadmap item (DPoP, workload identity federation, coordination with IETF WIMSE), NIST CAISI's
   identity-and-authorization work, FIDO's agentic-authentication working group, and W3C community
-  groups on agent identity. There is plenty of activity but no finished standard yet.
+  groups on agent identity. There is plenty of activity but no finished standard yet. *Dec 2026:*
+  the hyperscalers are building their own controls ahead of any cross-vendor standard. Examples are
+  Microsoft's Entra MCP Firewall (preview, Ignite) and per-agent IAM identities reported at re:Invent
+  *(official / inferred)*.
 - **Payments (contested/early).** Agent-to-agent payments (x402, AP2) provide the economic substrate —
   contested and early, but developing.
 - **Governance and safety (missing).** Frameworks for governing, securing (§12), and holding
@@ -734,7 +827,10 @@ loomed.
 stateless `2026-07-28` core. A2A shipped v1.0 (March) and joined MCP in the Agentic AI Foundation
 (August). The AAIF grew to ten projects and 300+ members by October. Payments moved to neutral homes
 (FIDO for AP2, a Linux Foundation foundation for x402) but stayed commercially contested. Government
-and formal bodies entered, with NIST's initiative (February) and IETF BoFs (July). The overall
+and formal bodies entered, with NIST's initiative (February) and IETF BoFs (July) that became
+chartered working groups (October). In November MCP turned two with more than 5 billion cumulative SDK
+downloads and moved to a fixed six-month release cycle, and Microsoft made A2A delegation GA in
+Foundry. The overall
 open, neutrally governed, layered-stack pattern is firmly established. The arc
 is one of the fastest and most cooperative standards consolidations in computing history — driven by
 aligned universal demand and the industry's hard-won knowledge that standards wars hurt everyone. It's
@@ -748,11 +844,15 @@ connects.
 
 - **MCP remains the settled tool standard** *(official; very high confidence).* The tool-connection
   question is answered; MCP is infrastructure. — *Nov 2026: confirmed; the `2026-07-28` stateless
-  revision and ~half-billion monthly Tier-1 SDK downloads deepen the lock-in.*
+  revision and ~half-billion monthly Tier-1 SDK downloads deepen the lock-in.* — *Dec 2026:
+  confirmed; 5B+ cumulative SDK downloads at the second anniversary, and a fixed release calendar
+  (next spec 2027-03-30).*
 - **A2A settles the agent-to-agent layer, likely absorbing/coexisting with ACP** *(inferred; high
   confidence).* A2A completes MCP's template over 2026–2027; convergence with ACP under LF governance
   is more likely than a war. — *Nov 2026: largely confirmed. IBM's ACP had already merged into A2A
-  (Aug 2025), and A2A joined MCP in the AAIF (Aug 2026). Adoption depth still lags MCP.*
+  (Aug 2025), and A2A joined MCP in the AAIF (Aug 2026). Adoption depth still lags MCP.* — *Dec
+  2026: adoption deepening through hyperscalers (A2A GA in Microsoft Foundry); v1.1 reportedly in
+  release candidate.*
 - **Payments fragment then consolidate slowly** *(speculative; medium confidence).* The
   AP2/ACP/x402/card-network contest resolves over multiple years toward card rails + a platform/crypto
   option or two — a USB-style fragment-then-consolidate. — *Nov 2026: partly. Governance has
@@ -766,18 +866,21 @@ connects.
   MCP tool poisoning and agent kill chains (§12) become concrete, hardening the standards against them
   is a growing focus. — *Nov 2026: confirmed. MCP's authorization hardening shipped in `2026-07-28`, and
   agent identity is a named roadmap priority; the October AAIF conference reportedly centered on
-  security and identity.*
+  security and identity.* — *Dec 2026: vendors are adding enforcement around the standards, for
+  example Microsoft's Entra MCP Firewall and Foundry tool policy (both preview).*
 - **The open agent-interop stack solidifies** *(inferred; high confidence).* The overall direction —
   an open, neutrally-governed, layered standards stack extending the web — is set; it's the connective
   tissue that lets the multi-vendor agent ecosystem cohere rather than fragment. — *Nov 2026:
   confirmed; the AAIF hosts 10 projects with 300+ members.*
 - **New (Nov 2026): the MCP/A2A boundary becomes the next interop design question** *(speculative;
   medium confidence).* MCP Tasks and server-initiated events overlap A2A's long-running-task model.
-  Expect AAIF-level guidance or bridging work in 2027 rather than a fight.
+  Expect AAIF-level guidance or bridging work in 2027 rather than a fight. — *Dec 2026: the overlap
+  grew (MCP Events at beta; A2A v1.1 RC reportedly adds live in-task messaging); no guidance yet.*
 - **New (Nov 2026): formal-body standards for agent identity and discovery** *(inferred; medium
   confidence).* IETF (`agentproto`/DAWN, WIMSE), NIST CAISI and FIDO are all working on agent
   identity and discovery. The first normative outputs plausibly arrive in 2027 and are more likely to
-  *profile* MCP/A2A than to replace them.
+  *profile* MCP/A2A than to replace them. — *Dec 2026: on track. The IETF chartered `agentproto`
+  and DAWN in October 2026 and both met first at IETF 127 in November; no normative output yet.*
 
 ---
 
@@ -879,7 +982,7 @@ clearly, structurally positive, and where the field's collective behavior — ch
 layered standards over proprietary control — has already largely determined a good outcome for the
 layers that matter most.
 
-*Word count target: 6,500. This section: ~9,100 (verified via `wc`; includes the November 2026 update).*
+*Word count target: 6,500. This section: ~10,800 (verified via `wc`; includes the November and December 2026 updates).*
 
 ## Sources (November 2026 update)
 
@@ -911,3 +1014,27 @@ layers that matter most.
 - WebMCP status overview (secondary): https://dev.to/ai-agent-economy/webmcp-in-2026-which-browsers-support-navigatormodelcontext-complete-compatibility-status-1oe4
 - LocalCan — State of MCP server development (Oct 2026 registry census): https://www.localcan.com/blog/state-of-mcp-server-development
 
+
+## Sources (December 2026 update)
+
+- MCP blog — MCP turns two (Nov 2026; 5B+ cumulative SDK downloads; extensions status): https://blog.modelcontextprotocol.io/posts/mcp-turns-two/
+- MCP blog — release cycle (Nov 11, 2026): https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/
+- MCP — SEP-3398 Release Cycle Updates: https://modelcontextprotocol.io/seps/3398-release-cycle-updates
+- MCP — Events extension overview (SEP-3415): https://modelcontextprotocol.io/extensions/events/overview
+- MCP — Skills extension overview (SEP-2640): https://modelcontextprotocol.io/extensions/skills/overview
+- The New Stack — Anthropic brings Skills, long-running Tasks and file uploads over MCP to Claude (Nov 24, 2026): https://thenewstack.io/mcp-skills-tasks-claude/
+- Let's Data Science — MCP tops 700 million monthly SDK downloads (secondary): https://letsdatascience.com/news/mcp-tops-700-million-monthly-sdk-downloads-adds-agent-featur-f4e01c8c
+- PPC Land — A2A status (v1.1.0 RC, Oct 29, 2026; secondary): https://ppc.land/agent2agent-protocol-a2a/
+- Microsoft — Ignite 2026 Book of News (Entra MCP Firewall preview): https://news.microsoft.com/events/ignite/2026/book-of-news/
+- Microsoft Foundry blog — What's new at Ignite 2026: https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/
+- Microsoft Learn — A2A tool in Foundry Agent Service (A2A tool and protocol v1.0 GA): https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/agent-to-agent?pivots=python
+- IETF blog — new topics at IETF 127 (agentproto and DAWN chartered Oct 2026): https://www.ietf.org/blog/ietf127-new-topics/
+- IETF Datatracker — Discovery of Agents With Names (dawn): https://datatracker.ietf.org/wg/dawn/about/
+- Chrome for Developers — WebMCP docs (last updated Oct 7, 2026): https://developer.chrome.com/docs/ai/webmcp
+- Chromium blink-dev — Intent to Experiment: WebMCP: https://groups.google.com/a/chromium.org/g/blink-dev/c/gmYffo5WOE8
+- Microsoft Edge — WebMCP origin trial: https://developer.microsoft.com/en-us/microsoft-edge/origin-trials/trials/0b76fe60-b266-458e-a285-04e375c0c31a
+- AWS — AWS Agent Registry generally available (Aug 2026): https://aws.amazon.com/about-aws/whats-new/2026/08/aws-agent-registry-generally-available/
+- AWS ML blog — How AgentCore Gateway supports the MCP 2026-07-28 spec: https://aws.amazon.com/blogs/machine-learning/how-agentcore-gateway-supports-the-mcp-2026-07-28-spec/
+- Logicata — announcements from Matt Garman's re:Invent 2026 keynote (secondary): https://www.logicata.com/blog/31-announcements-aws-reinvent-2026-keynote/
+- Linux Foundation — operational launch of the x402 Foundation (Jul 14, 2026): https://www.linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications
+- MCP Registry documentation (still labeled preview): https://modelcontextprotocol.io/registry/about
