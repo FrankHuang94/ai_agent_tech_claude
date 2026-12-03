@@ -2,7 +2,7 @@
 
 *The most mature agent vertical. Autonomous coding, execution safety, and human-in-the-loop
 review — and why code is where agents work best. Target: 6,500 words.
-Snapshot July 22, 2026; updated and current as of November 2026.*
+Snapshot July 22, 2026; updated and current as of early December 2026.*
 
 ---
 
@@ -15,7 +15,7 @@ vertical, ahead of every other application domain. Autonomous coding went from a
 in 2023 to a multi-tens-of-billions-of-dollars market with genuinely useful, widely-deployed
 products by 2026, and SWE-bench Verified — the benchmark of fixing real GitHub issues — climbed
 from **~4% to ~95–97%** in under three years. The benchmark was archived as saturated on a
-major leaderboard in September 2026.
+major leaderboard in September 2026; OpenAI had already stopped reporting it in February.
 
 The reason coding agents are so far ahead is the single most important pattern in this
 document, stated in the executive summary's fifth thesis and proven here: **code has cheap,
@@ -29,6 +29,62 @@ without such verifiers (general computer-use, open-ended research) lag precisely
 feedback is expensive and subjective. **Coding agents are the proof of the verifier thesis: the
 presence of a cheap verifier is the best single predictor of agent-vertical maturity, and code
 has the best verifiers in software.**
+
+---
+
+## What changed since November 2026 (December 2026 update)
+
+November changed how coding agents are measured more than it changed the market. Terminal-Bench
+4.1 hardened its verifiers, and **the top of its leaderboard went to a product rather than a
+model**: GitHub's multi-model Copilot Fusion. Anthropic's Claude Fable 5.2 pushed vendor-run
+SWE-bench Pro past 90%, so Verified's successor is nearing the same ceiling. No mega-round or
+acquisition closed in the window, but re-checks turned up large app-builder rounds that earlier
+updates missed. The dated log:
+
+- **Feb 23, 2026 (missed) — OpenAI stops reporting SWE-bench Verified.** It says gains now
+  mostly reflect how much a model saw the benchmark in training, not real-world skill. It
+  recommends SWE-bench Pro instead. *(official — [OpenAI](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/))*
+- **Mar 11 and Aug 12, 2026 (missed) — app-builder mega-rounds.** **Replit** raised $400M at a
+  $9B valuation. **Lovable** raised a $400M Series C at **$13.3B**, led by Menlo Ventures and the
+  Scaleup Europe Fund, with ARR reported at ~$500–600M. *(inferred — [Trending Topics](https://www.trendingtopics.eu/replit-raises-400m-tripling-its-valuation-to-9-billion-in-six-months/),
+  [Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/vibe-coding-startup-lovable-hits-093000506.html))*
+- **Re-verified: Vals AI archived SWE-bench Verified.** Vals' page says performance has saturated
+  and new models are no longer run; Claude Opus 5 leads at 97.00% as of Sep 1. Upgraded from
+  *inferred* to *official*. *([Vals AI](https://www.vals.ai/benchmarks/swebench))*
+- **Re-verified: Cognition at ~$48B.** SiliconANGLE corroborates the Sep 8 round: more than $2B,
+  with revenue nearing $900M. It stays *inferred* because it rests on press reports, and no newer
+  round appeared in the window. *([SiliconANGLE](https://siliconangle.com/2026/09/08/ai-coding-startup-cognition-raises-2b-at-48b-valuation-as-revenue-nears-900m/))*
+- **Nov 2, 2026 — Moonshot's Kimi K3.1 Pro reports 65.7% on Terminal-Bench 4.0** at max effort,
+  within a point of Opus 5.5's vendor-reported 66.4%. *(inferred — vendor-reported, via [AI//COST](https://aicost.tools/benchmarks/terminal-bench-4/))*
+- **~Nov 3–9, 2026 — Terminal-Bench 4.1.** The task set is unchanged. Verifiers were fixed and
+  hardened against reward hacking, and reproducibility was improved. Scores are not strictly
+  comparable with 4.0. *(inferred — [Snorkel](https://snorkel.ai/resources/terminal-bench-4-1-hardens-the-verifiers-behind-the-scores/))*
+- **Nov 9, 2026 — Claude Fable 5.2 / Mythos 5.2.** Anthropic still recommends Opus 5.5 as the
+  everyday coding model. Reported Fable 5.2 scores: 67.6% on Terminal-Bench 4.0, 49.1% on
+  FrontierCode 2.0, and **93.0% on SWE-bench Pro**, a provider run against 89.9% for Opus 5.5.
+  *(official launch — [Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2); scores inferred —
+  [SD Times](https://sdtimes.com/ai/anthropic-introduces-claude-fable-5-2-mythos-5-2/),
+  [CodingFleet](https://codingfleet.com/blog/swe-bench-pro-leaderboard-2026/))*
+- **Nov 17, 2026 — Copilot Fusion Max tops Terminal-Bench 4.1 at 71.2% (±2.9).** GitHub says
+  that is 5.4 points ahead of the best single-model entries (Opus 5.5, Fable 5.2). One analysis
+  puts the cost at ~$8.46 per solved task. *(official, vendor claim — [GitHub changelog](https://github.blog/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models);
+  cost inferred — [Capital & Compute](https://capitalandcompute.net/blog/github-copilot-fusion-terminal-bench/))*
+- **Nov 17–20, 2026 — Microsoft Ignite.** Defender adds runtime protection that inspects local
+  coding-agent activity (Claude Code, GitHub Copilot CLI and app, VS Code extensions). Entra
+  gives discovered local agents identities, in preview. *(inferred — [InfoQ](https://infoq.com/news/2026/11/microsoft-ignite-2026-recap),
+  [TechRepublic](https://www.techrepublic.com/article/news-microsoft-ignite-2026-announcements/))*
+- **Dec 1–2, 2026 — AWS re:Invent.** AWS says Kiro has served nearly 8B model requests and adds
+  shared **Kiro Crews** team workspaces. Amazon also releases **Ergo**, a 1.1T-parameter
+  open-weight model that scores 46.2% on Terminal-Bench 4.0 per AWS. *(inferred —
+  [re:Invent tracker](https://jamesm.blog/news/aws-reinvent-2026-announcements/),
+  [PPC Land](https://ppc.land/amazon-makes-its-1-1-trillion-parameter-ergo-model-free-to-download/))*
+
+**Net read:** the scaffold is now measurably worth points. A routing product beat every
+single-model harness on the field's hardest terminal benchmark, which is direct evidence for this
+section's model-vs-scaffold argument. SWE-bench Pro is following Verified toward saturation on
+vendor-run numbers, so the benchmark treadmill will turn again in 2027. There was no new
+OpenAI coding model this month. The Codex changelog's last model addition was GPT-6.1 Terra,
+in October.
 
 ---
 
@@ -64,8 +120,8 @@ turned Copilot into a multi-model, multi-client agent platform. The dated log:
   [AI Magazine](https://aimagazine.com/news/cursor-the-ai-coding-agent-spacex-bought-in-a-us-60bn-deal))*
 - **~Sep 1, 2026 — SWE-bench Verified declared saturated.** Vals AI archived its Verified
   board with Claude Opus 5 at **97.0%** (mini-SWE-agent harness) and DeepSeek V4 Pro at 96.4%.
-  A "SWE-Bench Pro Verified" cleanup of the harder successor followed. *(inferred — [Vals AI](https://www.vals.ai/benchmarks/swebench),
-  [arXiv 2609.08149](https://arxiv.org/abs/2609.08149))*
+  A "SWE-Bench Pro Verified" cleanup of the harder successor followed. *(official — [Vals AI](https://www.vals.ai/benchmarks/swebench);
+  successor inferred — [arXiv 2609.08149](https://arxiv.org/abs/2609.08149))*
 - **Sep 3, 2026 — OpenAI GPT-6 Astra**, its new flagship coding model. It scores ~58% on
   Terminal-Bench 4.0 and OpenAI did not publish SWE-bench Pro for it. **GPT-6.1 Sol** became
   the Codex CLI default on October 7. *(inferred — [Vellum](https://www.vellum.ai/blog/gpt-6-astra-benchmarks-explained),
@@ -296,20 +352,20 @@ infrastructure**.
 | Player | Form factor | Maturity | Backing / valuation (confidence) | Differentiator | Main competitors |
 |---|---|---|---|---|---|
 | **Cursor (Anysphere)** | IDE | shipped-reliable | **Acquired by SpaceX, $60B all-stock, closed Aug 14, 2026** (official); ~$3–4B ARR (inferred) | AI-native IDE; best-in-class editor UX; SpaceX compute | Devin Desktop, Copilot |
-| **GitHub Copilot** | IDE + agent | shipped-reliable | Microsoft (official) | Largest install base; Copilot Fusion multi-model routing, multi-repo Projects, cross-client agent sessions (Oct 2026, inferred) | Cursor, JetBrains |
-| **Claude Code** | CLI | shipped-reliable | Anthropic; ~80× YoY usage (official) | Opus/Sonnet 5.5; leads Terminal-Bench 4.0 per Anthropic (official) | Codex CLI, Cursor |
+| **GitHub Copilot** | IDE + agent | shipped-reliable | Microsoft (official) | Largest install base; Copilot Fusion multi-model routing, multi-repo Projects, cross-client agent sessions (Oct 2026, inferred); Fusion Max tops Terminal-Bench 4.1 at 71.2% (Nov 2026, official vendor claim) | Cursor, JetBrains |
+| **Claude Code** | CLI | shipped-reliable | Anthropic; ~80× YoY usage (official) | Opus/Sonnet 5.5, plus Fable 5.2 from Nov 2026; leads Terminal-Bench 4.0 per Anthropic (official); top single-model harness on 4.1, behind Copilot Fusion (inferred) | Codex CLI, Cursor |
 | **Codex CLI (OpenAI)** | CLI | shipped-reliable | OpenAI (official) | GPT-6 Astra / GPT-6.1 Sol coding models (inferred) | Claude Code, Antigravity CLI |
-| **Devin (Cognition)** | Autonomous | demoed→reliable | ~$48B valuation, ~$2B Series E, Sep 2026 (inferred) | Agent-first autonomous SWE; absorbed Windsurf | Copilot agent, OpenHands |
+| **Devin (Cognition)** | Autonomous | demoed→reliable | ~$48B valuation, >$2B Series E, Sep 2026; revenue nearing $900M (inferred, corroborated) | Agent-first autonomous SWE; absorbed Windsurf | Copilot agent, OpenHands |
 | **Windsurf (→ Devin Desktop)** | IDE | shipped-reliable | Cognition (official) | IDE rebranded Devin Desktop (Jun 2026) | Cursor, Copilot |
 | **Gemini CLI → Antigravity CLI / Code Assist** | CLI + IDE | shipped-reliable | Google (official) | Gemini CLI retired for consumer tiers Jun 18, 2026; closed Antigravity CLI + Antigravity 2.0 desktop; Code Assist for enterprise | Codex CLI, Claude Code |
 | **OpenHands (All Hands AI)** | Autonomous/OSS | shipped-reliable | OSS + startup (inferred) | Open-source autonomous SWE agent + SDK | Devin, Aider |
 | **Aider** | CLI/OSS | shipped-reliable | OSS (inferred) | Popular open terminal pair-programmer | Claude Code, Cline |
 | **Cline / Roo Code** | IDE (VS Code) | shipped-reliable | OSS (inferred) | Open-source agentic VS Code extension | Cursor, Copilot |
 | **JetBrains AI / Junie** | IDE | shipped-reliable | JetBrains (official) | Native agent in JetBrains IDEs | Cursor, Copilot |
-| **Replit Agent** | Cloud IDE | shipped-reliable | Replit (inferred) | Build-and-deploy full apps in the browser | Cursor, Lovable |
-| **Lovable / v0 / Bolt** | App builders | shipped-reliable | Vercel (v0), Lovable, StackBlitz (inferred) | Prompt-to-app for web front-ends | Replit, Cursor |
-| **E2B / Modal / Daytona** | Execution infra | shipped-reliable | VC-backed (inferred) | Sandboxed code execution for agents | each other |
-| **Amazon Q Developer / Kiro** | IDE + agent | shipped-reliable | Amazon (official) | AWS-integrated coding agent; adding Opus 5.5 (official) | Copilot, Gemini |
+| **Replit Agent** | Cloud IDE | shipped-reliable | Replit; $400M at $9B, Mar 2026 (inferred) | Build-and-deploy full apps in the browser | Cursor, Lovable |
+| **Lovable / v0 / Bolt** | App builders | shipped-reliable | Vercel (v0), StackBlitz; Lovable $400M Series C at $13.3B, Aug 2026 (inferred) | Prompt-to-app for web front-ends | Replit, Cursor |
+| **E2B / Modal / Daytona** | Execution infra | shipped-reliable | VC-backed; Modal $4.65B Series C (May 2026), Daytona ~$1B Series B (Oct 2026) (inferred) | Sandboxed code execution for agents | each other |
+| **Amazon Q Developer / Kiro** | IDE + agent | shipped-reliable | Amazon (official) | AWS-integrated coding agent; adding Opus 5.5 (official); Kiro ~8B model requests and shared Kiro Crews (re:Invent, Dec 2026, inferred) | Copilot, Gemini |
 
 That is fifteen entries — well past ten, and the category could support more (Sourcegraph
 Cody/Amp, Augment, Tabnine, Continue, Zed's agent, Warp, and many app-builders). The
@@ -461,7 +517,8 @@ governance, integration) as much as raw capability.
 A rapidly-growing adjacent subcategory is **prompt-to-app builders** (Vercel's v0, Lovable,
 Bolt/StackBlitz, Replit Agent) that generate *whole applications* — usually web front-ends and
 simple full-stack apps — from a natural-language description, targeting a broader audience than
-professional developers. These differ from developer coding agents in audience and ambition:
+professional developers. The money is large here too: Lovable raised at $13.3B in August 2026 and
+Replit at $9B in March (both inferred, from press reports). These differ from developer coding agents in audience and ambition:
 
 - They target **non-developers and rapid prototyping** — turning an idea into a working web app
   without the user writing code, deployed and shareable immediately.
@@ -497,12 +554,17 @@ it illustrates the §11 evaluation problems in a domain that handles them relati
   coding number, and the ranking flipped. Per Anthropic's launch tables (vendor-reported):
   Sonnet 5.5 70.6%, Opus 5.5 66.4%, GPT-6 Astra 57.9%, Fable 5.1 55.8%, Opus 5 52.3%,
   GPT-5.6 Sol 37.3%. These are "model + vendor harness" numbers, not product-vs-product.
+  *December 2026:* Terminal-Bench 4.1 (November) kept the tasks but hardened the verifiers. Its
+  board is led by a *product*, GitHub's Copilot Fusion Max (71.2%), ahead of Claude Code with
+  Opus 5.5 (~66%).
 - **SWE-bench Multimodal / Pro / and successors.** Harder, broader variants (multi-language,
   larger tasks, visual elements) built to escape saturation and contamination as the original
   saturates — the same benchmark-treadmill dynamic as §05's reasoning benchmarks. *November
   2026:* the treadmill turned over on schedule. Vals AI archived its SWE-bench Verified board
-  as saturated (~97% top score) around September 1. SWE-bench Pro (top vendor-reported scores
-  ~65–80%) and a "SWE-Bench Pro Verified" cleanup took its place. Vendor-built suites
+  as saturated (~97% top score) around September 1. SWE-bench Pro and a "SWE-Bench Pro
+  Verified" cleanup took its place. *December 2026 correction:* top vendor-run SWE-bench Pro
+  scores are ~90–93% (Opus 5.5 89.9%, Fable 5.2 93.0%), not ~65–80%. These provider runs are
+  separate from Scale's standardized Pro results, and Pro is now nearing saturation itself. Vendor-built suites
   (CursorBench 4.0, FrontierCode) now appear on launch pages, which raises fresh
   independence questions.
 - **Live/uncontaminated benchmarks.** Because contamination is a real concern (issues in
@@ -664,7 +726,8 @@ revenue and valuation, Cognition raised at a huge valuation and absorbed Windsur
 form-factor competition (IDE vs. CLI vs. autonomous) crystallized.
 
 **2026** is the current state. SWE-bench Verified is saturated at ~95–97%, and Terminal-Bench 4.0
-leaders sit at ~66–71%. The first mega-exit landed (SpaceX's $60B Cursor acquisition, closed
+leaders sit at ~66–71%; on the hardened 4.1, a multi-model product (Copilot Fusion Max) leads at
+71.2%. The first mega-exit landed (SpaceX's $60B Cursor acquisition, closed
 August), Cognition reached ~$48B, and the workflow is shifting toward PR-boundary
 review and background agents, and coding firmly established as the most mature, most valuable
 agent vertical — the R&D lab where agent techniques (verifier loops, CodeAct, agentic search) are
@@ -677,7 +740,9 @@ verifiers made every step measurable and therefore improvable.
 - **Coding stays the most mature vertical and keeps improving** *(official trend; high
   confidence).* Benchmarks keep climbing; the verifier advantage is structural and durable.
   — *Nov 2026: confirmed. SWE-bench Verified saturated (~97%) and was archived. Terminal-Bench
-  4.0 leaders went from ~52% (Opus 5, July) to ~66–71% (Opus/Sonnet 5.5, September).*
+  4.0 leaders went from ~52% (Opus 5, July) to ~66–71% (Opus/Sonnet 5.5, September).* —
+  *Dec 2026: confirmed again. Vendor-run SWE-bench Pro reached 93.0% (Fable 5.2), and
+  Terminal-Bench 4.1's leader scored 71.2%.*
 - **Form-factor competition continues; convergence toward hybrid** *(inferred; medium
   confidence).* IDE, CLI, and autonomous form factors keep converging; the market hasn't
   decided, and the tens-of-billions valuations reflect genuine uncertainty about which surface
@@ -696,7 +761,9 @@ verifiers made every step measurable and therefore improvable.
   others' models. — *Nov 2026: partly. Cursor resolved the tension by selling to a compute
   owner (SpaceX) rather than staying independent. Cognition went the other way and doubled to
   ~$48B. Independents command record prices, but the exit path ran through vertical
-  integration.*
+  integration.* — *Dec 2026: a counter-signal. GitHub's multi-model Copilot Fusion beat every
+  single-model harness on Terminal-Bench 4.1, which shows that routing and scaffolding across
+  models is itself a moat.*
 - **Coding agents shape the whole field** *(inferred; high confidence).* Techniques proven in
   coding (verifier-driven loops, CodeAct, agentic search, PR-boundary review) propagate to
   other verticals wherever a verifier can be manufactured — coding is the R&D lab for agent
@@ -707,11 +774,14 @@ verifiers made every step measurable and therefore improvable.
   With Verified retired, headline numbers now come from Terminal-Bench 4.0, SWE-bench Pro and
   vendor-built suites (CursorBench, FrontierCode). Expect pressure for independent, audited
   runs. Vals AI and the SWE-Bench Pro Verified effort are early signs, and vendor-vs-auditor
-  discrepancies like the GPT-5.6 Terminal-Bench 2.1 dispute will recur.
+  discrepancies like the GPT-5.6 Terminal-Bench 2.1 dispute will recur. — *Dec 2026: on
+  track. Terminal-Bench 4.1 hardened its verifiers against reward hacking, and the gap between
+  vendor-run (~90%+) and standardized SWE-bench Pro runs became the next fault line.*
 - **New: compute owners buy the application layer** *(speculative; medium confidence).*
   SpaceX–Cursor is the template: a company with GPUs and a model ambition acquiring an
   application with developer distribution. Further acquisitions of coding-agent
-  independents by compute-rich buyers are plausible in 2027.
+  independents by compute-rich buyers are plausible in 2027. — *Dec 2026: no new deal in the
+  window.*
 
 ---
 
@@ -757,8 +827,9 @@ to ask it.
   every cycle; context-building (agentic codebase search) comes first and matters enormously.
 - SWE-bench Verified climbed **~4% → ~95–97%** in under three years and was retired as saturated
   (September 2026). Widely-available agents clustered **80–88%** at mid-year; the action has
-  moved to Terminal-Bench 4.0 (~66–71% for the leaders) and SWE-bench Pro. Scores are heavily
-  harness-dependent and cross-comparison is fraught.
+  moved to Terminal-Bench 4.0/4.1 (~66–71% for the leaders) and SWE-bench Pro (vendor runs
+  ~90–93% by November 2026). Scores are heavily harness-dependent and cross-comparison is
+  fraught.
 - Three **form factors** compete (IDE / CLI / autonomous) with tens-of-billions valuations on
   different bets; the market hasn't decided and they're converging.
 - **Execution safety = sandboxing + scoping** (shared with §08); it limits blast radius, doesn't
@@ -771,7 +842,7 @@ to ask it.
   makes the independents lucrative but strategically precarious, building on models they don't
   own.
 
-*Word count target: 6,500. This section: ~7,900 (verified via `wc`; November 2026 update included).*
+*Word count target: 6,500. This section: ~8,900 (verified via `wc`; November and December 2026 updates included).*
 
 ## Sources (November 2026 update)
 
@@ -795,3 +866,22 @@ to ask it.
 - GitHub Blog — GitHub Universe 2026: https://github.blog/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/
 - DEV Community — GitHub Universe 2026 recap: https://dev.to/paullovelace/github-universe-2026-copilot-is-no-longer-an-autocomplete-it-now-runs-software-delivery-14ln
 
+## Sources (December 2026 update)
+
+- OpenAI — Why we no longer evaluate SWE-bench Verified (Feb 23, 2026): https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+- Vals AI — SWE-bench Verified (archived): https://www.vals.ai/benchmarks/swebench
+- SiliconANGLE — Cognition raises $2B at $48B valuation (Sep 8, 2026): https://siliconangle.com/2026/09/08/ai-coding-startup-cognition-raises-2b-at-48b-valuation-as-revenue-nears-900m/
+- Trending Topics — Replit raises $400M at $9B: https://www.trendingtopics.eu/replit-raises-400m-tripling-its-valuation-to-9-billion-in-six-months/
+- Yahoo Finance — Lovable hits $13 billion valuation: https://finance.yahoo.com/technology/ai/articles/vibe-coding-startup-lovable-hits-093000506.html
+- AI//COST — Terminal-Bench 4.0 leaderboard (Nov 2026): https://aicost.tools/benchmarks/terminal-bench-4/
+- Snorkel — Terminal-Bench 4.1 hardens the verifiers behind the scores: https://snorkel.ai/resources/terminal-bench-4-1-hardens-the-verifiers-behind-the-scores/
+- Anthropic — Introducing Claude Fable 5.2 and Claude Mythos 5.2 (Nov 9, 2026): https://www.anthropic.com/claude-fable-and-mythos-5-2
+- SD Times — Anthropic introduces Claude Fable 5.2, Mythos 5.2: https://sdtimes.com/ai/anthropic-introduces-claude-fable-5-2-mythos-5-2/
+- CodingFleet — SWE-bench Pro leaderboard 2026: https://codingfleet.com/blog/swe-bench-pro-leaderboard-2026/
+- GitHub Changelog — Copilot Fusion updates (Nov 17, 2026): https://github.blog/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models
+- Capital & Compute — GitHub Copilot Fusion on Terminal-Bench 4.1: https://capitalandcompute.net/blog/github-copilot-fusion-terminal-bench/
+- InfoQ — Microsoft Ignite 2026 recap: https://infoq.com/news/2026/11/microsoft-ignite-2026-recap
+- TechRepublic — Everything Microsoft announced at Ignite 2026: https://www.techrepublic.com/article/news-microsoft-ignite-2026-announcements/
+- AWS re:Invent 2026 announcement tracker: https://jamesm.blog/news/aws-reinvent-2026-announcements/
+- PPC Land — Amazon makes its 1.1-trillion-parameter Ergo model free to download: https://ppc.land/amazon-makes-its-1-1-trillion-parameter-ergo-model-free-to-download/
+- OpenAI — Codex changelog: https://learn.chatgpt.com/docs/changelog?type=codex-cli

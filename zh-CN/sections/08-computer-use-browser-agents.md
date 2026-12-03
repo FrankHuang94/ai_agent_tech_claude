@@ -3,7 +3,7 @@
 > **说明：** 本文为英文原文 [`sections/08-computer-use-browser-agents.md`](../../sections/08-computer-use-browser-agents.md) 的简体中文参考译文，仅供参考；如有出入，以英文原文为准。
 
 *操作屏幕的智能体。屏幕理解、动作可靠性，以及沙箱/安全问题——AI 领域的“最难的简单问题”。目标篇幅：6,500 词。
-快照日期 2026 年 7 月 22 日；已更新，内容截至 2026 年 11 月。*
+快照日期 2026 年 7 月 22 日；已更新，内容截至 2026 年 12 月初。*
 
 ---
 
@@ -11,7 +11,23 @@
 
 计算机使用智能体——像人类一样操作计算机的系统，即通过观察屏幕并控制鼠标和键盘来完成任务——在整个领域中制造了最直观震撼的演示，而直到最近，也交付了最令人失望的产品。“看 AI 点击网站完成订机票”是令人瞠目的演示，而在生产环境中却像是抛硬币。这正是该层在执行摘要中得分为**成熟度 4.0/10、瓶颈严重度 8.0/10** 的原因：这里是演示与可靠产品之间差距最大的地方。
 
-但 2025–2026 年以一种具体而重要的方式改变了这个故事，而把握好其中的细微差别正是本节的全部意义所在。头号基准测试（OSWorld）从 **2024 年初的 12% 成功率上升到 2026 年中的约 84–85%**——这条惊人的轨迹越过了人类基线，并引发了“桌面计算机使用已基本解决”的说法。*短时程*计算机使用——人类一两分钟即可完成的任务——确实已接近解决，到 2026 年秋，各厂商基本已不再报告这一短任务基准测试。但一个新的*长时程*基准测试（OSWorld 2.0，其任务的中位数需要人类约 1.6 小时）在发布时，**最佳前沿系统的完整任务完成率仅约 20%**。其部分得分（达成检查点的比例）此后快速攀升——到 2026 年 9 月，最佳模型在 OSWorld 2.x 上达到约 78–82%——但*整体任务*完成率尚未公布任何可比的跃升。这正是 §04 和 §05 中的错误累积悬崖，如今在单一能力上生动可见：**计算机使用在短任务上几近解决，在长任务上才刚刚起步。**两个事实同时成立，而将二者混为一谈（无论是“已经解决”还是“根本不行”）都会误读这一层。
+但 2025–2026 年以一种具体而重要的方式改变了这个故事，而把握好其中的细微差别正是本节的全部意义所在。头号基准测试（OSWorld）从 **2024 年初的 12% 成功率上升到 2026 年中前沿模型的约 85%**（另有一个智能体框架在 7 月宣称单次运行取得 90.2%）——这条惊人的轨迹越过了人类基线，并引发了“桌面计算机使用已基本解决”的说法。*短时程*计算机使用——人类一两分钟即可完成的任务——确实已接近解决，到 2026 年秋，各厂商基本已不再报告这一短任务基准测试。但一个新的*长时程*基准测试（OSWorld 2.0，其任务的中位数需要人类约 1.6 小时）在发布时，**最佳前沿系统的完整任务完成率仅约 20%**。其部分得分（达成检查点的比例）此后快速攀升——到 2026 年 9 月，最佳模型在 OSWorld 2.x 上达到约 78–82%，11 月 Claude Fable 5.2 在一个离线任务集上取得厂商自报的 89.3%。*整体任务*完成率的进展则小得多：官方排行榜上的最佳运行约为 44%（二元，Claude Opus 5 最高推理强度），约为发布时前沿水平的两倍。这正是 §04 和 §05 中的错误累积悬崖，如今在单一能力上生动可见：**计算机使用在短任务上几近解决，在长任务上才刚刚起步。**两个事实同时成立，而将二者混为一谈（无论是“已经解决”还是“根本不行”）都会误读这一层。
+
+---
+
+## 2026 年 11 月以来的变化（2026 年 12 月更新）
+
+11 月几乎没有计算机使用领域的新发布，其主要作用是从两个方向修正了此前的记录。第一，短时程的上限高于 11 月更新所述：一个智能体框架早在 7 月就在 OSWorld-Verified 上取得了 90.2%。第二，长时程的*完整任务*完成率也高于此前的报道：官方 OSWorld 2.x 排行榜上最佳运行的二元完成率约为 44%，约为发布时前沿水平的两倍；与此同时，厂商自报的部分得分随 Claude Fable 5.2 接近 90%。时程悬崖依然存在，但没有约 20% 这一数字所暗示的那么陡峭。按日期记录如下：
+
+- **2026 年 7 月 27 日（此前遗漏）——实在智能（Intelligence-Indeed）的智能体在 OSWorld-Verified 上取得 90.2%。**这家杭州公司的成绩来自智能体框架赛道的单次运行，是首个超过 90% 的条目，并在系统级任务上取得满分。*（inferred —— [新华网](https://www.xinhuanet.com/government/20260805/60bc929f7f0d4722b6ad4f4f22d90fcb/c.html)，[Yutori OSWorld-Verified 排行榜](https://yutori.com/leaderboards/osworld-verified.md)）*
+- **更正——OSWorld 2.x 上的完整任务完成率达到约 31–44%，而非约 21%。**由 Snorkel 托管的官方排行榜列出 Claude Opus 5（最高推理强度、批量工具调用）为 **44.3%（二元）/ 77.7%（部分）**。Snorkel 自己对 Opus 5 的独立运行得分为 31.4% / 68.3%。11 月更新称没有更新的模型公布明显高于约 21% 的二元完成率，这一说法是错误的。该成绩的发布日期不明，且这次运行可能使用的是 2.1 版任务文件。*（inferred —— [Snorkel OSWorld 2.0 排行榜](https://snorkel.ai/leaderboard/os-world-2-0/)，[Presenc 综述](https://presenc.ai/research/osworld-computer-use-leaderboard-2026)）*
+- **2026 年 11 月 9 日——Claude Fable 5.2 与 Mythos 5.2**（同一模型，两种访问层级）。Anthropic 报告其**在 OSWorld 2.1 离线任务集上的部分得分为 89.3%**，是迄今最高的长时程部分得分，但未给出二元完成率。*（official —— [Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)；报道：[SD Times](https://sdtimes.com/ai/anthropic-introduces-claude-fable-5-2-mythos-5-2/)）*
+- **重新核实：Claude in Chrome 于 2026 年 8 月 26 日 GA。**Anthropic 自己的博文确认其已在所有付费套餐中正式全面上线，Enterprise 套餐提供管理员域名控制。置信度由 *inferred* 上调为 *official*。*（[Claude 博客](https://claude.com/blog/claude-in-chrome-generally-available)）*
+- **重新核实：Project Mariner 于 2026 年 5 月 4 日关闭。**其落地页称相关技术已迁移至 Google 的其他产品，并引导用户使用 Gemini Agent。Google **并未**确认 Chrome 的“auto browse”基于 Mariner 构建，因此本节相应措辞已更正。*（official，依据 Mariner 页面 —— 经由 [Gigazine](https://www.gigazine.net/gsc_news/en/20260507-google-shuts-down-project-mariner)，[TechSpot](https://www.techspot.com/news/112334-project-mariner-dead-but-google-browser-controlling-ai-plans-are-not.html)）*
+- **快照遗漏的事项：Amazon Nova Act 已于 2025 年 12 月 2 日 GA**，作为托管的 AWS 服务，用于构建和管理 UI 自动化智能体集群；上线时仅在一个区域提供，会话时长上限 30 分钟。*（official —— [AWS](https://aws.amazon.com/blogs/aws/build-reliable-ai-agents-for-ui-workflow-automation-with-amazon-nova-act-now-generally-available)）*
+- **沙箱基础设施融资（11 月未能核实）。** **Daytona** 完成由 FirstMark Growth 领投的 6,000 万美元 B 轮融资，估值约 10 亿美元（2026 年 10 月 21 日）。**Modal** 完成 3.55 亿美元 C 轮融资，估值 46.5 亿美元（2026 年 5 月）；另有单一二手来源报道其完成 7.5 亿美元 D 轮融资，估值 157.5 亿美元（10 月 14 日）。**E2B**（最近一轮：2025 年 7 月 2,100 万美元 A 轮）和 **Browserbase**（最近一轮：2025 年由 Notable Capital 领投的 4,000 万美元 B 轮，估值 3 亿美元）均未发现新一轮融资。*（inferred —— [Tech Funding News](https://techfundingnews.com/daytona-raises-60m-at-1b-valuation-to-build-a-cloud-for-ai-agents/)，[Bex](https://bex.co/blog/2026/09/11/ai-sandbox-funding-modal-daytona-e2b)，[Cerver](https://cerver.ai/blog/modal-vs-e2b-vs-daytona)，[AIM](https://aimmediahouse.com/ai-startups/browserbase-raises-40-million-series-b-as-demand-for-ai-web-automation-accelerates)）*
+
+**总体判断：**短时程的上限是前沿模型约 85%、最佳智能体框架约 90%。在长时程任务上，部分得分与完整完成率是*同步*上升的。对于同一次运行，二者的差距始终维持在约 33–34 个百分点：发布时 Opus 4.8 为 54.8 对 20.6，官方排行榜上的 Opus 5 为 77.7 对 44.3。仅作类比推算，约 89% 的部分得分意味着约 50–55% 的二元完成率，但尚无人实际测得 *（speculative）*。继续要求同时给出两个数字。
 
 ---
 
@@ -19,18 +35,18 @@
 
 7 月快照之后的三个半月并没有推翻本节的论点，而是从三个方面使其更加鲜明。第一，**衡量标准发生了转移。**短时程的 OSWorld-Verified 得分在约 85% 处见顶，前沿厂商如今转而以长时程 OSWorld 2.x 的*部分得分*作为头条数字。这些分数在三个月内就达到约 80%，这使得“部分完成 vs. 完整完成”的区分成为该层最重要的注意事项。第二，**智能体浏览器浪潮整合进了现有浏览器。**OpenAI 关闭了其独立的 Atlas 浏览器，Google 早已将 Mariner 并入 Gemini 和 Chrome，Anthropic 则让 Claude in Chrome 结束了 beta 阶段。第三，**安全暴露变得具体化。**研究人员演示了一类攻击可作用于所有主流智能体浏览器。按日期记录如下：
 
-- **2026 年 6 月 9 日——Claude Fable 5 在 OSWorld-Verified 上取得 85.0%**（厂商自报，对比 Opus 4.8 的 83.4–83.5%）。此前的快照遗漏了这一点，而它是该短时程基准测试的最高水位。*（inferred（推断）—— [Fable 5 基准测试报道](https://llm-stats.com/blog/research/claude-fable-5-review)）*
+- **2026 年 6 月 9 日——Claude Fable 5 在 OSWorld-Verified 上取得 85.0%**（厂商自报，对比 Opus 4.8 的 83.4–83.5%）。此前的快照遗漏了这一点，而它是*前沿模型*在该短时程基准测试上的最高水位。（一个智能体框架在 7 月宣称取得 90.2%；见 12 月更新记录。）*（inferred（推断）—— [Fable 5 基准测试报道](https://llm-stats.com/blog/research/claude-fable-5-review)）*
 - **2026 年 6 月下旬——OSWorld 2.0 论文正式确立两项指标。**它包含 108 个长时程任务，平均每个约 27 个检查点。在 500 步预算下，Opus 4.8 的得分为 **20.6%（二元，即完整完成）和 54.8%（部分）**；GPT-5.5 的二元得分在 13% 附近趋于平稳。*（inferred —— [arXiv 2606.29537](https://arxiv.org/abs/2606.29537)）*
 - **2026 年 7 月 24 日——Claude Opus 5。**Anthropic 称其在每个成本点上都领先 OSWorld 2.0，并以约三分之一的成本超越 Fable 5 的最佳成绩。排行榜列出其得分为 **70.6%（部分）**。*（official（官方）—— [Anthropic](https://www.anthropic.com/news/claude-opus-5)；得分为 inferred —— [Yutori OSWorld 2.0 排行榜](https://yutori.com/leaderboards/osworld-2)）*
 - **2026 年 8 月 3 日——Zenity Labs 将其“PleaseFix”间接注入研究**从 Comet 扩展到五个智能体：Claude in Chrome、Gemini in Chrome、Comet、Atlas 和 Copilot in Edge。*（inferred —— [智能体浏览器格局综述](https://nohacks.co/blog/agentic-browser-landscape-2026)）*
 - **2026 年 8 月 9 日——OpenAI 关闭 ChatGPT Atlas**，距其 2025 年 10 月发布不到一年。智能体浏览功能转移至 ChatGPT 桌面应用的内置浏览器、一个云浏览器以及一个 Chrome 扩展。*（official，依据 OpenAI 声明 —— [9to5Mac](https://9to5mac.com/2026/08/04/openai-explains-what-will-happen-when-chatgpt-atlas-shuts-down-this-weekend/)，[TechRadar](https://www.techradar.com/pro/openai-shuts-down-its-atlas-browser-after-not-even-a-year)）*
-- **2026 年 8 月 26 日——Claude in Chrome 正式全面上线（GA）**，面向付费套餐，结束 beta 阶段。它配备了逐动作的安全分类器以及扫描页面内容的探测器。*（inferred —— [Gigazine](https://gigazine.net/gsc_news/en/20260827-claude-chrome-available/)）*
+- **2026 年 8 月 26 日——Claude in Chrome 正式全面上线（GA）**，面向付费套餐，结束 beta 阶段。它配备了逐动作的安全分类器以及扫描页面内容的探测器。*（official —— [Anthropic](https://claude.com/blog/claude-in-chrome-generally-available)；[Gigazine](https://gigazine.net/gsc_news/en/20260827-claude-chrome-available/)）*
 - **2026 年 8 月 28 日——Simular 的 Sai 宣称取得 OSWorld 2.0 最高分：** **73%（部分）**，对比 Opus 5 的 70.6% 和 GPT-5.6 Sol 的 62.6%，且单任务成本更低。*（official，厂商声明 —— [Simular](https://www.simular.ai/articles/sai-tops-osworld-2-0)）*
 - **2026 年 8–9 月——开放权重 GUI 模型逼近前沿。**在 OSWorld-Verified 上的自报得分：UI-Venus-2-27B 为 80.5%，UI-Mate-27B 为 77.0%。Qwen-CUA-Max 报告在 OSWorld 2.0 上为 21.2%（二元）/ 53.3%（部分）。*（inferred —— [UI-Venus-2](https://arxiv.org/pdf/2609.00028)，[UI-Mate](https://arxiv.org/pdf/2608.15930)，[Qwen-CUA](https://arxiv.org/pdf/2608.02352)）*
 - **2026 年 9 月——OSWorld 2.1 缺陷修复版本发布。**其得分与 2.0 不可直接比较。排行榜列出 Claude Fable 5.1 为 77.9%（部分），GPT-6 Astra 在 2.0 上为 72.6%。*（inferred —— [Yutori](https://yutori.com/leaderboards/osworld-2)，[Steel](https://leaderboard.steel.dev/leaderboards/osworld-2/)）*
 - **2026 年 9 月 22 日 / 9 月 28 日——Claude Opus 5.5 和 Sonnet 5.5** 在 **OSWorld 2.1（部分）上分别取得 81.8% 和 80.1%**，对比 Fable 5.1 的 80.7% 和 Opus 5 的 74.0%。两者的发布页面均未报告二元完成率。*（official —— [Opus 5.5](https://www.anthropic.com/claude-opus-5-5)，[Sonnet 5.5](https://www.anthropic.com/claude-sonnet-5-5)）*
 - **2026 年 10 月 15 日——Meta 的 Muse Spark Open** 模型卡报告 **OSWorld-Verified 得分 80.4%**。该聚合站将其列为最佳的*独立测得*分数，而非厂商自报分数。*（inferred —— 经由 [OSWorld-Verified 聚合站](https://www.datalearner.com/en/benchmarks/osworld-verified)）*
-- **快照遗漏的事项：** **Meta 收购了 Manus**（2025 年 12 月宣布，据报道金额超过 20 亿美元）。Google 于 **2026 年 5 月下线了独立的 Project Mariner**，并将其导航技术栈迁入 Gemini Agent 和 Chrome 的“auto browse”。*（official —— [AP 经由 Local10](https://www.local10.com/business/2025/12/30/meta-buys-startup-manus-in-latest-move-to-advance-its-artificial-intelligence-efforts)；Mariner 部分为 inferred —— [tech-insider](https://tech-insider.org/ca/chatgpt-atlas-vs-perplexity-comet-vs-gemini-chrome-2026/)）*
+- **快照遗漏的事项：** **Meta 收购了 Manus**（2025 年 12 月宣布，据报道金额超过 20 亿美元）。Google 于 **2026 年 5 月 4 日关闭了独立的 Project Mariner**，并将其技术并入 Gemini Agent。Chrome 的“auto browse”覆盖了类似的功能，但 Google 并未确认其源自 Mariner。*（official —— [AP 经由 Local10](https://www.local10.com/business/2025/12/30/meta-buys-startup-manus-in-latest-move-to-advance-its-artificial-intelligence-efforts)；Mariner 部分为 official，依据其落地页 —— [Gigazine](https://www.gigazine.net/gsc_news/en/20260507-google-shuts-down-project-mariner)，[tech-insider](https://tech-insider.org/ca/chatgpt-atlas-vs-perplexity-comet-vs-gemini-chrome-2026/)）*
 
 **总体判断：**短时程计算机使用已是翻过去的一章，而长时程的*进展*是真实的，但主要以部分得分来衡量。2027 年的悬而未决的问题是：多小时工作的完整任务完成率能否跟随部分得分一起上升。要么同时报告两个数字，要么都不报告。
 
@@ -106,13 +122,13 @@ flowchart TD
 
 ![OSWorld 上计算机使用能力随时间的变化](../../assets/charts/08_osworld_timeline.png)
 
-从 12%（2024 年初）到约 85%（2026 年中），并在 2025 年末越过约 72% 的人类基线——这确实是 AI 领域最快的能力攀升之一，也是“桌面计算机使用已基本解决”这一说法*在短时程任务上*有真实依据的原因。Simular 的 Agent S2 在 2025 年 12 月越过人类基线，是一个具有象征意义的里程碑。Claude Opus 4.8（约 83.5%）和 Claude Fable 5（85.0%，厂商自报，2026 年 6 月）在 OSWorld-Verified 上进一步推高了成绩。此后曲线实际上停止了。从 2026 年 7 月起的前沿发布（Opus 5、Opus/Sonnet 5.5、GPT-6）转而报告长时程的 OSWorld 2.x，而短基准测试上剩余的动态只是开放权重模型（约 77–80%）在追赶。
+从 12%（2024 年初）到约 85%（2026 年中）——另有一个智能体框架在 2026 年 7 月的单次运行中取得 90.2%——并在 2025 年末越过约 72% 的人类基线——这确实是 AI 领域最快的能力攀升之一，也是“桌面计算机使用已基本解决”这一说法*在短时程任务上*有真实依据的原因。Simular 的 Agent S2 在 2025 年 12 月越过人类基线，是一个具有象征意义的里程碑。Claude Opus 4.8（约 83.5%）和 Claude Fable 5（85.0%，厂商自报，2026 年 6 月）在 OSWorld-Verified 上进一步推高了成绩。随后，实在智能（Intelligence-Indeed）的智能体框架在单次运行中宣称取得 90.2%（2026 年 7 月 27 日），成为首个超过 90% 的条目。此后曲线实际上停止了。从 2026 年 7 月起的前沿发布（Opus 5、Opus/Sonnet 5.5、GPT-6、Fable 5.2）转而报告长时程的 OSWorld 2.x。短基准测试上剩余的动态只是开放权重模型（约 77–80%）在追赶。
 
 但第二个数字讲述了另一半故事：
 
 ![时程悬崖：长任务上的部分得分 vs. 完整完成](../../assets/charts/08_horizon_gap.png)
 
-每一个公布了完整完成得分的系统，都从短任务上的约 83–85% 跌落到长时程（多小时）OSWorld 2.0 任务上约 13–21% 的*二元*完成率。这就是**时程悬崖**，也是该层的真实状态：一个能可靠完成两分钟任务的智能体，在多小时任务上五次中会失败四次。2026 年 11 月的新细节在于*部分得分*。OSWorld 2.0 还会对任务约 27 个检查点中达成的比例进行评分。在这一指标上，最佳系统从约 55%（Opus 4.8，6 月）上升到约 70–78%（Opus 5、Sai、GPT-6 Astra、Fable 5.1），到 9 月下旬在 OSWorld 2.1 修复版本上达到约 80–82%（Sonnet/Opus 5.5）。智能体如今能把多小时任务的大部分内容*基本做对*。至于它们是否更常完成整个任务，最新模型并未报告。考虑到错误累积的数学规律，应当预期二元数字会远远落后。其原因恰恰是 §04/§05 中的错误累积——多小时任务意味着*数百个*屏幕动作，即使是 95% 可靠的动作，在这么多步骤中累积起来也几乎必然失败；更糟的是，在 GUI 中从深层错误中恢复（撤销一条错误路径）尤其困难。因此正确的总结是：**短时程计算机使用已进入“已发布但需留意”的阶段，而长时程计算机使用仍处于从研究阶段到 demoed-brittle（已演示但脆弱）之间。**任何声称计算机使用“已解决”的人，都是在引用短时程数字而忽视了悬崖。
+在 OSWorld 2.0 发布时，每一个公布了完整完成得分的系统，都从短任务上的约 83–85% 跌落到长时程（多小时）任务上约 13–21% 的*二元*完成率。这就是**时程悬崖**，也是该层的真实状态。*2026 年 12 月：*官方排行榜上的最佳运行此后已将这一数字大致翻倍，达到 44.3%（二元，Claude Opus 5 最高推理强度），而 Snorkel 对同一模型的独立运行得分为 31.4%。即便如此，一个能可靠完成两分钟任务的智能体，在多小时任务上仍有一半以上会失败。2026 年 11 月的新细节在于*部分得分*。OSWorld 2.0 还会对任务约 27 个检查点中达成的比例进行评分。在这一指标上，最佳系统从约 55%（Opus 4.8，6 月）上升到约 70–78%（Opus 5、Sai、GPT-6 Astra、Fable 5.1），到 9 月下旬在 OSWorld 2.1 修复版本上达到约 80–82%（Sonnet/Opus 5.5）。11 月，Anthropic 报告 Fable 5.2 在 OSWorld 2.1 离线任务集上取得 89.3%。智能体如今能把多小时任务的大部分内容*基本做对*。它们完成整个任务的频率也在提高，但最新模型（Opus/Sonnet 5.5、Fable 5.2）均未报告二元完成率。考虑到错误累积的数学规律，应当预期二元数字会远远落后；在同时报告两项指标的运行中，它比部分得分低约 33–34 个百分点。其原因恰恰是 §04/§05 中的错误累积——多小时任务意味着*数百个*屏幕动作，即使是 95% 可靠的动作，在这么多步骤中累积起来也几乎必然失败；更糟的是，在 GUI 中从深层错误中恢复（撤销一条错误路径）尤其困难。因此正确的总结是：**短时程计算机使用已进入“已发布但需留意”的阶段，而长时程计算机使用仍处于从研究阶段到 demoed-brittle（已演示但脆弱）之间。**任何声称计算机使用“已解决”的人，都是在引用短时程数字而忽视了悬崖。
 
 关于基准测试本身需要提醒一句（参见 §11）：OSWorld 分数存在争议，对脚手架和设置非常敏感，部分报告的数字难以复现——“谁在真正构建计算机使用，谁在造假”之所以是一个热门争论，正是因为该基准测试可被刷分且设置各不相同。应将这条轨迹视为真实且具有方向性的，而将具体数字视为近似值。
 
@@ -154,13 +170,13 @@ flowchart TD
 
 | 参与者 | 类型 | 成熟度 | 方法 | 亮点（置信度） | 差异化 | 竞争对手 |
 |---|---|---|---|---|---|---|
-| **Anthropic Computer Use** | 模型厂商 | demoed→reliable（短） | 视觉（像素） | Fable 5 OSWorld-V 85.0%；Opus 5.5 OSWorld 2.1 部分得分 81.8%（official） | 领先的 OSWorld 分数；通用桌面 | OpenAI CUA, Google Gemini Agent |
-| **Claude in Chrome** *（新增）* | 模型厂商（扩展） | demoed-brittle | 浏览器内智能体（DOM+视觉） | 2026 年 8 月 26 日在付费套餐中 GA（inferred） | 在用户已登录的 Chrome 中操作；逐动作安全分类器 | Gemini in Chrome, Comet |
+| **Anthropic Computer Use** | 模型厂商 | demoed→reliable（短） | 视觉（像素） | Fable 5 OSWorld-V 85.0%；Fable 5.2 OSWorld 2.1 离线集部分得分 89.3%，2026 年 11 月（official）；Opus 5 在官方 2.x 排行榜上二元得分 44.3%（inferred） | 领先的 OSWorld 分数；通用桌面 | OpenAI CUA, Google Gemini Agent |
+| **Claude in Chrome** *（新增）* | 模型厂商（扩展） | demoed-brittle | 浏览器内智能体（DOM+视觉） | 2026 年 8 月 26 日在所有付费套餐中 GA（official） | 在用户已登录的 Chrome 中操作；逐动作安全分类器 | Gemini in Chrome, Comet |
 | **OpenAI Operator / CUA** | 模型厂商 | demoed-brittle | 视觉 + 浏览器 | 并入 ChatGPT agent；**Atlas 浏览器于 2026 年 8 月 9 日停止服务**（official） | 通过 ChatGPT 应用、云浏览器、Chrome 扩展进行智能体浏览 | Anthropic, Google |
-| **Google Project Mariner → Gemini Agent / Chrome auto browse** | 模型厂商 | demoed-brittle | 浏览器（DOM+视觉） | 独立 Mariner 于 2026 年 5 月下线；其技术为 Gemini Agent 和 Chrome auto browse 提供支撑（inferred） | 与 Chrome/Google 深度集成 | Claude in Chrome, Comet |
+| **Google Project Mariner → Gemini Agent / Chrome auto browse** | 模型厂商 | demoed-brittle | 浏览器（DOM+视觉） | 独立 Mariner 于 2026 年 5 月 4 日关闭；技术并入 Gemini Agent（official）；Chrome auto browse 的渊源未经确认 | 与 Chrome/Google 深度集成 | Claude in Chrome, Comet |
 | **Perplexity Comet** *（新增）* | 智能体浏览器 | demoed-brittle | 浏览器内智能体 | 硕果仅存的主要独立智能体浏览器（inferred） | 在用户已认证的上下文中运行的智能体 | Gemini in Chrome, Claude in Chrome |
 | **Simular (Agent S2/S3, Sai)** | 初创公司 | demoed→reliable（短） | 视觉，开放框架 | 首个越过 OSWorld 人类基线；Sai OSWorld 2.0 部分得分 73%，2026 年 8 月（official，厂商） | OSWorld 表现强劲且单任务成本更低 | Anthropic, HCompany |
-| **Browserbase** | 基础设施 | shipped-reliable | 沙箱/浏览器基础设施 | 面向智能体的无头浏览器基础设施（inferred） | 大规模托管浏览器沙箱 | Anchor, Scrapybara |
+| **Browserbase** | 基础设施 | shipped-reliable | 沙箱/浏览器基础设施 | 2025 年由 Notable Capital 领投 4,000 万美元 B 轮，估值 3 亿美元；未发现更新一轮融资（inferred） | 大规模托管浏览器沙箱 | Anchor, Scrapybara |
 | **Browser Use** | 开源框架 | shipped-reliable | DOM+视觉浏览器 | 流行的开源浏览器智能体库（inferred） | 面向智能体的开源浏览器自动化 | Stagehand, Skyvern |
 | **Stagehand (Browserbase)** | 开源框架 | shipped-reliable | DOM+视觉 | AI 浏览器自动化框架（inferred） | 可组合、代码优先的浏览器控制 | Browser Use, Playwright |
 | **Skyvern** | 初创公司/开源 | demoed-brittle | 视觉+DOM 工作流 | 表单/工作流自动化（inferred） | 自动化 Web 工作流/表单 | Browser Use, Reworkd |
@@ -169,10 +185,11 @@ flowchart TD
 | **Manus (Meta)** | 已被收购（Meta） | demoed-brittle | 通用计算机使用智能体 | 2025 年 12 月被 Meta 收购，据报道超过 20 亿美元（official） | 自主的通用任务智能体；正整合进 Meta AI | OpenAI, Anthropic |
 | **Reworkd / Kura** | 初创公司 | demoed-brittle | Web 数据提取/智能体 | Web 数据 + 智能体（inferred） | 结构化 Web 自动化 | Skyvern, Browser Use |
 | **Microsoft (Copilot / OmniParser)** | 厂商 | demoed-brittle | 屏幕解析 + 动作 | OmniParser 屏幕理解（official） | Windows 原生计算机使用 | Anthropic, Google |
-| **Amazon (Nova Act)** | 模型厂商 | demoed-brittle | 浏览器动作模型 | Nova Act 浏览器智能体 SDK（official） | 与 AWS 集成的 Web 动作 | OpenAI CUA, Google |
+| **Amazon (Nova Act)** | 模型厂商 | shipped-reliable | 浏览器动作模型 | 2025 年 12 月 2 日作为托管 AWS 服务 GA，单一区域，30 分钟会话（official） | 与 AWS 集成的 Web 动作 | OpenAI CUA, Google |
 | **开放权重 GUI 模型（Qwen-CUA, UI-Venus-2, UI-Mate）** *（新增）* | 研究 / 开放权重 | research-only | 原生 GUI 动作模型 | OSWorld-V 77–80.5%，自报，2026 年 8–9 月（inferred） | 可自托管、接近前沿短时程分数的计算机使用 | Anthropic, Simular |
+| **Intelligence-Indeed Agent（实在智能）** *（新增，12 月）* | 初创公司（中国） | demoed-brittle | 智能体框架（非专用模型） | OSWorld-Verified 90.2%，单次运行，2026 年 7 月 27 日（inferred） | 最高的短时程分数；RPA 背景 | Simular, Anthropic |
 
-以上共十七个条目（其中三个在 2026 年 11 月更新中新增），涵盖模型厂商、智能体浏览器、浏览器初创公司、通用智能体初创公司、开放权重模型和沙箱基础设施——远超十个。2026 年 11 月该表格在形态上的变化是整合。独立的消费级产品（Atlas、独立的 Mariner、独立运营的 Manus）已被关闭、吸收或收购。智能体浏览如今主要存在于现有浏览器和聊天应用的扩展及内置智能体之中。结构性解读是：**前沿厂商提供基础的视觉-动作能力，一波初创公司在其之上构建针对浏览器的智能体和框架（依靠 DOM 获得可靠性），通用桌面初创公司追逐更难的完整计算机使用问题，而沙箱基础设施层（Browserbase、Anchor、Scrapybara、E2B）提供一切所运行于其中的隔离环境。**沙箱基础设施层悄然成为这里最持久的业务之一——因为*每一个*计算机使用智能体都需要安全、可扩展、隔离的运行环境，无论它使用谁的模型或框架，正如每一个编码智能体都需要执行沙箱一样（§09）。卖铲子胜过淘金热。
+以上共十八个条目（其中三个在 2026 年 11 月更新中新增，一个在 12 月新增），涵盖模型厂商、智能体浏览器、浏览器初创公司、通用智能体初创公司、开放权重模型和沙箱基础设施——远超十个。2026 年 11 月该表格在形态上的变化是整合。独立的消费级产品（Atlas、独立的 Mariner、独立运营的 Manus）已被关闭、吸收或收购。智能体浏览如今主要存在于现有浏览器和聊天应用的扩展及内置智能体之中。结构性解读是：**前沿厂商提供基础的视觉-动作能力，一波初创公司在其之上构建针对浏览器的智能体和框架（依靠 DOM 获得可靠性），通用桌面初创公司追逐更难的完整计算机使用问题，而沙箱基础设施层（Browserbase、Anchor、Scrapybara、E2B）提供一切所运行于其中的隔离环境。**沙箱基础设施层悄然成为这里最持久的业务之一——因为*每一个*计算机使用智能体都需要安全、可扩展、隔离的运行环境，无论它使用谁的模型或框架，正如每一个编码智能体都需要执行沙箱一样（§09）。卖铲子胜过淘金热。
 
 ---
 
@@ -220,10 +237,10 @@ flowchart TD
 计算机使用（以及编码，§09）智能体所运行于其中的基础设施值得集中审视，因为它是技术栈中持久且常被忽视的部分。一个操作计算机的智能体需要*一台可供操作的计算机*——一个隔离、可丢弃、可扩展的环境——而把这件事做好本身就是一门真正的生意：
 
 - **浏览器沙箱**（Browserbase、Anchor Browser、Scrapybara、Steel）按需提供隔离的无头或有头浏览器会话，并具备智能体可靠浏览真实 Web 所需的反检测、代理、会话持久化和扩展能力。它们是浏览器智能体的运行时。
-- **完整桌面/操作系统沙箱**（E2B、云虚拟机、Scrapybara 的计算机实例）为通用计算机使用和代码执行提供隔离的操作系统环境——一台可丢弃的机器，智能体可以在其中做任何事而不会危及外部的任何东西。
+- **完整桌面/操作系统沙箱**（E2B、Daytona、Modal、云虚拟机、Scrapybara 的计算机实例）为通用计算机使用和代码执行提供隔离的操作系统环境——一台可丢弃的机器，智能体可以在其中做任何事而不会危及外部的任何东西。
 - **原始隔离之外真正重要的特性：**快速冷启动（为每个任务启动一个沙箱必须快速且廉价）、会话持久化（恢复带有 cookie/状态的浏览器会话）、可观测性（查看智能体做了什么——屏幕录制、动作日志）以及规模（数千个并发沙箱）。
 
-重申其战略要点：**沙箱层是“卖铲子”的生意——无论哪个智能体或模型胜出，它都能获利**，因为每一个计算机使用和编码智能体都需要安全的运行环境。这使其成为智能体技术栈中更具防御性的业务之一，也是为什么同样的名字（尤其是 E2B）在 §08 和 §09 中反复出现。每智能体沙箱的成本/冷启动经济性——足够便宜到可以为每个任务启动一个——是主要的持续性工程挑战，也是竞争的主轴。
+重申其战略要点：**沙箱层是“卖铲子”的生意——无论哪个智能体或模型胜出，它都能获利**，因为每一个计算机使用和编码智能体都需要安全的运行环境。这使其成为智能体技术栈中更具防御性的业务之一，也是为什么同样的名字（尤其是 E2B）在 §08 和 §09 中反复出现。每智能体沙箱的成本/冷启动经济性——足够便宜到可以为每个任务启动一个——是主要的持续性工程挑战，也是竞争的主轴。*2026 年 12 月：*资金已随之而来。Modal 于 2026 年 5 月完成 3.55 亿美元 C 轮融资，估值 46.5 亿美元；Daytona 于 10 月完成 6,000 万美元 B 轮融资，估值约 10 亿美元（均为 inferred，来自媒体报道）。E2B 和 Browserbase 自 2025 年以来均无新一轮融资的报道。
 
 ## 消费级 vs. 企业级计算机使用
 
@@ -259,7 +276,7 @@ flowchart TD
 
 2025–2026 年间一个值得特别指出的独特发展是**智能体浏览器**的出现——内置智能体的 Web 浏览器，而不是在无头浏览器上外挂一个智能体。这些产品不是在远程沙箱中运行智能体，而是将智能体*放进用户的浏览器内部*，在那里它能看到用户所看到的页面（已经登录、已经处于上下文中）并对其进行操作：
 
-- **Perplexity Comet**、**OpenAI 的浏览器（Atlas）**、**The Browser Company 的 Dia**，以及 Google 将智能体能力并入 Chrome，代表着一种押注：浏览器本身就是 Web 智能体的合适归宿——因为它已经拥有用户的会话、cookie 和认证状态，绕开了大量绊倒沙箱化智能体的登录/认证摩擦。*2026 年 11 月：*这一押注正在延续，但主要是通过**人们已在使用的浏览器中的智能体**，而非新的浏览器。OpenAI 于 2026 年 8 月 9 日关闭了 Atlas，并将智能体浏览转移至 ChatGPT 桌面应用、一个云浏览器和一个 Chrome 扩展。Google 的独立 Mariner 让位于 Gemini in Chrome 的“auto browse”。Anthropic 的 Claude in Chrome 扩展于 2026 年 8 月 26 日正式全面上线。Comet 仍是主要的独立智能体浏览器。
+- **Perplexity Comet**、**OpenAI 的浏览器（Atlas）**、**The Browser Company 的 Dia**，以及 Google 将智能体能力并入 Chrome，代表着一种押注：浏览器本身就是 Web 智能体的合适归宿——因为它已经拥有用户的会话、cookie 和认证状态，绕开了大量绊倒沙箱化智能体的登录/认证摩擦。*2026 年 11 月：*这一押注正在延续，但主要是通过**人们已在使用的浏览器中的智能体**，而非新的浏览器。OpenAI 于 2026 年 8 月 9 日关闭了 Atlas，并将智能体浏览转移至 ChatGPT 桌面应用、一个云浏览器和一个 Chrome 扩展。Google 于 2026 年 5 月 4 日关闭了独立的 Mariner，并将其技术并入 Gemini Agent，而 Gemini in Chrome 的“auto browse”覆盖了类似的功能。Anthropic 的 Claude in Chrome 扩展于 2026 年 8 月 26 日正式全面上线。Comet 仍是主要的独立智能体浏览器。
 - 其**优势**在于上下文与认证：智能体以*你*的身份，在*你*已登录的浏览器中操作，因此它可以在已认证的 Web（你的邮箱、你的账户）上行动，而无需单独的凭据委托步骤。它还拥有用户正在查看的完整页面上下文。
 - 其**风险**恰恰是硬币的另一面：一个在你已认证的浏览器中、带着你的会话运行，并且容易受到其读取的任何页面发起的提示注入的智能体，是一种*严重的*安全暴露（§12）。恶意页面可能劫持浏览器内智能体，在你已登录的所有网站上采取行动——这比没有凭据的沙箱化智能体的爆炸半径大得多。这是当前能力与安全之间张力最鲜明的例子：智能体浏览器更强大，*正是因为*它拥有你的认证访问权限；而它更危险，也恰恰出于同一个原因。
 
@@ -291,9 +308,9 @@ flowchart TD
 
 该层压缩的历史解释了它当前的两极分化状态。**2024 年末之前**，“计算机使用”指的是脚本化自动化（RPA）或操作屏幕能力很差的研究原型——视觉模型在感知杂乱 UI 方面还不够好，无法可靠地行动。**2024 年 10 月**是分水岭：Anthropic 发布了 Computer Use，这是同类中首个通用能力（一个接收截图并输出鼠标/键盘动作的模型），在 OSWorld 上得分约 22%——作为概念验证令人印象深刻，但显然尚未达到生产就绪。它让这一类别成为现实，并拉开了竞赛的序幕。
 
-**2025 年初至年中**迎来了 OpenAI 的 Operator（消费级浏览器智能体）和 CUA、Google 的 Project Mariner，以及一波浏览器智能体初创公司——该类别迅速爆发，分数不断攀升（38% → 61%），而随着浏览器智能体依靠结构领先于通用桌面，DOM 与视觉之间的架构分野也变得清晰。**2025 年末**见证了越过人类基线（Simular 的 Agent S2 约 72.6%），这是一个真正的里程碑，同时也伴随着一个令人清醒的认识——由长时程基准测试正式确立——越过*短任务*的人类基线与完成*真实的多小时工作*是截然不同的两回事。**2026 年**是当前的分化状态。短时程实际上已经解决（约 85%，此后厂商便不再报告）。长时程完整完成率在发布时约为 20%，而部分得分在 6 月到 9 月间从约 55% 攀升至约 80%。接地能力借助标记集合和屏幕解析模型得到改进，沙箱成为强制要求，而智能体浏览器浪潮则整合进了扩展和浏览器内置智能体。前沿被明确定义为长时程可靠性——“未来两年智能体能力将在这里被衡量”。
+**2025 年初至年中**迎来了 OpenAI 的 Operator（消费级浏览器智能体）和 CUA、Google 的 Project Mariner，以及一波浏览器智能体初创公司——该类别迅速爆发，分数不断攀升（38% → 61%），而随着浏览器智能体依靠结构领先于通用桌面，DOM 与视觉之间的架构分野也变得清晰。**2025 年末**见证了越过人类基线（Simular 的 Agent S2 约 72.6%），这是一个真正的里程碑，同时也伴随着一个令人清醒的认识——由长时程基准测试正式确立——越过*短任务*的人类基线与完成*真实的多小时工作*是截然不同的两回事。**2026 年**是当前的分化状态。短时程实际上已经解决（前沿模型约 85%，一个智能体框架达到 90.2%，此后厂商便不再报告）。长时程完整完成率在发布时约为 20%，官方排行榜上的最佳运行达到约 44%。部分得分在 6 月到 9 月间从约 55% 攀升至约 80%，并在 11 月达到厂商自报的约 89%。接地能力借助标记集合和屏幕解析模型得到改进，沙箱成为强制要求，而智能体浏览器浪潮则整合进了扩展和浏览器内置智能体。前沿被明确定义为长时程可靠性——“未来两年智能体能力将在这里被衡量”。
 
-这段弧线既是本文档中最快的能力攀升（两年内从 12% 到 85%），*也*是时程悬崖的生动展示——智能体领域的胜利与挫败，同时浓缩于这一项能力之中。
+这段弧线既是本文档中最快的能力攀升（两年内从 12% 到 85–90%），*也*是时程悬崖的生动展示——智能体领域的胜利与挫败，同时浓缩于这一项能力之中。
 
 ## 多模态感知：不断改进的基础
 
@@ -318,19 +335,19 @@ flowchart TD
 
 ## 路线图与展望（附置信度标注）
 
-- **短时程计算机使用持续朝可靠性方向改进** *（official 趋势；高置信度）。*OSWorld 类的短任务分数持续攀升；短小、定义明确的屏幕任务在 2026 年间变得可以可靠地自动化（在监督下）。——*2026 年 11 月：已证实。分数在约 85% OSWorld-Verified 处见顶（Fable 5，6 月），开放权重模型达到 77–80%。随后厂商不再报告这一短基准测试，实际上视其为已解决。*
-- **长时程仍是前沿** *（inferred；高置信度）。*时程悬崖就是错误累积问题；弥合它需要 §05 中的长时程规划进展，而这些进展是渐进的。多小时无人值守的计算机使用在 2026–2027 年间仍将处于从研究到脆弱的阶段——“未来两年智能体能力将在这里被衡量”。——*2026 年 11 月：部分证实。部分得分迅速上升（三个月内在 OSWorld 2.x 上从约 55% 升至约 80%），但没有更新的模型公布明显高于发布时约 21% 前沿水平的完整完成率。无人值守的多小时使用仍然脆弱。*
+- **短时程计算机使用持续朝可靠性方向改进** *（official 趋势；高置信度）。*OSWorld 类的短任务分数持续攀升；短小、定义明确的屏幕任务在 2026 年间变得可以可靠地自动化（在监督下）。——*2026 年 11 月：已证实。分数在约 85% OSWorld-Verified 处见顶（Fable 5，6 月），开放权重模型达到 77–80%。随后厂商不再报告这一短基准测试，实际上视其为已解决。*——*2026 年 12 月：一个智能体框架（实在智能）在 7 月的单次运行中宣称取得 90.2%。*
+- **长时程仍是前沿** *（inferred；高置信度）。*时程悬崖就是错误累积问题；弥合它需要 §05 中的长时程规划进展，而这些进展是渐进的。多小时无人值守的计算机使用在 2026–2027 年间仍将处于从研究到脆弱的阶段——“未来两年智能体能力将在这里被衡量”。——*2026 年 11 月：部分证实。部分得分迅速上升（三个月内在 OSWorld 2.x 上从约 55% 升至约 80%），但没有更新的模型公布明显高于发布时约 21% 前沿水平的完整完成率。无人值守的多小时使用仍然脆弱。*——*2026 年 12 月：更正。官方 OSWorld 2.x 排行榜列出 Claude Opus 5 的二元完成率为 44.3%（Snorkel 独立运行：31.4%）。完整完成率正在上升，但大多数多小时任务仍会失败。*
 - **浏览器智能体领先；混合 DOM+视觉是可靠的方法** *（inferred；高置信度）。*结构化、可沙箱化的浏览器是生产价值集中之处；DOM+视觉融合是可靠性模式。——*2026 年 11 月：已证实，但有转折。浏览器智能体已正式全面上线（Claude in Chrome）并进入 Chrome 本身（auto browse），但途径是扩展和内置智能体，而非新浏览器。Atlas 在约 10 个月后被关闭。*
-- **沙箱基础设施是一门持久的生意** *（inferred；中高置信度）。*每一个计算机使用（以及编码）智能体都需要隔离环境；“卖铲子”的沙箱层（Browserbase、E2B、Anchor、Scrapybara）无论哪些智能体胜出都会增长。——*2026 年 11 月：本次更新未重新核实。2026 年 7–11 月间未确认到沙箱厂商的一手来源融资或退出数据。*
+- **沙箱基础设施是一门持久的生意** *（inferred；中高置信度）。*每一个计算机使用（以及编码）智能体都需要隔离环境；“卖铲子”的沙箱层（Browserbase、E2B、Anchor、Scrapybara）无论哪些智能体胜出都会增长。——*2026 年 11 月：本次更新未重新核实。2026 年 7–11 月间未确认到沙箱厂商的一手来源融资或退出数据。*——*2026 年 12 月：已由媒体报道部分证实（inferred）。Modal 以 46.5 亿美元估值融资（5 月），Daytona 以约 10 亿美元估值融资（10 月）。未发现 E2B 或 Browserbase 的新一轮融资。*
 - **安全仍是无人值守使用的门槛性约束** *（inferred；高置信度）。*在提示注入防御（§12）得到改进之前，高风险的无人值守计算机使用仍将受制于对沙箱和人工确认的需求——是风险限制，而非风险消除。——*2026 年 11 月：已证实。Zenity 8 月的“PleaseFix”研究同时攻破了五个智能体浏览器，而 GA 发布依赖的是逐动作分类器和内容探测器，而非宣称问题已经解决。*
-- **新增：长时程基准测试向部分得分漂移；要求同时给出两个数字** *（inferred；高置信度）。*厂商发布页面如今只引用 OSWorld 2.x 的部分得分。预计 2027 年会出现“约 90% 部分得分”的头条，而与之并存的是较低的完整完成率。任何不附带二元完成率的长时程声明都应被视为不完整。
+- **新增：长时程基准测试向部分得分漂移；要求同时给出两个数字** *（inferred；高置信度）。*厂商发布页面如今只引用 OSWorld 2.x 的部分得分。预计 2027 年会出现“约 90% 部分得分”的头条，而与之并存的是较低的完整完成率。任何不附带二元完成率的长时程声明都应被视为不完整。——*2026 年 12 月：提前到来。Fable 5.2 报告在 OSWorld 2.1 离线任务集上取得 89.3% 的部分得分（11 月），未给出二元完成率。*
 - **新增：智能体浏览整合进现有浏览器和聊天超级应用** *（speculative（推测）；中等置信度）。*在 Atlas 关闭和 Mariner 被吸收之后，2027 年可能的格局是智能体嵌入 Chrome、Edge、Safari 级别的浏览器以及厂商的桌面应用之中。Comet 是检验独立智能体浏览器能否长久存续的主要试金石。
 
 ---
 
 ## 本节要点
 
-- 计算机使用**在短任务上几近解决，在长任务上才刚刚起步**——时程悬崖（短任务 OSWorld-Verified 约 85% vs. 长任务 OSWorld 2.0 约 20% 完整完成率）是真实状态，将二者混为一谈会误读这一层。截至 2026 年 11 月，长时程的*部分得分*已达约 80%。务必追问一个长时程数字究竟是部分得分还是二元完成率。
+- 计算机使用**在短任务上几近解决，在长任务上才刚刚起步**——时程悬崖（短任务 OSWorld-Verified 约 85–90% vs. 长任务 OSWorld 2.x 约 20–44% 完整完成率）是真实状态，将二者混为一谈会误读这一层。截至 2026 年 12 月，长时程的*部分得分*已达约 80–89%。务必追问一个长时程数字究竟是部分得分还是二元完成率。
 - 这是**“最难的简单问题”**：对人类毫不费力，对智能体却极其困难，因为感知（有损的像素）、动作（不精确的坐标）和长时程规划必须同时奏效。
 - **浏览器比通用桌面更友好**（DOM 提供了结构），因此**浏览器智能体更成熟**，而**混合 DOM+视觉**是可靠的方法；许多“计算机使用”的价值实际上是“浏览器使用”。
 - **真正重要的可靠性是任务成功，而非动作成功**——95% 的单动作可靠性仍会因错误累积而在长任务上失败，因此用户实际感受到的指标在长任务上依然很低。
@@ -342,7 +359,7 @@ flowchart TD
 - **企业级计算机使用比消费级更易于处理**（受控环境、可重复任务），尽管消费级演示获得了更多关注；并且该层正在**与 RPA 融合**——将自适应的智能体理解叠加到 RPA 级别的执行与治理之上——而非全面取代它，因为 RPA 所满足的无人值守可靠性门槛，恰恰是智能体最薄弱之处。
 - **优先使用经授权的访问方式（API、MCP、智能体友好型接口），而非对抗性的 GUI 自动化**——它比与反机器人防御进行军备竞赛更可靠、更安全，在法律上也更干净。**智能体浏览器**通过在你已认证的上下文中操作，让安全张力变得与个人切身相关，它强大与危险的原因是同一个。
 
-*目标字数：6,500 词。本节：约 8,100 词（经 `wc` 核实；包含 2026 年 11 月更新内容）。*
+*目标字数：6,500 词。本节：约 9,300 词（经 `wc` 核实；包含 2026 年 11 月和 12 月更新内容）。*
 
 ## 参考来源（2026 年 11 月更新）
 
@@ -364,3 +381,20 @@ flowchart TD
 - Agentic browser landscape 2026 (Zenity PleaseFix summary): https://nohacks.co/blog/agentic-browser-landscape-2026
 - Comet vs Gemini in Chrome (Mariner retirement): https://tech-insider.org/ca/chatgpt-atlas-vs-perplexity-comet-vs-gemini-chrome-2026/
 - AP via Local10 — Meta buys Manus (Dec 30, 2025): https://www.local10.com/business/2025/12/30/meta-buys-startup-manus-in-latest-move-to-advance-its-artificial-intelligence-efforts
+
+## 参考来源（2026 年 12 月更新）
+
+- Anthropic — Introducing Claude Fable 5.2 and Claude Mythos 5.2 (Nov 9, 2026): https://www.anthropic.com/claude-fable-and-mythos-5-2
+- SD Times — Anthropic introduces Claude Fable 5.2, Mythos 5.2: https://sdtimes.com/ai/anthropic-introduces-claude-fable-5-2-mythos-5-2/
+- Claude blog — Claude in Chrome is generally available (Aug 26, 2026): https://claude.com/blog/claude-in-chrome-generally-available
+- Snorkel — OSWorld 2.0 leaderboard: https://snorkel.ai/leaderboard/os-world-2-0/
+- Presenc — OSWorld computer-use leaderboard summary 2026: https://presenc.ai/research/osworld-computer-use-leaderboard-2026
+- Xinhua — Chinese agent tops OSWorld at 90.2% (Aug 5, 2026): https://www.xinhuanet.com/government/20260805/60bc929f7f0d4722b6ad4f4f22d90fcb/c.html
+- Yutori — OSWorld-Verified leaderboard: https://yutori.com/leaderboards/osworld-verified.md
+- Gigazine — Google shuts down Project Mariner (May 7, 2026): https://www.gigazine.net/gsc_news/en/20260507-google-shuts-down-project-mariner
+- TechSpot — Project Mariner is dead, but Google's browser-controlling AI plans are not: https://www.techspot.com/news/112334-project-mariner-dead-but-google-browser-controlling-ai-plans-are-not.html
+- AWS News Blog — Amazon Nova Act now generally available (Dec 2, 2025): https://aws.amazon.com/blogs/aws/build-reliable-ai-agents-for-ui-workflow-automation-with-amazon-nova-act-now-generally-available
+- Tech Funding News — Daytona raises $60M at $1B valuation: https://techfundingnews.com/daytona-raises-60m-at-1b-valuation-to-build-a-cloud-for-ai-agents/
+- Bex — Where agent-infra money went in 2026 (Modal, Daytona, E2B): https://bex.co/blog/2026/09/11/ai-sandbox-funding-modal-daytona-e2b
+- Cerver — Modal vs E2B vs Daytona (Nov 2026): https://cerver.ai/blog/modal-vs-e2b-vs-daytona
+- AIM Media House — Browserbase raises $40M Series B: https://aimmediahouse.com/ai-startups/browserbase-raises-40-million-series-b-as-demand-for-ai-web-automation-accelerates

@@ -3,15 +3,41 @@
 > **说明：** 本文为英文原文 [`sections/09-coding-agents.md`](../../sections/09-coding-agents.md) 的简体中文参考译文，仅供参考；如有出入，以英文原文为准。
 
 *最成熟的智能体垂直领域。自主编码、执行安全与人在回路审查——以及为什么代码是智能体表现最好的地方。目标：6,500 词。
-快照日期 2026 年 7 月 22 日；已更新，内容截至 2026 年 11 月。*
+快照日期 2026 年 7 月 22 日；已更新，内容截至 2026 年 12 月初。*
 
 ---
 
 ## 证明核心论点的垂直领域
 
-编码智能体是整个智能体领域中最清晰的成功案例，而理解其*原因*，比任何其他单一案例更能说明智能体的本质。在执行摘要中，该层的评分为 **成熟度 7.5/10、瓶颈严重度 3.5/10**——是最成熟的能力垂直领域，领先于其他所有应用领域。自主编码从 2023 年的"派对把戏"，成长为 2026 年一个规模达数百亿美元、拥有真正有用且广泛部署产品的市场；而 SWE-bench Verified——一个以修复真实 GitHub issue 为内容的基准测试——在不到三年的时间里从 **约 4% 攀升至约 95–97%**。2026 年 9 月，该基准测试在一个主要排行榜上因饱和而被归档。
+编码智能体是整个智能体领域中最清晰的成功案例，而理解其*原因*，比任何其他单一案例更能说明智能体的本质。在执行摘要中，该层的评分为 **成熟度 7.5/10、瓶颈严重度 3.5/10**——是最成熟的能力垂直领域，领先于其他所有应用领域。自主编码从 2023 年的"派对把戏"，成长为 2026 年一个规模达数百亿美元、拥有真正有用且广泛部署产品的市场；而 SWE-bench Verified——一个以修复真实 GitHub issue 为内容的基准测试——在不到三年的时间里从 **约 4% 攀升至约 95–97%**。2026 年 9 月，该基准测试在一个主要排行榜上因饱和而被归档；OpenAI 早在 2 月就已停止报告该基准。
 
 编码智能体遥遥领先的原因，是本文档中最重要的单一模式，它在执行摘要的第五个论点中被提出，并在此得到证明：**代码拥有廉价、自动、高质量的验证器（verifier）。** 代码能编译吗？测试通过了吗？类型检查器认可吗？linter 有异议吗？这些都是即时、客观、自动的奖励信号——而当你拥有一个可供核对的廉价"神谕"（oracle）时，智能体的一切难题（规划、反思、错误恢复、长时程可靠性）都会变得可解。一个能够*运行测试并看到它们失败*的智能体，能够进行有意义的反思（§05）、从错误中恢复（§04），并朝着正确性迭代——因为它在每一步都能获得真实的反馈。缺乏此类验证器的领域（通用计算机使用、开放式研究）之所以落后，恰恰是因为反馈昂贵且主观。**编码智能体是验证器论点的证明：廉价验证器的存在，是预测智能体垂直领域成熟度的最佳单一指标，而代码拥有软件领域中最好的验证器。**
+
+---
+
+## 2026 年 11 月以来的变化（2026 年 12 月更新）
+
+11 月改变更多的是编码智能体的衡量方式，而非市场格局。Terminal-Bench 4.1 加固了其验证器，而**其排行榜榜首被一个产品而非一个模型夺得**：GitHub 的多模型 Copilot Fusion。Anthropic 的 Claude Fable 5.2 将厂商自行运行的 SWE-bench Pro 成绩推过 90%，因此 Verified 的后继者也正逼近同样的上限。这一时间窗口内没有超大型融资或收购完成，但重新核查发现了此前更新遗漏的几笔大额应用构建器融资。按时间排列的记录如下：
+
+- **2026 年 2 月 23 日（此前遗漏）——OpenAI 停止报告 SWE-bench Verified。** OpenAI 表示，该基准上的提升如今更多反映的是模型在训练中接触该基准的程度，而非真实的软件开发能力；它建议改用 SWE-bench Pro。*(official — [OpenAI](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/))*
+- **2026 年 3 月 11 日与 8 月 12 日（此前遗漏）——应用构建器的超大型融资。** **Replit** 以 90 亿美元估值融资 4 亿美元。**Lovable** 完成由 Menlo Ventures 和 Scaleup Europe Fund 领投的 4 亿美元 C 轮融资，估值 **133 亿美元**，据报道 ARR 约为 5–6 亿美元。*(inferred — [Trending Topics](https://www.trendingtopics.eu/replit-raises-400m-tripling-its-valuation-to-9-billion-in-six-months/)，
+  [Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/vibe-coding-startup-lovable-hits-093000506.html))*
+- **重新核实：Vals AI 已归档 SWE-bench Verified。** Vals 的页面称该基准的表现已饱和，不再对新模型进行评测；截至 9 月 1 日，Claude Opus 5 以 97.00% 居首。置信度由 *inferred* 上调为 *official*。*([Vals AI](https://www.vals.ai/benchmarks/swebench))*
+- **重新核实：Cognition 估值约 480 亿美元。** SiliconANGLE 证实了 9 月 8 日的这轮融资：融资额超过 20 亿美元，营收接近 9 亿美元。由于依据的是媒体报道，该条目仍为 *inferred*，且本时间窗口内没有更新一轮融资。*([SiliconANGLE](https://siliconangle.com/2026/09/08/ai-coding-startup-cognition-raises-2b-at-48b-valuation-as-revenue-nears-900m/))*
+- **2026 年 11 月 2 日——Moonshot 的 Kimi K3.1 Pro 报告在 Terminal-Bench 4.0 上取得 65.7%**（最高推理强度），与 Opus 5.5 厂商自报的 66.4% 相差不到一个百分点。*(inferred — 厂商自报，经由 [AI//COST](https://aicost.tools/benchmarks/terminal-bench-4/))*
+- **约 2026 年 11 月 3–9 日——Terminal-Bench 4.1。** 任务集保持不变；验证器得到修复并加固以防奖励作弊（reward hacking），可复现性也有所提升。其分数与 4.0 不可严格比较。*(inferred — [Snorkel](https://snorkel.ai/resources/terminal-bench-4-1-hardens-the-verifiers-behind-the-scores/))*
+- **2026 年 11 月 9 日——Claude Fable 5.2 / Mythos 5.2。** Anthropic 仍推荐 Opus 5.5 作为日常编码模型。报道的 Fable 5.2 成绩：Terminal-Bench 4.0 为 67.6%，FrontierCode 2.0 为 49.1%，**SWE-bench Pro 为 93.0%**（厂商自行运行，对比 Opus 5.5 的 89.9%）。*(official 发布 — [Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2)；成绩为 inferred —
+  [SD Times](https://sdtimes.com/ai/anthropic-introduces-claude-fable-5-2-mythos-5-2/)，
+  [CodingFleet](https://codingfleet.com/blog/swe-bench-pro-leaderboard-2026/))*
+- **2026 年 11 月 17 日——Copilot Fusion Max 以 71.2%（±2.9）登顶 Terminal-Bench 4.1。** GitHub 称其领先最佳单模型条目（Opus 5.5、Fable 5.2）5.4 个百分点。一项分析估算其成本约为每个已解决任务 8.46 美元。*(official，厂商声明 — [GitHub changelog](https://github.blog/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models)；
+  成本为 inferred — [Capital & Compute](https://capitalandcompute.net/blog/github-copilot-fusion-terminal-bench/))*
+- **2026 年 11 月 17–20 日——Microsoft Ignite。** Defender 新增运行时防护，可检查本地编码智能体的活动（Claude Code、GitHub Copilot CLI 与应用、VS Code 扩展）。Entra 为发现的本地智能体分配身份（预览版）。*(inferred — [InfoQ](https://infoq.com/news/2026/11/microsoft-ignite-2026-recap)，
+  [TechRepublic](https://www.techrepublic.com/article/news-microsoft-ignite-2026-announcements/))*
+- **2026 年 12 月 1–2 日——AWS re:Invent。** AWS 称 Kiro 已处理近 80 亿次模型请求，并推出共享的 **Kiro Crews** 团队工作区。Amazon 还发布了 **Ergo**，一个 1.1 万亿参数的开放权重模型，据 AWS 称其 Terminal-Bench 4.0 得分为 46.2%。*(inferred —
+  [re:Invent tracker](https://jamesm.blog/news/aws-reinvent-2026-announcements/)，
+  [PPC Land](https://ppc.land/amazon-makes-its-1-1-trillion-parameter-ergo-model-free-to-download/))*
+
+**总体解读：** 脚手架如今能以可测量的分数体现其价值。一个路由产品在该领域最难的终端基准测试上击败了所有单模型脚手架，这直接印证了本节关于模型与脚手架之争的论点。SWE-bench Pro 在厂商自行运行的数字上正追随 Verified 走向饱和，因此基准测试跑步机将在 2027 年再次翻篇。本月 OpenAI 没有发布新的编码模型；Codex 更新日志中最近一次新增模型是 10 月的 GPT-6.1 Terra。
 
 ---
 
@@ -27,8 +53,8 @@
 - **2026 年 8 月 14 日——SpaceX 完成以 600 亿美元全股票方式收购 Anysphere（Cursor）。** 该合并协议于 6 月 16 日签署，此前双方在 4 月达成了一项附带收购选择权的训练合作。Cursor 现隶属于 SpaceXAI 部门。据报道其 ARR 约为 30–40 亿美元。*(official — [SpaceX 8-K summary](https://www.stocktitan.net/sec-filings/SPCX/8-k-space-exploration-technologies-corp-reports-material-event-c660405680ba.html)；
   ARR 为 inferred — [Techzine](https://www.techzine.eu/news/devops/143619/spacex-completes-acquisition-of-cursor/)，
   [AI Magazine](https://aimagazine.com/news/cursor-the-ai-coding-agent-spacex-bought-in-a-us-60bn-deal))*
-- **约 2026 年 9 月 1 日——SWE-bench Verified 被宣告饱和。** Vals AI 归档了其 Verified 排行榜，当时 Claude Opus 5 以 **97.0%**（mini-SWE-agent 脚手架）位居榜首，DeepSeek V4 Pro 为 96.4%。随后，针对更难的后继基准推出了经过清理的"SWE-Bench Pro Verified"。*(inferred — [Vals AI](https://www.vals.ai/benchmarks/swebench)，
-  [arXiv 2609.08149](https://arxiv.org/abs/2609.08149))*
+- **约 2026 年 9 月 1 日——SWE-bench Verified 被宣告饱和。** Vals AI 归档了其 Verified 排行榜，当时 Claude Opus 5 以 **97.0%**（mini-SWE-agent 脚手架）位居榜首，DeepSeek V4 Pro 为 96.4%。随后，针对更难的后继基准推出了经过清理的"SWE-Bench Pro Verified"。*(official — [Vals AI](https://www.vals.ai/benchmarks/swebench)；
+  后继基准为 inferred — [arXiv 2609.08149](https://arxiv.org/abs/2609.08149))*
 - **2026 年 9 月 3 日——OpenAI GPT-6 Astra**，其新的旗舰编码模型。它在 Terminal-Bench 4.0 上得分约 58%，OpenAI 未公布其 SWE-bench Pro 成绩。**GPT-6.1 Sol** 于 10 月 7 日成为 Codex CLI 的默认模型。*(inferred — [Vellum](https://www.vellum.ai/blog/gpt-6-astra-benchmarks-explained)，
   [Morph comparison](https://www.morphllm.com/comparisons/codex-vs-claude-code))*
 - **2026 年 9 月 8 日——Cognition E 轮融资：以约 480 亿美元估值融资约 20 亿美元**，由 a16z 和 Accel 联合领投，年化营收约 9 亿美元。这一估值较 5 月的 260 亿美元大幅上升。*(inferred — [PYMNTS](https://www.pymnts.com/news/artificial-intelligence/2026/cognition-secures-48-billion-valuation-as-demand-for-ai-coding-surges/)，
@@ -146,20 +172,20 @@ flowchart TD
 | 参与者 | 产品形态 | 成熟度 | 背景 / 估值（置信度） | 差异化 | 主要竞争对手 |
 |---|---|---|---|---|---|
 | **Cursor (Anysphere)** | IDE | shipped-reliable | **被 SpaceX 以 600 亿美元全股票收购，2026 年 8 月 14 日完成** (official)；ARR 约 30–40 亿美元 (inferred) | AI 原生 IDE；一流的编辑器用户体验；SpaceX 算力 | Devin Desktop, Copilot |
-| **GitHub Copilot** | IDE + 智能体 | shipped-reliable | Microsoft (official) | 最大的安装基数；Copilot Fusion 多模型路由、多仓库 Projects、跨客户端智能体会话（2026 年 10 月，inferred） | Cursor, JetBrains |
-| **Claude Code** | CLI | shipped-reliable | Anthropic；使用量同比增长约 80 倍 (official) | Opus/Sonnet 5.5；据 Anthropic 称在 Terminal-Bench 4.0 上领先 (official) | Codex CLI, Cursor |
+| **GitHub Copilot** | IDE + 智能体 | shipped-reliable | Microsoft (official) | 最大的安装基数；Copilot Fusion 多模型路由、多仓库 Projects、跨客户端智能体会话（2026 年 10 月，inferred）；Fusion Max 以 71.2% 登顶 Terminal-Bench 4.1（2026 年 11 月，official 厂商声明） | Cursor, JetBrains |
+| **Claude Code** | CLI | shipped-reliable | Anthropic；使用量同比增长约 80 倍 (official) | Opus/Sonnet 5.5，自 2026 年 11 月起另有 Fable 5.2；据 Anthropic 称在 Terminal-Bench 4.0 上领先 (official)；在 4.1 上是最佳单模型脚手架，仅次于 Copilot Fusion (inferred) | Codex CLI, Cursor |
 | **Codex CLI (OpenAI)** | CLI | shipped-reliable | OpenAI (official) | GPT-6 Astra / GPT-6.1 Sol 编码模型 (inferred) | Claude Code, Antigravity CLI |
-| **Devin (Cognition)** | 自主型 | demoed→reliable | 估值约 480 亿美元，E 轮约 20 亿美元，2026 年 9 月 (inferred) | 智能体优先的自主软件工程；收购了 Windsurf | Copilot agent, OpenHands |
+| **Devin (Cognition)** | 自主型 | demoed→reliable | 估值约 480 亿美元，E 轮超过 20 亿美元，2026 年 9 月；营收接近 9 亿美元 (inferred，已获佐证) | 智能体优先的自主软件工程；收购了 Windsurf | Copilot agent, OpenHands |
 | **Windsurf (→ Devin Desktop)** | IDE | shipped-reliable | Cognition (official) | IDE 更名为 Devin Desktop（2026 年 6 月） | Cursor, Copilot |
 | **Gemini CLI → Antigravity CLI / Code Assist** | CLI + IDE | shipped-reliable | Google (official) | Gemini CLI 于 2026 年 6 月 18 日对消费者层级停用；闭源的 Antigravity CLI + Antigravity 2.0 桌面应用；面向企业的 Code Assist | Codex CLI, Claude Code |
 | **OpenHands (All Hands AI)** | 自主型/开源 | shipped-reliable | 开源 + 初创公司 (inferred) | 开源自主软件工程智能体 + SDK | Devin, Aider |
 | **Aider** | CLI/开源 | shipped-reliable | 开源 (inferred) | 流行的开源终端结对编程工具 | Claude Code, Cline |
 | **Cline / Roo Code** | IDE (VS Code) | shipped-reliable | 开源 (inferred) | 开源的智能体式 VS Code 扩展 | Cursor, Copilot |
 | **JetBrains AI / Junie** | IDE | shipped-reliable | JetBrains (official) | JetBrains IDE 中的原生智能体 | Cursor, Copilot |
-| **Replit Agent** | 云端 IDE | shipped-reliable | Replit (inferred) | 在浏览器中构建并部署完整应用 | Cursor, Lovable |
-| **Lovable / v0 / Bolt** | 应用构建器 | shipped-reliable | Vercel (v0), Lovable, StackBlitz (inferred) | 面向 Web 前端的"提示词到应用" | Replit, Cursor |
-| **E2B / Modal / Daytona** | 执行基础设施 | shipped-reliable | 风投支持 (inferred) | 面向智能体的沙箱化代码执行 | 彼此竞争 |
-| **Amazon Q Developer / Kiro** | IDE + 智能体 | shipped-reliable | Amazon (official) | 与 AWS 集成的编码智能体；正在加入 Opus 5.5 (official) | Copilot, Gemini |
+| **Replit Agent** | 云端 IDE | shipped-reliable | Replit；2026 年 3 月以 90 亿美元估值融资 4 亿美元 (inferred) | 在浏览器中构建并部署完整应用 | Cursor, Lovable |
+| **Lovable / v0 / Bolt** | 应用构建器 | shipped-reliable | Vercel (v0), StackBlitz；Lovable 4 亿美元 C 轮，估值 133 亿美元，2026 年 8 月 (inferred) | 面向 Web 前端的"提示词到应用" | Replit, Cursor |
+| **E2B / Modal / Daytona** | 执行基础设施 | shipped-reliable | 风投支持；Modal C 轮估值 46.5 亿美元（2026 年 5 月），Daytona B 轮估值约 10 亿美元（2026 年 10 月） (inferred) | 面向智能体的沙箱化代码执行 | 彼此竞争 |
+| **Amazon Q Developer / Kiro** | IDE + 智能体 | shipped-reliable | Amazon (official) | 与 AWS 集成的编码智能体；正在加入 Opus 5.5 (official)；Kiro 近 80 亿次模型请求、共享 Kiro Crews（re:Invent，2026 年 12 月，inferred） | Copilot, Gemini |
 
 以上共十五个条目——远超十个，而这一类别还能容纳更多（Sourcegraph Cody/Amp、Augment、Tabnine、Continue、Zed 的智能体、Warp，以及众多应用构建器）。结构性解读：**编码是一场估值达数百亿美元的圈地运动，分散在不同产品形态之间，建立在前沿模型（其编码能力是基础）和共享的执行基础设施层之上。** 最重要的动态是 **模型与脚手架之间的张力**：编码能力主要来自前沿模型，而模型厂商既推出自己的智能体（Claude Code、Codex、Gemini CLI——现为 Antigravity CLI），*又*为第三方工具提供底层能力（Cursor 运行在前沿模型之上）——因此独立公司（Cursor、Cognition）是在并不属于自己的模型之上构建持久的产品/工作流价值，这是一个在战略上岌岌可危但利润丰厚的位置，与那些在厂商同样直接开放的模型之上进行构建的编排领域独立公司（§02）十分相似。
 
@@ -219,7 +245,7 @@ flowchart TD
 
 ## "提示词到应用"子类别
 
-一个快速增长的相邻子类别是 **"提示词到应用"构建器**（Vercel 的 v0、Lovable、Bolt/StackBlitz、Replit Agent），它们根据自然语言描述生成*完整的应用*——通常是 Web 前端和简单的全栈应用——目标受众比专业开发者更广泛。它们在受众和目标上与面向开发者的编码智能体有所不同：
+一个快速增长的相邻子类别是 **"提示词到应用"构建器**（Vercel 的 v0、Lovable、Bolt/StackBlitz、Replit Agent），它们根据自然语言描述生成*完整的应用*——通常是 Web 前端和简单的全栈应用——目标受众比专业开发者更广泛。这里的资金规模同样巨大：Lovable 于 2026 年 8 月以 133 亿美元估值融资，Replit 于 3 月以 90 亿美元估值融资（均为 inferred，来自媒体报道）。它们在受众和目标上与面向开发者的编码智能体有所不同：
 
 - 它们面向 **非开发者和快速原型制作**——无需用户编写代码就能把一个想法变成可运行的 Web 应用，并立即部署和分享。
 - 它们擅长 **常见场景的 Web 应用**（CRUD 应用、落地页、仪表盘），这些场景的模式早已成熟，智能体见过成千上万的示例，而且它们以模板和带有强烈主张的技术栈为后盾，从而约束了问题空间。
@@ -232,8 +258,8 @@ flowchart TD
 由于编码拥有该领域最丰富的评估叙事，理解其基准测试格局及注意事项是值得的——既因为它解释了各种能力宣称，也因为它在一个相对处理得较好的领域中展示了 §11 所述的评估问题。
 
 - **SWE-bench（及 SWE-bench Verified）。** 主打的基准测试：解决来自热门 Python 仓库的真实 GitHub issue，使项目现有测试通过。*Verified* 是经过人工验证的子集，过滤掉了无法解决或含糊不清的实例。它贴近现实且困难，因此成为标准——但它以 Python 为中心，其中的 issue 可能已在训练数据中（数据污染），而且分数对*脚手架*（模型外围的智能体脚手架）极其敏感，因此"X 得分 Y%"混淆了模型与脚手架。
-- **Terminal-Bench。** 在贴近现实的*终端*任务上测试智能体（不仅是代码修复，还包括环境搭建、工具链、多步骤 CLI 工作），更好地反映了真实开发的广度。2026 年初，搭载 GPT-5.5 的 Codex CLI 在其上领先，超过了 Claude Code 和 Gemini CLI——这一排名与 SWE-bench 不同，说明你引用*哪个*基准测试会改变谁是"最好的"。到 2026 年秋季，更难的 **Terminal-Bench 4.0** 已成为厂商主打的编码指标，而排名也随之反转。根据 Anthropic 发布时的表格（厂商自报）：Sonnet 5.5 70.6%、Opus 5.5 66.4%、GPT-6 Astra 57.9%、Fable 5.1 55.8%、Opus 5 52.3%、GPT-5.6 Sol 37.3%。这些是"模型 + 厂商脚手架"的数字，而不是产品与产品之间的比较。
-- **SWE-bench Multimodal / Pro 及其后继者。** 更难、覆盖更广的变体（多语言、更大的任务、视觉元素），旨在随着原版趋于饱和而摆脱饱和与数据污染——与 §05 中推理基准测试相同的"基准测试跑步机"动态。*2026 年 11 月：* 跑步机如期翻篇。Vals AI 于 9 月 1 日前后将其 SWE-bench Verified 排行榜作为饱和基准归档（最高分约 97%）。SWE-bench Pro（厂商自报最高分约 65–80%）和经过清理的"SWE-Bench Pro Verified"取而代之。厂商自建的测试套件（CursorBench 4.0、FrontierCode）如今出现在发布页面上，这引发了新的独立性问题。
+- **Terminal-Bench。** 在贴近现实的*终端*任务上测试智能体（不仅是代码修复，还包括环境搭建、工具链、多步骤 CLI 工作），更好地反映了真实开发的广度。2026 年初，搭载 GPT-5.5 的 Codex CLI 在其上领先，超过了 Claude Code 和 Gemini CLI——这一排名与 SWE-bench 不同，说明你引用*哪个*基准测试会改变谁是"最好的"。到 2026 年秋季，更难的 **Terminal-Bench 4.0** 已成为厂商主打的编码指标，而排名也随之反转。根据 Anthropic 发布时的表格（厂商自报）：Sonnet 5.5 70.6%、Opus 5.5 66.4%、GPT-6 Astra 57.9%、Fable 5.1 55.8%、Opus 5 52.3%、GPT-5.6 Sol 37.3%。这些是"模型 + 厂商脚手架"的数字，而不是产品与产品之间的比较。*2026 年 12 月：* Terminal-Bench 4.1（11 月）保留了任务但加固了验证器。其排行榜由一个*产品*领跑——GitHub 的 Copilot Fusion Max（71.2%），领先于搭载 Opus 5.5 的 Claude Code（约 66%）。
+- **SWE-bench Multimodal / Pro 及其后继者。** 更难、覆盖更广的变体（多语言、更大的任务、视觉元素），旨在随着原版趋于饱和而摆脱饱和与数据污染——与 §05 中推理基准测试相同的"基准测试跑步机"动态。*2026 年 11 月：* 跑步机如期翻篇。Vals AI 于 9 月 1 日前后将其 SWE-bench Verified 排行榜作为饱和基准归档（最高分约 97%）。SWE-bench Pro 和经过清理的"SWE-Bench Pro Verified"取而代之。*2026 年 12 月更正：* 厂商自行运行的 SWE-bench Pro 最高分约为 90–93%（Opus 5.5 为 89.9%，Fable 5.2 为 93.0%），而非约 65–80%。这些厂商自行运行的结果与 Scale 的标准化 Pro 结果是分开的，而 Pro 本身如今也正逼近饱和。厂商自建的测试套件（CursorBench 4.0、FrontierCode）如今出现在发布页面上，这引发了新的独立性问题。
 - **实时/无污染基准测试。** 由于数据污染是真实的担忧（训练数据中的 issue 会抬高分数），从模型训练截止日期*之后*创建的 issue 中抽取的*实时*基准测试，作为更干净的信号正日益受到重视。
 
 元层面的教训与 §11 相呼应：**即使是编码——测量手段最完备的垂直领域——其基准测试也存在争议、对脚手架敏感、易受污染，排名取决于你引用哪项测试。** 编码在评估方面比任何其他垂直领域都处理得*更好*（它有自动验证器），但它*仍然*混乱——这是一个发人深省的指标，说明在其他所有地方评估有多么困难（§11）。给买家的实践指导：**不要凭单一的主打分数选择编码智能体**；脚手架、编程语言、任务分布和数据污染都很重要，正确的选择更多地取决于你实际的代码库和工作流，而非排行榜上的位置。
@@ -298,17 +324,17 @@ flowchart TD
 
 **2024 年** 是拐点：SWE-bench Verified 诞生（一个更干净的基准测试），智能体脚手架快速改进（SWE-agent、Agentless 等），分数从约 14% 攀升至 50% 以上，第一批真正有用的自主编码开始出现。Cursor 的 AI 原生 IDE 迅速走红，证明了开发者想要的是深度集成的 AI，而不仅仅是自动补全。**2025 年** 是爆发期：Claude Code 和 Codex 带来了能力强大的 CLI 智能体，分数突破 70%，Cursor 达到了非同寻常的营收和估值，Cognition 以巨额估值融资并收购了 Windsurf，产品形态之争（IDE vs. CLI vs. 自主型）也随之定型。
 
-**2026 年** 是当前状态。SWE-bench Verified 已在约 95–97% 处饱和，Terminal-Bench 4.0 的领先者处于约 66–71%。首个超大型退出已经落地（SpaceX 以 600 亿美元收购 Cursor，于 8 月完成），Cognition 达到约 480 亿美元，工作流正转向 PR 边界审查和后台智能体，编码也牢牢确立为最成熟、最有价值的智能体垂直领域——它是智能体技术（验证器循环、CodeAct、智能体式搜索）在推广到其他领域之前得到验证的研发实验室。这段从自动补全到助手再到自主的历程，在单一垂直领域内勾勒出了整个领域的自主性梯度，而且比其他任何领域走得更远，因为验证器让每一步都可衡量，从而可改进。
+**2026 年** 是当前状态。SWE-bench Verified 已在约 95–97% 处饱和，Terminal-Bench 4.0 的领先者处于约 66–71%；在加固后的 4.1 上，一个多模型产品（Copilot Fusion Max）以 71.2% 领先。首个超大型退出已经落地（SpaceX 以 600 亿美元收购 Cursor，于 8 月完成），Cognition 达到约 480 亿美元，工作流正转向 PR 边界审查和后台智能体，编码也牢牢确立为最成熟、最有价值的智能体垂直领域——它是智能体技术（验证器循环、CodeAct、智能体式搜索）在推广到其他领域之前得到验证的研发实验室。这段从自动补全到助手再到自主的历程，在单一垂直领域内勾勒出了整个领域的自主性梯度，而且比其他任何领域走得更远，因为验证器让每一步都可衡量，从而可改进。
 
 ## 路线图与展望（附置信度标注）
 
-- **编码仍是最成熟的垂直领域，并持续进步** *（official 趋势；高置信度）。* 基准测试成绩持续攀升；验证器优势是结构性且持久的。——*2026 年 11 月：已证实。SWE-bench Verified 已饱和（约 97%）并被归档。Terminal-Bench 4.0 的领先成绩从约 52%（Opus 5，7 月）升至约 66–71%（Opus/Sonnet 5.5，9 月）。*
+- **编码仍是最成熟的垂直领域，并持续进步** *（official 趋势；高置信度）。* 基准测试成绩持续攀升；验证器优势是结构性且持久的。——*2026 年 11 月：已证实。SWE-bench Verified 已饱和（约 97%）并被归档。Terminal-Bench 4.0 的领先成绩从约 52%（Opus 5，7 月）升至约 66–71%（Opus/Sonnet 5.5，9 月）。*——*2026 年 12 月：再次证实。厂商自行运行的 SWE-bench Pro 达到 93.0%（Fable 5.2），Terminal-Bench 4.1 的领先者得分 71.2%。*
 - **产品形态之争持续；向混合形态收敛** *（inferred；中等置信度）。* IDE、CLI 和自主型产品形态持续趋同；市场尚未作出决定，数百亿美元的估值反映出对哪种界面会胜出的真实不确定性。预计会出现整合。——*2026 年 11 月：已证实。SpaceX 收购了 Cursor（600 亿美元，8 月完成）。Google 将 Gemini CLI 并入 Antigravity。GitHub 让云端智能体会话可以在应用、IDE、CLI 和 Web 之间迁移，进一步模糊了产品形态之间的界限。*
 - **自动合并的界线谨慎推进** *（speculative（推测）；中等置信度）。* 对于有强 CI 的低风险更改，信任智能体在无人工审查的情况下合并的做法会扩大，但重要代码的自动合并仍受限于"测试并不充分"以及糟糕合并的代价。"人类审查 PR"仍是成熟的默认做法。——*2026 年 11 月：尚未实现。没有主要厂商为重要代码推出默认的自动合并。投资转而流向了 AI 代码审查（例如 Copilot code review Max、Claude Code 的代码审查技能）。*
-- **模型与脚手架之间的张力给独立公司带来压力** *（inferred；中高置信度）。* 厂商既推出自己的编码智能体，*又*为第三方工具提供底层能力，挤压了独立公司的空间；产品/工作流/企业集成价值是它们的护城河，但这条护城河建立在他人的模型之上。——*2026 年 11 月：部分证实。Cursor 通过出售给一个算力拥有者（SpaceX）而非保持独立，化解了这一张力。Cognition 则走了另一条路，估值翻倍至约 480 亿美元。独立公司获得了创纪录的价格，但退出路径经由的是垂直整合。*
+- **模型与脚手架之间的张力给独立公司带来压力** *（inferred；中高置信度）。* 厂商既推出自己的编码智能体，*又*为第三方工具提供底层能力，挤压了独立公司的空间；产品/工作流/企业集成价值是它们的护城河，但这条护城河建立在他人的模型之上。——*2026 年 11 月：部分证实。Cursor 通过出售给一个算力拥有者（SpaceX）而非保持独立，化解了这一张力。Cognition 则走了另一条路，估值翻倍至约 480 亿美元。独立公司获得了创纪录的价格，但退出路径经由的是垂直整合。*——*2026 年 12 月：出现了一个反向信号。GitHub 的多模型 Copilot Fusion 在 Terminal-Bench 4.1 上击败了所有单模型脚手架，表明跨模型的路由与脚手架本身就是一条护城河。*
 - **编码智能体塑造整个领域** *（inferred；高置信度）。* 在编码中得到验证的技术（验证器驱动的循环、CodeAct、智能体式搜索、PR 边界审查），会传播到任何能够制造出验证器的其他垂直领域——编码是智能体模式的研发实验室。——*2026 年 11 月：已证实。由 Claude Code 推广的打包格式 Agent Skills 于 10 月被捐赠给 Agentic AI Foundation，并得到 Antigravity CLI 的支持。*
-- **新增：基准测试治理成为争夺焦点** *（inferred；高置信度）。* 随着 Verified 退役，主打数字如今来自 Terminal-Bench 4.0、SWE-bench Pro 以及厂商自建的测试套件（CursorBench、FrontierCode）。预计会出现对独立、经审计的评测运行的需求压力。Vals AI 和 SWE-Bench Pro Verified 项目是早期迹象，而像 GPT-5.6 Terminal-Bench 2.1 争议这样的厂商与审计方之间的分歧还会再次出现。
-- **新增：算力拥有者收购应用层** *（speculative；中等置信度）。* SpaceX–Cursor 是一个模板：一家拥有 GPU 和模型雄心的公司，收购一个拥有开发者分发渠道的应用。2027 年，算力充裕的买家进一步收购编码智能体独立公司是有可能的。
+- **新增：基准测试治理成为争夺焦点** *（inferred；高置信度）。* 随着 Verified 退役，主打数字如今来自 Terminal-Bench 4.0、SWE-bench Pro 以及厂商自建的测试套件（CursorBench、FrontierCode）。预计会出现对独立、经审计的评测运行的需求压力。Vals AI 和 SWE-Bench Pro Verified 项目是早期迹象，而像 GPT-5.6 Terminal-Bench 2.1 争议这样的厂商与审计方之间的分歧还会再次出现。——*2026 年 12 月：正在应验。Terminal-Bench 4.1 加固了验证器以防奖励作弊，而厂商自行运行（约 90%+）与标准化 SWE-bench Pro 运行之间的差距成为下一条断层线。*
+- **新增：算力拥有者收购应用层** *（speculative；中等置信度）。* SpaceX–Cursor 是一个模板：一家拥有 GPU 和模型雄心的公司，收购一个拥有开发者分发渠道的应用。2027 年，算力充裕的买家进一步收购编码智能体独立公司是有可能的。——*2026 年 12 月：本时间窗口内没有新交易。*
 
 ---
 
@@ -328,13 +354,13 @@ flowchart TD
 
 - 编码智能体是 **最成熟的智能体垂直领域**（成熟度 7.5），也是 **验证器论点的证明**：代码拥有廉价、自动、客观的验证器（编译、测试、类型），使规划、反思和错误恢复变得可解——这是编码领先、而缺乏验证器的领域落后的原因。
 - 核心架构是 **规划—编码—测试—迭代循环**，由每个周期运行验证器来驱动；上下文构建（智能体式代码库搜索）排在最前，且极其重要。
-- SWE-bench Verified 在不到三年内从 **约 4% → 约 95–97%**，并因饱和而退役（2026 年 9 月）。年中时广泛可用的智能体集中在 **80–88%**；焦点已转移到 Terminal-Bench 4.0（领先者约 66–71%）和 SWE-bench Pro。分数高度依赖脚手架，跨产品比较充满陷阱。
+- SWE-bench Verified 在不到三年内从 **约 4% → 约 95–97%**，并因饱和而退役（2026 年 9 月）。年中时广泛可用的智能体集中在 **80–88%**；焦点已转移到 Terminal-Bench 4.0/4.1（领先者约 66–71%）和 SWE-bench Pro（截至 2026 年 11 月，厂商自行运行约 90–93%）。分数高度依赖脚手架，跨产品比较充满陷阱。
 - 三种 **产品形态** 相互竞争（IDE / CLI / 自主型），各自基于不同押注获得数百亿美元估值；市场尚未作出决定，它们正在趋同。
 - **执行安全 = 沙箱化 + 权限限定**（与 §08 共享）；它限制爆炸半径，但并不能让智能体变得值得信任。对验证器进行奖励投机（削弱测试）是一种真实存在的失败。
 - 核心产品问题是 **人在回路审查**；成熟的模式是 **智能体完成工作、人类审查 PR**（在 PR 边界而非每次按键处进行监督），重要代码的自动合并仍然罕见，因为通过测试是必要条件而非充分条件。
 - **模型与脚手架之间的张力**——厂商既推出自己的智能体，又为第三方工具提供底层能力——使独立公司利润丰厚但在战略上岌岌可危，因为它们是在不属于自己的模型之上进行构建。
 
-*目标字数：6,500 词。本节：约 7,900 词（经 `wc` 核实；含 2026 年 11 月更新内容）。*
+*目标字数：6,500 词。本节：约 8,900 词（经 `wc` 核实；含 2026 年 11 月和 12 月更新内容）。*
 
 ## 参考来源（2026 年 11 月更新）
 
@@ -357,3 +383,23 @@ flowchart TD
 - TheStreet — Cognition Series E: https://www.thestreet.com/technology/cognition-ai-devin-series-e-48-billion-revenue-multiple
 - GitHub Blog — GitHub Universe 2026: https://github.blog/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack/
 - DEV Community — GitHub Universe 2026 recap: https://dev.to/paullovelace/github-universe-2026-copilot-is-no-longer-an-autocomplete-it-now-runs-software-delivery-14ln
+
+## 参考来源（2026 年 12 月更新）
+
+- OpenAI — Why we no longer evaluate SWE-bench Verified (Feb 23, 2026): https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/
+- Vals AI — SWE-bench Verified (archived): https://www.vals.ai/benchmarks/swebench
+- SiliconANGLE — Cognition raises $2B at $48B valuation (Sep 8, 2026): https://siliconangle.com/2026/09/08/ai-coding-startup-cognition-raises-2b-at-48b-valuation-as-revenue-nears-900m/
+- Trending Topics — Replit raises $400M at $9B: https://www.trendingtopics.eu/replit-raises-400m-tripling-its-valuation-to-9-billion-in-six-months/
+- Yahoo Finance — Lovable hits $13 billion valuation: https://finance.yahoo.com/technology/ai/articles/vibe-coding-startup-lovable-hits-093000506.html
+- AI//COST — Terminal-Bench 4.0 leaderboard (Nov 2026): https://aicost.tools/benchmarks/terminal-bench-4/
+- Snorkel — Terminal-Bench 4.1 hardens the verifiers behind the scores: https://snorkel.ai/resources/terminal-bench-4-1-hardens-the-verifiers-behind-the-scores/
+- Anthropic — Introducing Claude Fable 5.2 and Claude Mythos 5.2 (Nov 9, 2026): https://www.anthropic.com/claude-fable-and-mythos-5-2
+- SD Times — Anthropic introduces Claude Fable 5.2, Mythos 5.2: https://sdtimes.com/ai/anthropic-introduces-claude-fable-5-2-mythos-5-2/
+- CodingFleet — SWE-bench Pro leaderboard 2026: https://codingfleet.com/blog/swe-bench-pro-leaderboard-2026/
+- GitHub Changelog — Copilot Fusion updates (Nov 17, 2026): https://github.blog/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models
+- Capital & Compute — GitHub Copilot Fusion on Terminal-Bench 4.1: https://capitalandcompute.net/blog/github-copilot-fusion-terminal-bench/
+- InfoQ — Microsoft Ignite 2026 recap: https://infoq.com/news/2026/11/microsoft-ignite-2026-recap
+- TechRepublic — Everything Microsoft announced at Ignite 2026: https://www.techrepublic.com/article/news-microsoft-ignite-2026-announcements/
+- AWS re:Invent 2026 announcement tracker: https://jamesm.blog/news/aws-reinvent-2026-announcements/
+- PPC Land — Amazon makes its 1.1-trillion-parameter Ergo model free to download: https://ppc.land/amazon-makes-its-1-1-trillion-parameter-ergo-model-free-to-download/
+- OpenAI — Codex changelog: https://learn.chatgpt.com/docs/changelog?type=codex-cli

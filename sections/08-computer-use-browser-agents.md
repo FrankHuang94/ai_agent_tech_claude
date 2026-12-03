@@ -2,7 +2,7 @@
 
 *Agents that operate a screen. Screen understanding, action reliability, and the
 sandboxing/safety problem — the "hardest easy problem" in AI. Target: 6,500 words.
-Snapshot July 22, 2026; updated and current as of November 2026.*
+Snapshot July 22, 2026; updated and current as of early December 2026.*
 
 ---
 
@@ -18,18 +18,75 @@ the reliable product has been widest.
 
 But 2025–2026 changed the story in a specific, important way, and getting the nuance right
 is the whole point of this section. The headline benchmark (OSWorld) went from **12%
-success in early 2024 to ~84–85% by mid-2026** — a stunning trajectory that crossed the human
+success in early 2024 to ~85% for frontier models by mid-2026** (and a 90.2% single-run claim
+from an agent framework in July) — a stunning trajectory that crossed the human
 baseline and prompted claims that "desktop computer use is largely solved." *Short-horizon*
 computer use — tasks a human would finish in a minute or two — genuinely approached solved,
 and by autumn 2026 the vendors had largely stopped reporting the short benchmark at all.
 But a new *long-horizon* benchmark (OSWorld 2.0, where the median task takes a human ~1.6
 hours) launched with **~20% full-task completion for the best frontier system.** Its
 partial-credit score (fraction of checkpoints met) has since climbed fast — to ~78–82% for the
-best models on OSWorld 2.x by September 2026 — but no comparable jump in *whole-task*
-completion has been published. The same compounding-error cliff from
+best models on OSWorld 2.x by September 2026 and a vendor-reported 89.3% (Claude Fable 5.2, on an
+offline set) in November. *Whole-task* completion moved far less: the official board's best
+run is ~44% binary (Claude Opus 5 at max effort), about double the launch frontier. The same compounding-error cliff from
 §04 and §05, now vividly visible in a single capability: **computer-use is nearly solved
 for short tasks and barely started for long ones.** Both facts are true, and conflating
 them (either "it's solved" or "it doesn't work") misreads the layer.
+
+---
+
+## What changed since November 2026 (December 2026 update)
+
+November brought few computer-use launches. Its main effect was to correct the record, in two
+directions. The short-horizon ceiling is higher than the November update said: an agent
+framework had already posted 90.2% on OSWorld-Verified in July. Long-horizon *full-task*
+completion is also higher than reported. The official OSWorld 2.x board lists ~44% binary for
+its best run, about double the launch frontier, while vendor-reported partial credit neared
+90% with Claude Fable 5.2. The horizon cliff is still there, but it is less steep than the
+~20% figure implied. The dated log:
+
+- **Jul 27, 2026 (missed) — Intelligence-Indeed's agent posts 90.2% on OSWorld-Verified.** The
+  Hangzhou company's entry ran in the agentic-framework track as a single run. It is the first
+  entry above 90%, with full marks on system-level tasks. *(inferred — [Xinhua](https://www.xinhuanet.com/government/20260805/60bc929f7f0d4722b6ad4f4f22d90fcb/c.html),
+  [Yutori OSWorld-Verified board](https://yutori.com/leaderboards/osworld-verified.md))*
+- **Correction — full-task completion on OSWorld 2.x reaches ~31–44%, not ~21%.** The official
+  board, hosted by Snorkel, lists Claude Opus 5 (max effort, batched tool calls) at **44.3%
+  binary / 77.7% partial**. Snorkel's own independent run of Opus 5 scored 31.4% / 68.3%. The
+  November update said no newer model had published a binary rate clearly above ~21%. That was
+  wrong. The posting date is unclear, and the run may use the 2.1 task files. *(inferred —
+  [Snorkel OSWorld 2.0 board](https://snorkel.ai/leaderboard/os-world-2-0/),
+  [Presenc summary](https://presenc.ai/research/osworld-computer-use-leaderboard-2026))*
+- **Nov 9, 2026 — Claude Fable 5.2 and Mythos 5.2** (one model, two access tiers). Anthropic
+  reports **89.3% partial credit on the OSWorld 2.1 offline set**, the highest long-horizon
+  partial score yet. It gives no binary rate. *(official — [Anthropic](https://www.anthropic.com/claude-fable-and-mythos-5-2);
+  coverage: [SD Times](https://sdtimes.com/ai/anthropic-introduces-claude-fable-5-2-mythos-5-2/))*
+- **Re-verified: Claude in Chrome GA on Aug 26, 2026.** Anthropic's own post confirms general
+  availability on every paid plan, with admin domain controls on Enterprise. Upgraded from
+  *inferred* to *official*. *([Claude blog](https://claude.com/blog/claude-in-chrome-generally-available))*
+- **Re-verified: Project Mariner shut down May 4, 2026.** Its landing page says the technology
+  moved to other Google products and points users to Gemini Agent. Google has **not**
+  confirmed that Chrome's "auto browse" is built on Mariner, so this section's wording is
+  corrected. *(official, per the Mariner page — via [Gigazine](https://www.gigazine.net/gsc_news/en/20260507-google-shuts-down-project-mariner),
+  [TechSpot](https://www.techspot.com/news/112334-project-mariner-dead-but-google-browser-controlling-ai-plans-are-not.html))*
+- **Missed by the snapshot: Amazon Nova Act went GA on Dec 2, 2025** as a managed AWS service
+  for fleets of UI-automation agents, launched in one region with 30-minute sessions.
+  *(official — [AWS](https://aws.amazon.com/blogs/aws/build-reliable-ai-agents-for-ui-workflow-automation-with-amazon-nova-act-now-generally-available))*
+- **Sandbox-infrastructure funding (November could not verify it).** **Daytona** raised a $60M
+  Series B at ~$1B, led by FirstMark Growth (Oct 21, 2026). **Modal** raised a $355M Series C at
+  $4.65B (May 2026). A single secondary source also reports a $750M Series D at $15.75B
+  (Oct 14). No new round was found for **E2B** (last: $21M Series A, Jul 2025) or
+  **Browserbase** (last: $40M Series B at $300M, led by Notable Capital, 2025). *(inferred —
+  [Tech Funding News](https://techfundingnews.com/daytona-raises-60m-at-1b-valuation-to-build-a-cloud-for-ai-agents/),
+  [Bex](https://bex.co/blog/2026/09/11/ai-sandbox-funding-modal-daytona-e2b),
+  [Cerver](https://cerver.ai/blog/modal-vs-e2b-vs-daytona),
+  [AIM](https://aimmediahouse.com/ai-startups/browserbase-raises-40-million-series-b-as-demand-for-ai-web-automation-accelerates))*
+
+**Net read:** short-horizon tops out at ~85% for frontier models and ~90% for the best agent
+framework. On long-horizon tasks, partial credit and full completion have risen *together*. For
+the same run the gap stayed at ~33–34 points: Opus 4.8 at launch scored 54.8 vs. 20.6, and Opus 5
+on the official board scored 77.7 vs. 44.3. By analogy only, an ~89% partial score would imply
+binary completion of roughly 50–55%, but no one has measured that *(speculative)*. Keep
+demanding both numbers.
 
 ---
 
@@ -46,8 +103,9 @@ Anthropic took Claude in Chrome out of beta. Third, **the security exposure beca
 Researchers demonstrated one attack class across every major agentic browser. The dated log:
 
 - **Jun 9, 2026 — Claude Fable 5 posts 85.0% on OSWorld-Verified** (provider-reported, vs.
-  83.4–83.5% for Opus 4.8). The snapshot missed it, and it is the high-water mark for the
-  short-horizon benchmark. *(inferred — [Fable 5 benchmark coverage](https://llm-stats.com/blog/research/claude-fable-5-review))*
+  83.4–83.5% for Opus 4.8). The snapshot missed it, and it is the high-water mark *among
+  frontier models* for the short-horizon benchmark. (An agent framework claimed 90.2% in July;
+  see the December log.) *(inferred — [Fable 5 benchmark coverage](https://llm-stats.com/blog/research/claude-fable-5-review))*
 - **Late Jun 2026 — OSWorld 2.0 paper formalizes the two metrics.** It has 108 long-horizon
   tasks averaging ~27 checkpoints each. Opus 4.8 scores **20.6% binary (full completion) and
   54.8% partial** at a 500-step budget; GPT-5.5 plateaus near 13% binary. *(inferred —
@@ -64,8 +122,8 @@ Researchers demonstrated one attack class across every major agentic browser. Th
   browser and a Chrome extension. *(official per OpenAI statements — [9to5Mac](https://9to5mac.com/2026/08/04/openai-explains-what-will-happen-when-chatgpt-atlas-shuts-down-this-weekend/),
   [TechRadar](https://www.techradar.com/pro/openai-shuts-down-its-atlas-browser-after-not-even-a-year))*
 - **Aug 26, 2026 — Claude in Chrome reaches general availability** on paid plans, out of
-  beta. It ships with per-action safety classifiers and probes that scan page content. *(inferred —
-  [Gigazine](https://gigazine.net/gsc_news/en/20260827-claude-chrome-available/))*
+  beta. It ships with per-action safety classifiers and probes that scan page content. *(official —
+  [Anthropic](https://claude.com/blog/claude-in-chrome-generally-available); [Gigazine](https://gigazine.net/gsc_news/en/20260827-claude-chrome-available/))*
 - **Aug 28, 2026 — Simular's Sai claims the top OSWorld 2.0 score:** **73% partial**, against
   70.6% for Opus 5 and 62.6% for GPT-5.6 Sol, at a lower cost per task. *(official, vendor claim —
   [Simular](https://www.simular.ai/articles/sai-tops-osworld-2-0))*
@@ -84,9 +142,11 @@ Researchers demonstrated one attack class across every major agentic browser. Th
   The aggregator lists it as the best *independently measured* score, as opposed to a
   provider-reported one. *(inferred — via [OSWorld-Verified aggregator](https://www.datalearner.com/en/benchmarks/osworld-verified))*
 - **Missed by the snapshot:** **Meta acquired Manus** (announced Dec 2025, reported at more than
-  $2B). Google retired **standalone Project Mariner (May 2026)** and moved its navigation stack
-  into Gemini Agent and Chrome's "auto browse". *(official — [AP via Local10](https://www.local10.com/business/2025/12/30/meta-buys-startup-manus-in-latest-move-to-advance-its-artificial-intelligence-efforts);
-  Mariner inferred — [tech-insider](https://tech-insider.org/ca/chatgpt-atlas-vs-perplexity-comet-vs-gemini-chrome-2026/))*
+  $2B). Google shut **standalone Project Mariner (May 4, 2026)** and folded its technology into
+  Gemini Agent. Chrome's "auto browse" covers similar ground, but Google has not confirmed it
+  descends from Mariner. *(official — [AP via Local10](https://www.local10.com/business/2025/12/30/meta-buys-startup-manus-in-latest-move-to-advance-its-artificial-intelligence-efforts);
+  Mariner official per its landing page — [Gigazine](https://www.gigazine.net/gsc_news/en/20260507-google-shuts-down-project-mariner),
+  [tech-insider](https://tech-insider.org/ca/chatgpt-atlas-vs-perplexity-comet-vs-gemini-chrome-2026/))*
 
 **Net read:** short-horizon computer use is a closed chapter, and long-horizon *progress* is
 real but measured mostly in partial credit. The open question for 2027 is whether full-task
@@ -211,29 +271,36 @@ The capability trajectory is the clearest quantitative story in the field:
 
 ![Computer-use on OSWorld over time](../assets/charts/08_osworld_timeline.png)
 
-From 12% (early 2024) to ~85% (mid-2026), crossing the ~72% human baseline in late 2025 —
+From 12% (early 2024) to ~85% (mid-2026) — and 90.2% for one agent-framework run in July 2026 —
+crossing the ~72% human baseline in late 2025 —
 this is genuinely one of the fastest capability climbs in AI, and it is why the "desktop
 computer use is largely solved" claim has real basis *for short-horizon tasks*. Simular's
 Agent S2 clearing the human baseline in December 2025 was a symbolic milestone. Claude Opus
 4.8 (~83.5%) and Claude Fable 5 (85.0%, provider-reported, June 2026) on OSWorld-Verified
-pushed further. After that the curve effectively stops. Frontier launches from July 2026
-onward (Opus 5, Opus/Sonnet 5.5, GPT-6) report long-horizon OSWorld 2.x instead, and the
-short benchmark's remaining action is open-weight models (~77–80%) catching up.
+pushed further. Intelligence-Indeed's agent framework then claimed 90.2% in a single run
+(July 27, 2026), the first entry above 90%. After that the curve effectively stops. Frontier
+launches from July 2026 onward (Opus 5, Opus/Sonnet 5.5, GPT-6, Fable 5.2) report long-horizon
+OSWorld 2.x instead. The short benchmark's remaining action is open-weight models (~77–80%)
+catching up.
 
 But the second number tells the other half:
 
 ![The horizon cliff: partial credit vs. full completion on long tasks](../assets/charts/08_horizon_gap.png)
 
-Every system with a published full-completion score falls from ~83–85% on short tasks to
-~13–21% *binary* completion on long-horizon (multi-hour) OSWorld 2.0 tasks. This is the
-**horizon cliff**, and it is the honest state of the layer: an agent that can reliably do a
-two-minute task fails four out of five multi-hour tasks. The November 2026 nuance is
+At OSWorld 2.0's launch, every system with a published full-completion score fell from
+~83–85% on short tasks to ~13–21% *binary* completion on long-horizon (multi-hour) tasks. This is
+the **horizon cliff**, and it is the honest state of the layer. *December 2026:* the official
+board's best run has since roughly doubled that, to 44.3% binary (Claude Opus 5, max effort),
+and an independent Snorkel run of the same model scored 31.4%. Even so, an agent that can
+reliably do a two-minute task still fails more than half of multi-hour tasks. The November 2026 nuance is
 *partial credit*. OSWorld 2.0 also scores the fraction of a task's ~27 checkpoints met.
 On that metric the best systems went from ~55% (Opus 4.8, June) to ~70–78% (Opus 5, Sai,
 GPT-6 Astra, Fable 5.1) and ~80–82% on the OSWorld 2.1 fix release (Sonnet/Opus 5.5) by late
-September. Agents now get most of a multi-hour task *mostly right*. Whether they finish the
-whole thing more often is unreported for the newest models. Given the compounding math, the
-binary number should be expected to lag far behind. The reason is
+September. In November, Anthropic reported 89.3% for Fable 5.2 on the OSWorld 2.1 offline
+set. Agents now get most of a multi-hour task *mostly right*. They finish the whole thing more
+often too, but binary rates are unreported for the newest models (Opus/Sonnet 5.5, Fable 5.2).
+Given the compounding math, the binary number should be expected to lag far behind; in the runs
+that report both, it has trailed partial credit by ~33–34 points. The reason is
 exactly §04/§05's compounding error — a multi-hour task is *hundreds* of screen actions, and
 even 95%-reliable actions compound to near-certain failure over that many steps, worsened by
 the fact that recovering from a deep error in a GUI (undoing a wrong path) is especially
@@ -333,13 +400,13 @@ fast-moving market.
 
 | Player | Type | Maturity | Approach | Notable (confidence) | Differentiator | Competitors |
 |---|---|---|---|---|---|---|
-| **Anthropic Computer Use** | Model vendor | demoed→reliable (short) | Vision (pixel) | Fable 5 85.0% OSWorld-V; Opus 5.5 81.8% OSWorld 2.1 partial (official) | Leading OSWorld scores; general desktop | OpenAI CUA, Google Gemini Agent |
-| **Claude in Chrome** *(new)* | Model vendor (extension) | demoed-brittle | In-browser agent (DOM+vision) | GA on paid plans Aug 26, 2026 (inferred) | Acts in the user's logged-in Chrome; per-action safety classifier | Gemini in Chrome, Comet |
+| **Anthropic Computer Use** | Model vendor | demoed→reliable (short) | Vision (pixel) | Fable 5 85.0% OSWorld-V; Fable 5.2 89.3% OSWorld 2.1 offline partial, Nov 2026 (official); Opus 5 44.3% binary on official 2.x board (inferred) | Leading OSWorld scores; general desktop | OpenAI CUA, Google Gemini Agent |
+| **Claude in Chrome** *(new)* | Model vendor (extension) | demoed-brittle | In-browser agent (DOM+vision) | GA on all paid plans Aug 26, 2026 (official) | Acts in the user's logged-in Chrome; per-action safety classifier | Gemini in Chrome, Comet |
 | **OpenAI Operator / CUA** | Model vendor | demoed-brittle | Vision + browser | Folded into ChatGPT agent; **Atlas browser discontinued Aug 9, 2026** (official) | Agent browsing via ChatGPT app, cloud browser, Chrome extension | Anthropic, Google |
-| **Google Project Mariner → Gemini Agent / Chrome auto browse** | Model vendor | demoed-brittle | Browser (DOM+vision) | Standalone Mariner retired May 2026; tech powers Gemini Agent and Chrome auto browse (inferred) | Deep Chrome/Google integration | Claude in Chrome, Comet |
+| **Google Project Mariner → Gemini Agent / Chrome auto browse** | Model vendor | demoed-brittle | Browser (DOM+vision) | Standalone Mariner shut May 4, 2026; tech folded into Gemini Agent (official); Chrome auto browse lineage unconfirmed | Deep Chrome/Google integration | Claude in Chrome, Comet |
 | **Perplexity Comet** *(new)* | Agentic browser | demoed-brittle | In-browser agent | Main surviving standalone agentic browser (inferred) | Agent operating in the user's authenticated context | Gemini in Chrome, Claude in Chrome |
 | **Simular (Agent S2/S3, Sai)** | Startup | demoed→reliable (short) | Vision, open framework | First to clear human OSWorld baseline; Sai 73% OSWorld 2.0 partial, Aug 2026 (official, vendor) | Strong OSWorld performance at lower cost per task | Anthropic, HCompany |
-| **Browserbase** | Infra | shipped-reliable | Sandbox/browser infra | Headless browser infra for agents (inferred) | Managed browser sandboxes at scale | Anchor, Scrapybara |
+| **Browserbase** | Infra | shipped-reliable | Sandbox/browser infra | $40M Series B at $300M, led by Notable Capital (2025); no newer round found (inferred) | Managed browser sandboxes at scale | Anchor, Scrapybara |
 | **Browser Use** | OSS framework | shipped-reliable | DOM+vision browser | Popular OSS browser-agent lib (inferred) | Open-source browser automation for agents | Stagehand, Skyvern |
 | **Stagehand (Browserbase)** | OSS framework | shipped-reliable | DOM+vision | AI browser automation framework (inferred) | Composable, code-first browser control | Browser Use, Playwright |
 | **Skyvern** | Startup/OSS | demoed-brittle | Vision+DOM workflows | Form/workflow automation (inferred) | Automating web workflows/forms | Browser Use, Reworkd |
@@ -348,10 +415,11 @@ fast-moving market.
 | **Manus (Meta)** | Acquired (Meta) | demoed-brittle | General computer-use agent | Acquired by Meta, Dec 2025, reported >$2B (official) | Autonomous general task agent; integrating into Meta AI | OpenAI, Anthropic |
 | **Reworkd / Kura** | Startup | demoed-brittle | Web extraction/agents | Web data + agents (inferred) | Structured web automation | Skyvern, Browser Use |
 | **Microsoft (Copilot / OmniParser)** | Vendor | demoed-brittle | Screen parsing + action | OmniParser screen understanding (official) | Windows-native computer use | Anthropic, Google |
-| **Amazon (Nova Act)** | Model vendor | demoed-brittle | Browser action model | Nova Act browser agent SDK (official) | AWS-integrated web actions | OpenAI CUA, Google |
+| **Amazon (Nova Act)** | Model vendor | shipped-reliable | Browser action model | GA as a managed AWS service Dec 2, 2025, one region, 30-min sessions (official) | AWS-integrated web actions | OpenAI CUA, Google |
 | **Open-weight GUI models (Qwen-CUA, UI-Venus-2, UI-Mate)** *(new)* | Research / open weights | research-only | Native GUI-action models | 77–80.5% OSWorld-V, self-reported, Aug–Sep 2026 (inferred) | Self-hostable computer-use near frontier short-horizon scores | Anthropic, Simular |
+| **Intelligence-Indeed Agent (实在智能)** *(new, Dec)* | Startup (China) | demoed-brittle | Agent framework (not a dedicated model) | 90.2% OSWorld-Verified, single run, Jul 27, 2026 (inferred) | Highest short-horizon score; RPA heritage | Simular, Anthropic |
 
-That is seventeen entries (three added in the November 2026 update) spanning model vendors,
+That is eighteen entries (three added in the November 2026 update, one in December) spanning model vendors,
 agentic browsers, browser startups, general-agent startups, open-weight models and sandbox
 infrastructure — well past ten. The November 2026 change in the table's shape is
 consolidation. The standalone consumer surfaces (Atlas, standalone Mariner, independent
@@ -475,9 +543,10 @@ providing that well is a real business:
   headless-or-headful browser sessions on demand, with the anti-detection, proxy, session-
   persistence, and scaling features agents need to browse the real web reliably. They are the
   runtime for browser agents.
-- **Full-desktop/OS sandboxes** (E2B, cloud VMs, Scrapybara's computer instances) provide
-  isolated operating-system environments for general computer-use and code execution — a
-  disposable machine the agent can do anything inside without risking anything outside.
+- **Full-desktop/OS sandboxes** (E2B, Daytona, Modal, cloud VMs, Scrapybara's computer
+  instances) provide isolated operating-system environments for general computer-use and code
+  execution — a disposable machine the agent can do anything inside without risking anything
+  outside.
 - **The features that matter** beyond raw isolation: fast cold-start (spinning up a sandbox
   per task must be quick and cheap), session persistence (resume a browser session with its
   cookies/state), observability (watch what the agent did — screen recording, action logs),
@@ -488,7 +557,10 @@ regardless of which agent or model wins**, because every computer-use and coding
 safe environments to run in. This makes it one of the more defensible businesses in the
 agent stack, and it is why the same names (E2B especially) recur across §08 and §09. The
 cost/cold-start economics of per-agent sandboxes — cheap enough to spin one up per task — is
-the main ongoing engineering challenge and the axis of competition.
+the main ongoing engineering challenge and the axis of competition. *December 2026:* the
+money has followed. Modal raised a $355M Series C at $4.65B in May 2026, and Daytona a $60M
+Series B at ~$1B in October (both inferred, from press reports). E2B and Browserbase have no
+round reported since 2025.
 
 ## Consumer vs. enterprise computer-use
 
@@ -586,7 +658,8 @@ and act on them:
   agents. *November 2026:* the bet is surviving, but mostly through **agents inside the
   browsers people already use** rather than new browsers. OpenAI shut Atlas on August 9, 2026,
   and moved agentic browsing into the ChatGPT desktop app, a cloud browser and a Chrome
-  extension. Google's standalone Mariner gave way to Gemini in Chrome's "auto browse". Anthropic's
+  extension. Google shut standalone Mariner on May 4, 2026 and folded its technology into Gemini
+  Agent, while Gemini in Chrome's "auto browse" covers similar ground. Anthropic's
   Claude in Chrome extension reached general availability on August 26, 2026. Comet remains
   the main standalone agentic browser.
 - The **advantage** is context and authentication: the agent operates as *you*, in *your*
@@ -668,14 +741,15 @@ ahead of general desktop by leaning on structure. **Late 2025** saw the human-ba
 crossing (Simular's Agent S2 at ~72.6%), a genuine milestone, alongside the sobering
 realization — formalized by long-horizon benchmarks — that crossing the *short-task* human
 baseline was very different from doing *real multi-hour work*. **2026** is the current split
-state. Short-horizon is effectively solved (~85%, after which vendors stopped reporting it).
-Long-horizon full completion launched at ~20%, while partial credit climbed from ~55% to ~80%
-between June and September. Grounding improved via set-of-marks and screen-parsing models,
+state. Short-horizon is effectively solved (~85% for frontier models and 90.2% for one agent
+framework, after which vendors stopped reporting it). Long-horizon full completion launched at
+~20% and reached ~44% on the official board for its best run. Partial credit climbed from ~55%
+to ~80% between June and September, and to a vendor-reported ~89% in November. Grounding improved via set-of-marks and screen-parsing models,
 sandboxing became mandatory, and the agentic-browser wave consolidated into extensions and
 built-in browser agents. The frontier is explicitly named as long-horizon reliability —
 "where the next two years of agent capability will be measured."
 
-The arc is the fastest capability climb in the document (12%→85% in two years) *and* a vivid
+The arc is the fastest capability climb in the document (12%→85–90% in two years) *and* a vivid
 demonstration of the horizon cliff — both the triumph and the frustration of the agent field,
 in one capability.
 
@@ -740,14 +814,17 @@ controlled) envelope is the difference between computer-use delivering value and
   high confidence).* OSWorld-style short tasks keep climbing; short, well-defined screen tasks
   become dependably automatable (with supervision) over 2026. — *Nov 2026: confirmed. Scores
   peaked at ~85% OSWorld-Verified (Fable 5, June), and open-weight models reached 77–80%.
-  Vendors then stopped reporting the short benchmark, effectively treating it as solved.*
+  Vendors then stopped reporting the short benchmark, effectively treating it as solved.* —
+  *Dec 2026: an agent framework (Intelligence-Indeed) claimed 90.2% in a single run in July.*
 - **Long-horizon remains the frontier** *(inferred; high confidence).* The horizon cliff is
   the compounding-error problem; closing it needs the long-horizon planning advances of §05,
   which are gradual. Multi-hour unattended computer-use stays research-to-brittle through
   2026–2027 — "where the next two years of agent capability will be measured." — *Nov 2026:
   partly. Partial-credit scores rose quickly (~55% → ~80% on OSWorld 2.x in three months),
   but no newer model has published a full-completion rate clearly above the ~21% launch
-  frontier. Unattended multi-hour use remains brittle.*
+  frontier. Unattended multi-hour use remains brittle.* — *Dec 2026: correction. The official
+  OSWorld 2.x board lists Claude Opus 5 at 44.3% binary (Snorkel's independent run: 31.4%).
+  Full completion is rising, but most multi-hour tasks still fail.*
 - **Browser agents lead; hybrid DOM+vision is the reliable approach** *(inferred; high
   confidence).* The structured, sandboxable browser is where production value concentrates;
   DOM+vision fusion is the reliability pattern. — *Nov 2026: confirmed, with a twist.
@@ -757,7 +834,9 @@ controlled) envelope is the difference between computer-use delivering value and
   Every computer-use (and coding) agent needs isolated environments; the picks-and-shovels
   sandbox layer (Browserbase, E2B, Anchor, Scrapybara) grows regardless of which agents win.
   — *Nov 2026: not re-verified in this update. No primary-source funding or exit data for
-  the sandbox vendors was confirmed for Jul–Nov 2026.*
+  the sandbox vendors was confirmed for Jul–Nov 2026.* — *Dec 2026: partly confirmed by press
+  reports (inferred). Modal raised at $4.65B (May) and Daytona at ~$1B (October). No new E2B or
+  Browserbase round was found.*
 - **Security remains the gating constraint for unattended use** *(inferred; high confidence).*
   Until prompt-injection defense (§12) improves, high-stakes unattended computer-use stays
   gated by the need for sandboxing and human confirmation — risk-limitation, not
@@ -767,7 +846,8 @@ controlled) envelope is the difference between computer-use delivering value and
 - **New: long-horizon benchmarks drift to partial credit; demand both numbers** *(inferred;
   high confidence).* Vendor launch pages now cite OSWorld 2.x partial scores only. Expect
   "~90% partial" headlines in 2027 that coexist with low full-completion rates. Treat any
-  long-horizon claim without a binary rate as incomplete.
+  long-horizon claim without a binary rate as incomplete. — *Dec 2026: arrived early. Fable 5.2
+  reported 89.3% partial on the OSWorld 2.1 offline set (November), with no binary rate.*
 - **New: agentic browsing consolidates into incumbent browsers and chat super-apps**
   *(speculative; medium confidence).* After Atlas's shutdown and Mariner's absorption, the
   likely 2027 shape is agents embedded in Chrome, Edge, Safari-class browsers and the vendors'
@@ -778,9 +858,9 @@ controlled) envelope is the difference between computer-use delivering value and
 ## Section takeaways
 
 - Computer-use is **nearly solved for short tasks and barely started for long ones** — the
-  horizon cliff (OSWorld-Verified ~85% short vs. OSWorld 2.0 ~20% full completion long) is the
-  honest state, and conflating the two misreads the layer. As of November 2026, long-horizon
-  *partial credit* reaches ~80%. Always ask whether a long-horizon number is partial or binary.
+  horizon cliff (OSWorld-Verified ~85–90% short vs. OSWorld 2.x ~20–44% full completion long) is
+  the honest state, and conflating the two misreads the layer. As of December 2026, long-horizon
+  *partial credit* reaches ~80–89%. Always ask whether a long-horizon number is partial or binary.
 - It is **"the hardest easy problem"**: effortless for humans, brutally hard for agents,
   because perception (lossy pixels), action (imprecise coordinates), and long-horizon
   planning all must work at once.
@@ -810,7 +890,7 @@ controlled) envelope is the difference between computer-use delivering value and
   anti-bot defenses. **Agentic browsers** make the security tension personal by operating in
   your authenticated context, which is powerful and dangerous for the same reason.
 
-*Word count target: 6,500. This section: ~8,100 (verified via `wc`; November 2026 update included).*
+*Word count target: 6,500. This section: ~9,300 (verified via `wc`; November and December 2026 updates included).*
 
 ## Sources (November 2026 update)
 
@@ -833,3 +913,19 @@ controlled) envelope is the difference between computer-use delivering value and
 - Comet vs Gemini in Chrome (Mariner retirement): https://tech-insider.org/ca/chatgpt-atlas-vs-perplexity-comet-vs-gemini-chrome-2026/
 - AP via Local10 — Meta buys Manus (Dec 30, 2025): https://www.local10.com/business/2025/12/30/meta-buys-startup-manus-in-latest-move-to-advance-its-artificial-intelligence-efforts
 
+## Sources (December 2026 update)
+
+- Anthropic — Introducing Claude Fable 5.2 and Claude Mythos 5.2 (Nov 9, 2026): https://www.anthropic.com/claude-fable-and-mythos-5-2
+- SD Times — Anthropic introduces Claude Fable 5.2, Mythos 5.2: https://sdtimes.com/ai/anthropic-introduces-claude-fable-5-2-mythos-5-2/
+- Claude blog — Claude in Chrome is generally available (Aug 26, 2026): https://claude.com/blog/claude-in-chrome-generally-available
+- Snorkel — OSWorld 2.0 leaderboard: https://snorkel.ai/leaderboard/os-world-2-0/
+- Presenc — OSWorld computer-use leaderboard summary 2026: https://presenc.ai/research/osworld-computer-use-leaderboard-2026
+- Xinhua — Chinese agent tops OSWorld at 90.2% (Aug 5, 2026): https://www.xinhuanet.com/government/20260805/60bc929f7f0d4722b6ad4f4f22d90fcb/c.html
+- Yutori — OSWorld-Verified leaderboard: https://yutori.com/leaderboards/osworld-verified.md
+- Gigazine — Google shuts down Project Mariner (May 7, 2026): https://www.gigazine.net/gsc_news/en/20260507-google-shuts-down-project-mariner
+- TechSpot — Project Mariner is dead, but Google's browser-controlling AI plans are not: https://www.techspot.com/news/112334-project-mariner-dead-but-google-browser-controlling-ai-plans-are-not.html
+- AWS News Blog — Amazon Nova Act now generally available (Dec 2, 2025): https://aws.amazon.com/blogs/aws/build-reliable-ai-agents-for-ui-workflow-automation-with-amazon-nova-act-now-generally-available
+- Tech Funding News — Daytona raises $60M at $1B valuation: https://techfundingnews.com/daytona-raises-60m-at-1b-valuation-to-build-a-cloud-for-ai-agents/
+- Bex — Where agent-infra money went in 2026 (Modal, Daytona, E2B): https://bex.co/blog/2026/09/11/ai-sandbox-funding-modal-daytona-e2b
+- Cerver — Modal vs E2B vs Daytona (Nov 2026): https://cerver.ai/blog/modal-vs-e2b-vs-daytona
+- AIM Media House — Browserbase raises $40M Series B: https://aimmediahouse.com/ai-startups/browserbase-raises-40-million-series-b-as-demand-for-ai-web-automation-accelerates
