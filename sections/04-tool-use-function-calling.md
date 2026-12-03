@@ -1,8 +1,8 @@
 # 04 — Tool Use and Function Calling
 
 *How agents act on the world. Schema standards, selection reliability, structured
-output, and error recovery. Target: 6,500 words. Current as of November 2026
-(snapshot of July 22, 2026, updated November 4, 2026).*
+output, and error recovery. Target: 6,500 words. Current as of early December 2026
+(builds on the snapshot of July 22, 2026; updated November 4 and December 3, 2026).*
 
 ---
 
@@ -33,6 +33,86 @@ single well-specified tool call is high; the reliability of an agent *selecting 
 right tool from hundreds*, *recovering when a tool fails*, and *enforcing structure on
 messy outputs* is where the real, still-open engineering problems live. This section
 separates the solved core from the unsolved edges.
+
+---
+
+## What changed since November 2026 (December 2026 update)
+
+November changed the models more than the mechanics of this layer. All three closed
+frontier labs shipped a point release within ten days: Claude Fable 5.2, GPT-6.2
+Astra/Sol and Gemini 4 Neon. Each was pitched on long-running, multi-tool agent work
+and cost per task, not on per-call function-calling accuracy. The API changes that did
+land are about *where conversation and tool state live* during long tool loops:
+server-side threads, asynchronous tool calls and inline tool definitions. The
+tool-call format itself did not change. Public tool-use leaderboards are still
+fragmented, and no new official BFCL version appeared.
+
+- **Nov 2, 2026: Anthropic message threads (beta).** The Messages API can now keep
+  conversation state on the server. On each step of a long agent loop the client sends
+  only the new turn, instead of resending the whole history and every accumulated tool
+  result. Threads expire shortly after their last use. *(official)*
+  [Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview),
+  [Claude: message threads](https://claude.com/resources/articles/message-threads)
+- **Sep 22, 2026 (missed in the November update): inline tools (beta).** Tools can be
+  defined inside a mid-conversation system message (`inline-tools-2026-09-15` beta
+  header). This goes a step beyond the mid-conversation tool changes that came with
+  Claude Opus 5 in July. *(official)*
+  [Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview)
+- **GPT-6 family tool calling (Sep–Nov 2026).** OpenAI's docs make these points:
+  - Tool calling on GPT-6 Astra requires the Responses API.
+  - Tool search can load deferred tools grouped into namespaces.
+  - With *asynchronous tool calling*, the model can keep reasoning, call other tools or
+    answer independent parts of a request while the application is still running a
+    tool.
+  - For GPT-6.2 Astra and Sol, the Responses API can drop saved reasoning after an edit
+    to earlier history, and OpenAI advises monitoring `prefix_mismatch`.
+
+  *(official docs; some async details from secondary tutorials, inferred)*
+  [OpenAI latest-model guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra),
+  [OpenAI tools guide](https://developers.openai.com/api/docs/guides/tools),
+  [OpenAI deployment checklist](https://developers.openai.com/api/docs/guides/deployment-checklist)
+- **Nov 9, 2026: Claude Fable 5.2 and Mythos 5.2.** Fable 5.2 is up to 30% faster
+  than 5.1 and costs 20% less ($8/$40 per million input/output tokens). It also
+  triggers about 55% fewer classifier blocks, so fewer requests fall back to another
+  model. Mythos 5.2 stays restricted to verified organizations. *(official; figures via
+  secondary coverage)*
+  [Claude Fable](https://www.anthropic.com/claude/fable),
+  [MacRumors](https://www.macrumors.com/2026/11/09/anthropic-launches-claude-fable-5-2/),
+  [The New Stack](https://thenewstack.io/anthropic-fable-coding-upgrade/)
+- **Nov 17, 2026: GPT-6.2 Astra and GPT-6.2 Sol** reach ChatGPT, Codex and the API
+  (`gpt-6.2-astra`, `gpt-6.2-sol`), with tighter safeguards on higher-risk cyber help.
+  Separately, the specialized **GPT-6 Cyber** (Nov 5) is available only to approved
+  Daybreak Red customers. *(official listing; pricing details inferred)*
+  [OpenAI Developer Community](https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531),
+  [CyberScoop](https://cyberscoop.com/openai-gpt-6-cyber-security-model/)
+- **Nov 10–18, 2026: the Gemini 4 line widens.** Gemini 4 Carbon (Nov 10) and
+  Hydrogen (Nov 12) reached broader API availability *(inferred: single timeline)*.
+  **Gemini 4 Neon** (Nov 18; $3/$15 per million tokens) is aimed at long-running
+  agents. Google says it completes agent tasks for 50–80% less than competing frontier
+  models *(official; Google-reported)*.
+  [Google: Introducing Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/),
+  [VKTR](https://www.vktr.com/ai-platforms/meet-gemini-4-neon-googles-middle-child-built-for-long-running-agents/)
+- **Nov 16, 2026: Qwen4-Max is closed-weight and API-only.** **Correction to the
+  November update:** the previous flagship, **Qwen3.8-Max** (Aug 2026), *did* ship open
+  weights under a custom license, so the open Qwen tier is 3.8, not 3.6. Moonshot
+  published **Kimi K3.1 Pro** open weights around Nov 4. *(official press releases;
+  open-weight details inferred)*
+  [Alibaba Cloud](https://alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max),
+  [Alibaba Group](https://home.alibabagroup.com/document-2021044032125272064),
+  [RITS NYU Shanghai](https://rits.shanghai.nyu.edu/ai/qwen3-8-2-4t-a95b-alibaba-open-weights-its-max-tier-flagship/),
+  [Yotta Labs](https://www.yottalabs.ai/post/kimi-k3-1-pro-specs-price-open-weights-benchmarks)
+- **Benchmarks are still fragmented.** No new official BFCL version was found.
+  llm-stats' tool-calling composite (Nov 23) puts Mythos 5.2, GPT-6.2 Astra and Gemini
+  4 Neon within 1.5 points of one another, while BenchLM (Nov 27) ranks Qwen3.7 Plus
+  first. The best τ³ banking-knowledge score is still about 55%. *(inferred)*
+  [llm-stats](https://llm-stats.com/leaderboards/best-ai-for-tool-calling),
+  [BenchLM](https://benchlm.ai/best/tool-use),
+  [Developers Digest](https://www.developersdigest.tech/benchmarks/tau-bench)
+
+**Net effect:** the call format kept converging, but how vendors hold state did not.
+Message threads and persisted reasoning are server-side state that a multi-provider
+gateway cannot pass through, so "the API surface itself standardizes" stays open.
+Semantic failure, error noticing and chain compounding remain unsolved.
 
 ---
 
@@ -266,7 +346,9 @@ scale. The mitigations, in order of sophistication:
 - **Namespacing and hierarchical selection.** Organize tools into groups/namespaces and
   have the model first pick a namespace, then a tool within it — a two-stage funnel that
   shrinks the discrimination problem at each stage. MCP's server structure naturally
-  supports this (each server is a namespace).
+  supports this (each server is a namespace). *Dec 2026:* OpenAI's documented
+  Responses API tool search groups deferred tools into namespaces, which makes this
+  two-stage funnel a vendor-native feature too *(official docs)*.
 - **Toolset curation.** The most reliable systems simply *don't* expose hundreds of
   tools to one agent. They give each agent a small, curated, distinct toolset, and use
   multi-agent decomposition (§06) so each agent's selection problem stays small. "Fewer,
@@ -418,6 +500,9 @@ do (and don't) capture is essential to reading vendor claims:
   76.6% at the top *(inferred)*. Multi-turn tool use is *good but not solved* even for
   the best models. The newer BFCL v4 adds agentic categories, but third-party v4 tables
   disagree with one another, so treat any single v4 "leader" claim with caution.
+  As of early December 2026 no new official BFCL version had been published, and
+  aggregator rankings for the Claude 5.x / GPT-6.2 / Gemini 4 generation still
+  disagree *(inferred)*.
 - **τ-bench (tau-bench).** Tests **tool-agent-user interaction** in two domains, retail
   and airline, where the agent must use tools *and* follow domain policies while
   interacting with a simulated user. It is a harder, more agentic bar than pure function
@@ -431,7 +516,9 @@ do (and don't) capture is essential to reading vendor claims:
   voice mode in every language, and an `intake` entity-capture domain. Sierra states
   that 2.0 scores are not comparable with the 1.x leaderboard *(official)*.
   Third-party trackers report frontier models staying below about 56% on τ³ banking
-  knowledge, even as text τ²-domains pass 85% *(inferred)*. That gap is the
+  knowledge, even as text τ²-domains pass 85% *(inferred)*. The most recent submissions
+  snapshot found (Oct 15, 2026) still has about 55.2% as the top τ³ banking-knowledge
+  score, against 87.9% for the top overall τ² score *(inferred)*. That gap is the
   retrieval-plus-policy hard case this section predicts.
 
 The τ-bench results illustrate a crucial nuance — reliability is *task-dependent*, not a
@@ -468,10 +555,10 @@ call.
 
 | Player | Category | Maturity | Role in the layer | Notable (confidence) | Differentiator | Competitors |
 |---|---|---|---|---|---|---|
-| **Anthropic (Claude)** | Model vendor | shipped-reliable | Native tool calling; tool search, programmatic tool calling, strict tool use all GA | Fable 5.1 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 lineup, Nov 2026 (official) | Reliable multi-turn tool use; MCP and Agent Skills originator | OpenAI, Google |
-| **OpenAI** | Model vendor | shipped-reliable | Function calling + strict Structured Outputs; programmatic tool calling + tool_search (Responses API) | GPT-6 Astra / Sol / Luna (Sep 2026); Open Responses donated to AAIF (inferred) | Constrained-decoding JSON guarantee; Responses API as de facto agent API shape | Anthropic, Google |
-| **Google (Gemini)** | Model vendor | shipped-reliable | Function calling + Vertex tools | Gemini 4 Argon GA Oct 13, 2026; Carbon restricted (inferred) | Deep Google/Vertex tool ecosystem; long-horizon workflow focus | OpenAI, Anthropic |
-| **Open models (Qwen, GLM, DeepSeek, Kimi, Llama)** | Model vendor | shipped-reliable | Competitive BFCL scores | GLM 4.5 still tops BFCL v3 (~76.7%, Sep 2026); DeepSeek V4, Kimi K3.1 (inferred) | Open-weight tool use for self-hosting (note: Qwen3.7-Max flagship is closed-weight) | Frontier vendors |
+| **Anthropic (Claude)** | Model vendor | shipped-reliable | Native tool calling; tool search, programmatic tool calling, strict tool use all GA; message threads and inline tools in beta | Fable 5.2 (Nov 9, 2026) / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 lineup (official) | Reliable multi-turn tool use; MCP and Agent Skills originator | OpenAI, Google |
+| **OpenAI** | Model vendor | shipped-reliable | Function calling + strict Structured Outputs; programmatic tool calling + namespaced tool_search; async tool calling (Responses API) | GPT-6.2 Astra / Sol (Nov 17, 2026, official); Open Responses donated to AAIF (inferred) | Constrained-decoding JSON guarantee; Responses API as de facto agent API shape | Anthropic, Google |
+| **Google (Gemini)** | Model vendor | shipped-reliable | Function calling + Vertex tools | Gemini 4 Neon for long-running agents (Nov 18, 2026, official); Argon GA Oct 13; Carbon on paid API Nov 10 (inferred) | Deep Google/Vertex tool ecosystem; low cost per agent task | OpenAI, Anthropic |
+| **Open models (Qwen, GLM, DeepSeek, Kimi, Llama)** | Model vendor | shipped-reliable | Competitive BFCL scores | GLM 4.5 still tops BFCL v3 (~76.7%, Sep 2026); DeepSeek V4.1, Kimi K3.1 Pro weights (Nov 2026), Qwen3.8-Max weights (Aug 2026) (inferred) | Open-weight tool use for self-hosting (note: Qwen3.7-Max and Qwen4-Max flagships are closed-weight) | Frontier vendors |
 | **Instructor** | Structured-output lib | shipped-reliable | Validate + retry structured output | Widely used OSS (official) | Pythonic structured extraction | Pydantic AI, Outlines |
 | **Outlines** | Constrained decoding | shipped-reliable | Grammar-constrained generation | OSS constrained decoding (official) | Guarantees valid structure via decoding | XGrammar, llguidance |
 | **Pydantic AI** | Framework + validation | shipped-reliable | Type-safe tool calls + self-correction | Pydantic team (official) | Validation-first agent framework | Instructor, LangChain |
@@ -712,7 +799,9 @@ composed) round-trips as the task allows.
 - **Function calling remains a commoditized model feature** *(official; high
   confidence).* Every model ships it; it will keep improving on multi-turn and
   multi-step benchmarks. No standards drama here. — *Nov 2026: confirmed; vendor
-  launch posts no longer headline function-calling scores at all.*
+  launch posts no longer headline function-calling scores at all.* — *Dec 2026:
+  confirmed again; the Fable 5.2, GPT-6.2 and Gemini 4 Neon launches lead with
+  long-running agent work and cost per task.*
 - **Constrained decoding becomes universal** *(inferred; high confidence).* Structural
   output guarantees (strict schema modes) will be available on essentially every
   endpoint, eliminating malformed-output failures as a class. — *Nov 2026: largely
@@ -737,7 +826,10 @@ composed) round-trips as the task allows.
 - **(New, Nov 2026) The API surface itself standardizes** *(inferred; medium
   confidence).* With Open Responses under AAIF and MCP stateless, expect multi-provider
   gateways to converge on a single tool-call item schema. Watch whether Anthropic and
-  Google implement Open Responses natively; reports conflict as of November.
+  Google implement Open Responses natively; reports conflict as of November. — *Dec
+  2026: not yet. The item format keeps converging, but server-side state diverged
+  further (Anthropic message threads, OpenAI persisted reasoning with `prefix_mismatch`
+  handling), and that state does not port between providers.*
 - **(New, Nov 2026) Tool-use evaluation moves to multilingual, voice and
   knowledge-heavy settings** *(official trend; medium-high confidence).* τ-bench 2.0
   and τ³ banking knowledge show the next reliability gap is retrieval plus policy plus
@@ -766,7 +858,12 @@ The patterns that have emerged:
   spec moved long-running **tasks** into a formal extension (`tasks/get`,
   `tasks/update`). It also added MRTR, which lets a tool pause mid-call and return
   `input_required` when it needs a user confirmation or a missing parameter. Both
-  standardize patterns that were previously bespoke *(official)*.
+  standardize patterns that were previously bespoke *(official)*. *Dec 2026:* the
+  model vendors now address the same problem from their side. OpenAI documents
+  *asynchronous tool calling* for GPT-6, in which the model keeps reasoning or calls
+  other tools while a slow tool runs. Anthropic's message threads (beta, Nov 2) keep a
+  long loop's history on the server, so each resume sends only the new turn
+  *(official docs; details partly inferred)*.
 - **Fire-and-forget with later reconciliation.** For tools whose result the agent
   doesn't need immediately, dispatch and move on, reconciling the outcome later.
 
@@ -870,8 +967,12 @@ that cannot (memory, security) remain bottlenecks regardless of model progress.
   stateless (2026-07-28), and Open Responses and Agent Skills joined MCP under AAIF.
   The edges (semantic failure, error noticing, chain compounding) are still the open
   problems.
+- **Dec 2026:** a point-release round (Fable 5.2, GPT-6.2, Gemini 4 Neon, Qwen4-Max)
+  competed on long-running agent work and cost per task. New API features (message
+  threads, inline tools, asynchronous tool calling) moved long-loop state handling
+  into vendor APIs. Tool-use leaderboards are still fragmented.
 
-*Word count target: 6,500. This section: ~8,300 (verified via `wc`, including the November 2026 update).*
+*Word count target: 6,500. This section: ~9,400 (verified via `wc`, including the November and December 2026 updates).*
 
 ## Sources (November 2026 update)
 
@@ -892,3 +993,26 @@ that cannot (memory, security) remain bottlenecks regardless of model progress.
 - https://pricepertoken.com/leaderboards/benchmark/bfcl-v3
 - https://benchlm.ai/benchmarks/bfcl-v4
 - https://techcrunch.com/2026/09/30/google-releases-gemini-4-argon-called-its-most-powerful-model-yet/
+
+## Sources (December 2026 update)
+
+- https://platform.claude.com/docs/en/release-notes/overview
+- https://claude.com/resources/articles/message-threads
+- https://www.anthropic.com/claude/fable
+- https://www.macrumors.com/2026/11/09/anthropic-launches-claude-fable-5-2/
+- https://thenewstack.io/anthropic-fable-coding-upgrade/
+- https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra
+- https://developers.openai.com/api/docs/guides/tools
+- https://developers.openai.com/api/docs/guides/deployment-checklist
+- https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531
+- https://cyberscoop.com/openai-gpt-6-cyber-security-model/
+- https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
+- https://www.vktr.com/ai-platforms/meet-gemini-4-neon-googles-middle-child-built-for-long-running-agents/
+- https://www.scriptbyai.com/google-ai-timeline-biggest-moments/
+- https://alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max
+- https://home.alibabagroup.com/document-2021044032125272064
+- https://rits.shanghai.nyu.edu/ai/qwen3-8-2-4t-a95b-alibaba-open-weights-its-max-tier-flagship/
+- https://www.yottalabs.ai/post/kimi-k3-1-pro-specs-price-open-weights-benchmarks
+- https://llm-stats.com/leaderboards/best-ai-for-tool-calling
+- https://benchlm.ai/best/tool-use
+- https://www.developersdigest.tech/benchmarks/tau-bench

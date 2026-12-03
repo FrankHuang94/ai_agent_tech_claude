@@ -2,7 +2,7 @@
 
 > **说明：** 本文为英文原文 [`sections/04-tool-use-function-calling.md`](../../sections/04-tool-use-function-calling.md) 的简体中文参考译文，仅供参考；如有出入，以英文原文为准。
 
-*智能体如何作用于外部世界。涵盖 schema 标准、选择可靠性、结构化输出与错误恢复。目标篇幅：6,500 词。内容截至 2026 年 11 月（2026 年 7 月 22 日快照，2026 年 11 月 4 日更新）。*
+*智能体如何作用于外部世界。涵盖 schema 标准、选择可靠性、结构化输出与错误恢复。目标篇幅：6,500 词。内容截至 2026 年 12 月初（基于 2026 年 7 月 22 日快照；于 2026 年 11 月 4 日和 12 月 3 日更新）。*
 
 ---
 
@@ -13,6 +13,49 @@
 这种收敛值得重视。2023 年，工具使用意味着提示模型以某种临时格式（"Action: search[query]"）输出文本，再用正则表达式解析——脆弱、依赖特定模型，而且只要模型措辞稍有不同就容易出错。到 2024 年，每一家前沿厂商都已推出**原生函数调用**：模型经过训练，能以既定的 JSON 格式输出结构化工具调用，API 将其作为一等结构化对象返回，开发者不再需要解析自由文本。到 2025–2026 年，*连接*层也通过 MCP（§15）实现了标准化。结果是，基本机制——"模型请求一次工具调用，你执行它，你返回结果"——已成为一种已解决的、可靠的、跨厂商通用的商品化能力。
 
 但"基本机制已解决"并不等于"工具使用已解决"。单次规范良好的工具调用可靠性很高；而智能体*从数百个工具中选对工具*、*在工具失败时恢复*、*对杂乱的输出强制施加结构*的可靠性，才是真正的、仍未解决的工程问题所在。本节将已解决的核心与未解决的边缘区分开来。
+
+---
+
+## 2026 年 11 月以来的变化（2026 年 12 月更新）
+
+11 月改变的更多是模型，而不是这一层的机制。三家闭源前沿实验室在十天之内各自发布了一个小版本：Claude Fable 5.2、GPT-6.2 Astra/Sol 和 Gemini 4 Neon。每一款的宣传重点都是长时间运行、多工具的智能体工作和单任务成本，而不是单次函数调用的准确率。真正落地的 API 变化关注的是长工具循环中*对话与工具状态存放在哪里*：服务端线程、异步工具调用和内联工具定义。工具调用格式本身没有变化。公开的工具使用排行榜依然分散，也没有出现新的官方 BFCL 版本。
+
+- **2026 年 11 月 2 日：Anthropic message threads（beta）。** Messages API 现在可以在服务端保存对话状态。在长智能体循环的每一步，客户端只需发送新的一轮，而不必重新发送全部历史和所有累积的工具结果。线程在最后一次使用后不久即过期。*（official）*
+  [Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview)，
+  [Claude: message threads](https://claude.com/resources/articles/message-threads)
+- **2026 年 9 月 22 日（11 月更新遗漏）：内联工具（inline tools，beta）。** 工具可以在对话中途的系统消息内定义（`inline-tools-2026-09-15` beta 请求头）。这比 7 月随 Claude Opus 5 推出的对话中途变更工具功能更进一步。*（official）*
+  [Claude Platform release notes](https://platform.claude.com/docs/en/release-notes/overview)
+- **GPT-6 系列的工具调用（2026 年 9–11 月）。** OpenAI 的文档说明了以下几点：
+  - 在 GPT-6 Astra 上进行工具调用必须使用 Responses API。
+  - 工具搜索可以加载按命名空间分组的延迟加载工具。
+  - 借助*异步工具调用*，在应用程序仍在运行某个工具时，模型可以继续推理、调用其他工具，或回答请求中相互独立的部分。
+  - 对于 GPT-6.2 Astra 和 Sol，在早期历史被编辑后，Responses API 可能丢弃已保存的推理，OpenAI 建议监控 `prefix_mismatch`。
+
+  *（官方文档；部分异步细节来自第三方教程，为 inferred）*
+  [OpenAI latest-model guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra)，
+  [OpenAI tools guide](https://developers.openai.com/api/docs/guides/tools)，
+  [OpenAI deployment checklist](https://developers.openai.com/api/docs/guides/deployment-checklist)
+- **2026 年 11 月 9 日：Claude Fable 5.2 与 Mythos 5.2。** Fable 5.2 比 5.1 快达 30%，价格降低 20%（每百万输入/输出 token 8 美元/40 美元）。它触发的分类器拦截也减少了约 55%，因此回退到其他模型的请求更少。Mythos 5.2 仍仅限经过验证的组织使用。*（official；数据来自二手报道）*
+  [Claude Fable](https://www.anthropic.com/claude/fable)，
+  [MacRumors](https://www.macrumors.com/2026/11/09/anthropic-launches-claude-fable-5-2/)，
+  [The New Stack](https://thenewstack.io/anthropic-fable-coding-upgrade/)
+- **2026 年 11 月 17 日：GPT-6.2 Astra 与 GPT-6.2 Sol** 上线 ChatGPT、Codex 和 API（`gpt-6.2-astra`、`gpt-6.2-sol`），并对较高风险的网络安全协助采取了更严格的防护。此外，专用的 **GPT-6 Cyber**（11 月 5 日）仅向获批的 Daybreak Red 客户开放。*（官方列表；定价细节为 inferred）*
+  [OpenAI Developer Community](https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531)，
+  [CyberScoop](https://cyberscoop.com/openai-gpt-6-cyber-security-model/)
+- **2026 年 11 月 10–18 日：Gemini 4 产品线扩展。** Gemini 4 Carbon（11 月 10 日）和 Hydrogen（11 月 12 日）获得了更广泛的 API 可用性*（inferred：单一时间线来源）*。**Gemini 4 Neon**（11 月 18 日；每百万 token 3 美元/15 美元）面向长时间运行的智能体。Google 称其完成智能体任务的成本比竞争的前沿模型低 50–80%*（official；Google 自报）*。
+  [Google: Introducing Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)，
+  [VKTR](https://www.vktr.com/ai-platforms/meet-gemini-4-neon-googles-middle-child-built-for-long-running-agents/)
+- **2026 年 11 月 16 日：Qwen4-Max 为闭源权重，仅提供 API。** **对 11 月更新的更正：** 上一代旗舰 **Qwen3.8-Max**（2026 年 8 月）*确实*以自定义许可证发布了开放权重，因此开放的 Qwen 层级是 3.8，而不是 3.6。Moonshot 于 11 月 4 日前后发布了 **Kimi K3.1 Pro** 的开放权重。*（官方新闻稿；开放权重细节为 inferred）*
+  [Alibaba Cloud](https://alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max)，
+  [Alibaba Group](https://home.alibabagroup.com/document-2021044032125272064)，
+  [RITS NYU Shanghai](https://rits.shanghai.nyu.edu/ai/qwen3-8-2-4t-a95b-alibaba-open-weights-its-max-tier-flagship/)，
+  [Yotta Labs](https://www.yottalabs.ai/post/kimi-k3-1-pro-specs-price-open-weights-benchmarks)
+- **基准测试依然分散。** 未发现新的官方 BFCL 版本。llm-stats 的工具调用综合榜（11 月 23 日）显示 Mythos 5.2、GPT-6.2 Astra 和 Gemini 4 Neon 彼此相差不到 1.5 分，而 BenchLM（11 月 27 日）则将 Qwen3.7 Plus 排在第一。τ³ 银行知识领域的最佳分数仍约为 55%。*（inferred）*
+  [llm-stats](https://llm-stats.com/leaderboards/best-ai-for-tool-calling)，
+  [BenchLM](https://benchlm.ai/best/tool-use)，
+  [Developers Digest](https://www.developersdigest.tech/benchmarks/tau-bench)
+
+**净效应：** 调用格式在持续收敛，但厂商保存状态的方式没有。message threads 和持久化推理都属于服务端状态，多提供商网关无法直接透传，因此"API 表面本身走向标准化"仍悬而未决。语义失败、错误察觉和链式累积依然没有解决。
 
 ---
 
@@ -132,7 +175,7 @@ flowchart TD
 图表展示了核心动态：**朴素的"把所有工具都放进提示"式选择在超过大约 50 个工具后崩溃**，而两种缓解策略能使其在大规模下依然可行。按复杂程度排列，缓解措施如下：
 
 - **工具检索（针对工具的 RAG）。** 不要把所有工具都放进上下文——针对当前查询*检索*出最相关的少数几个（使用与 §07 相同的向量检索机制），只把它们暴露给模型。这是最有效的单一缓解措施，如今已是大型工具集的标准做法。它把多工具问题转化为一个检索问题，而后者被理解得更透彻。*2026 年 11 月：* 工具检索现已成为厂商原生的 API 功能。Anthropic 的工具搜索工具已是 `stable`，每个请求可处理多达 10,000 个延迟加载的工具；OpenAI 的 Responses API 则在 GPT-5.4 及以后版本上提供 `tool_search`。对于常见场景，团队不再需要自建工具检索*（official / inferred）*。
-- **命名空间与分层选择。** 将工具组织成分组/命名空间，让模型先选择一个命名空间，再在其中选择工具——这是一个两阶段漏斗，在每个阶段都缩小了区分难度。MCP 的服务器结构天然支持这一点（每个服务器就是一个命名空间）。
+- **命名空间与分层选择。** 将工具组织成分组/命名空间，让模型先选择一个命名空间，再在其中选择工具——这是一个两阶段漏斗，在每个阶段都缩小了区分难度。MCP 的服务器结构天然支持这一点（每个服务器就是一个命名空间）。*2026 年 12 月：* OpenAI 文档中的 Responses API 工具搜索会把延迟加载的工具按命名空间分组，这使这种两阶段漏斗也成了厂商原生功能*（官方文档）*。
 - **工具集精选。** 最可靠的系统干脆*不*向单个智能体暴露数百个工具。它们给每个智能体一个小而精、彼此区分明确的工具集，并采用多智能体分解（§06），使每个智能体的选择问题保持在小规模。"每个智能体更少、范围更明确的工具"是最稳健的答案，它更多是一种设计纪律，而非一项技术。
 
 与 CodeAct（§02）的关联在这里很重要：如果智能体通过*编写调用工具的代码*来行动，而不是一次选择一个工具，多工具问题就会缓和——智能体以编程方式组合和串联工具，把工具当作库 API 而非待选菜单来使用，并且可以通过代码发现合适的函数，而不必把所有函数签名都塞进上下文。这是 CodeAct 模式在重度依赖工具的智能体中日益流行的真实原因。
@@ -191,10 +234,10 @@ Anthropic、OpenAI 和各框架厂商在 2025–2026 年间都发布了工具设
 
 工具使用的可靠性由一系列基准测试来衡量，理解它们能捕捉什么（以及不能捕捉什么）对于解读厂商宣传至关重要：
 
-- **Berkeley Function Calling Leaderboard（BFCL）。** 被引用最多的函数调用基准测试。其 v3 版本超越了单次调用的参数匹配，转向跨现实 API 套件（文件系统、旅行、交易、车辆控制）的**多轮、多步**场景，并依据最终的*系统状态*而非参数精确匹配来判定成功——这是一个现实得多的标准。顶尖模型在 BFCL v3 上集中在 70 分段中高位（GLM 4.5、Qwen3 和前沿模型轮流领先）。截至 2026 年 9 月下旬，聚合网站仍显示榜首为约 76.7% 的 GLM 4.5 和约 76.6% 的 Claude Opus 4.7*（inferred）*。即便对最好的模型而言，多轮工具使用也是*良好但尚未解决*的。较新的 BFCL v4 增加了智能体类别，但第三方的 v4 榜单彼此不一致，因此对任何单一的 v4"榜首"说法都要谨慎对待。
+- **Berkeley Function Calling Leaderboard（BFCL）。** 被引用最多的函数调用基准测试。其 v3 版本超越了单次调用的参数匹配，转向跨现实 API 套件（文件系统、旅行、交易、车辆控制）的**多轮、多步**场景，并依据最终的*系统状态*而非参数精确匹配来判定成功——这是一个现实得多的标准。顶尖模型在 BFCL v3 上集中在 70 分段中高位（GLM 4.5、Qwen3 和前沿模型轮流领先）。截至 2026 年 9 月下旬，聚合网站仍显示榜首为约 76.7% 的 GLM 4.5 和约 76.6% 的 Claude Opus 4.7*（inferred）*。即便对最好的模型而言，多轮工具使用也是*良好但尚未解决*的。较新的 BFCL v4 增加了智能体类别，但第三方的 v4 榜单彼此不一致，因此对任何单一的 v4"榜首"说法都要谨慎对待。截至 2026 年 12 月初，仍未发布新的官方 BFCL 版本，聚合网站对 Claude 5.x / GPT-6.2 / Gemini 4 这一代模型的排名仍不一致*（inferred）*。
 - **τ-bench（tau-bench）。** 在零售和航空两个领域测试**工具-智能体-用户交互**，智能体必须在与模拟用户交互的同时使用工具*并*遵守领域策略。由于它把工具使用与策略遵循和多轮对话混合在一起，它是一个比纯函数调用更难、更具智能体性质的标准。
 - **τ²-bench（tau2-bench）。** 一个增加了电信等领域的演进版本；在狭窄领域上的头条数字可能非常高（90% 以上），这会*夸大*人们感知到的能力——提醒我们不要把任何单一基准测试数字解读为"工具使用已解决"。
-- **τ³-bench 与 τ-bench 2.0（2026）。** 同一个代码仓库此后又演进了两次。τ³-bench（v1.0，于 2026 年 7 月 15 日修补为 v1.0.1）新增了以检索为主的 `banking_knowledge` 领域和全双工语音。τ-bench 2.0 增加了六种语言、每种语言的语音模式，以及一个 `intake` 实体采集领域。Sierra 声明 2.0 的分数与 1.x 排行榜不可比*（official）*。第三方追踪者报告，即使文本类 τ² 领域已超过 85%，前沿模型在 τ³ 银行知识领域上仍低于约 56%*（inferred）*。这一差距正是本节所预测的"检索加策略"的困难情形。
+- **τ³-bench 与 τ-bench 2.0（2026）。** 同一个代码仓库此后又演进了两次。τ³-bench（v1.0，于 2026 年 7 月 15 日修补为 v1.0.1）新增了以检索为主的 `banking_knowledge` 领域和全双工语音。τ-bench 2.0 增加了六种语言、每种语言的语音模式，以及一个 `intake` 实体采集领域。Sierra 声明 2.0 的分数与 1.x 排行榜不可比*（official）*。第三方追踪者报告，即使文本类 τ² 领域已超过 85%，前沿模型在 τ³ 银行知识领域上仍低于约 56%*（inferred）*。目前找到的最新提交快照（2026 年 10 月 15 日）中，τ³ 银行知识领域的最高分仍约为 55.2%，而 τ² 总榜最高分为 87.9%*（inferred）*。这一差距正是本节所预测的"检索加策略"的困难情形。
 
 τ-bench 的结果揭示了一个关键的细微差别——可靠性是*依任务而定*的，而不是一个单一数字。下图使用的是 2025 年至 2026 年初这一代模型的 τ-bench 1.x 零售/航空历史数据。Claude 5.x / GPT-6 / Gemini 4 这一代主要报告 τ-bench 2.0 及其他智能体测试套件的成绩，这些数字无法放到同一坐标轴上，但这里重要的是零售与航空之间的*模式*：
 
@@ -212,10 +255,10 @@ Anthropic、OpenAI 和各框架厂商在 2025–2026 年间都发布了工具设
 
 | 参与者 | 类别 | 成熟度 | 在本层中的角色 | 值得关注（置信度） | 差异化优势 | 竞争对手 |
 |---|---|---|---|---|---|---|
-| **Anthropic (Claude)** | 模型厂商 | shipped-reliable | 原生工具调用；工具搜索、程序化工具调用、严格工具使用均已 GA | Fable 5.1 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5 产品线，2026 年 11 月（official） | 可靠的多轮工具使用；MCP 与 Agent Skills 的发起者 | OpenAI, Google |
-| **OpenAI** | 模型厂商 | shipped-reliable | 函数调用 + 严格 Structured Outputs；程序化工具调用 + tool_search（Responses API） | GPT-6 Astra / Sol / Luna（2026 年 9 月）；Open Responses 捐赠给 AAIF（inferred） | 基于约束解码的 JSON 保证；Responses API 成为事实上的智能体 API 形态 | Anthropic, Google |
-| **Google (Gemini)** | 模型厂商 | shipped-reliable | 函数调用 + Vertex 工具 | Gemini 4 Argon 于 2026 年 10 月 13 日 GA；Carbon 受限访问（inferred） | 深厚的 Google/Vertex 工具生态；聚焦长周期工作流 | OpenAI, Anthropic |
-| **开放模型（Qwen、GLM、DeepSeek、Kimi、Llama）** | 模型厂商 | shipped-reliable | 具有竞争力的 BFCL 分数 | GLM 4.5 仍居 BFCL v3 榜首（约 76.7%，2026 年 9 月）；DeepSeek V4、Kimi K3.1（inferred） | 可自托管的开放权重工具使用（注：Qwen3.7-Max 旗舰版为闭源权重） | 前沿厂商 |
+| **Anthropic (Claude)** | 模型厂商 | shipped-reliable | 原生工具调用；工具搜索、程序化工具调用、严格工具使用均已 GA；message threads 与内联工具处于 beta | Fable 5.2（2026 年 11 月 9 日）/ Opus 5.5 / Sonnet 5.5 / Haiku 5.5 产品线（official） | 可靠的多轮工具使用；MCP 与 Agent Skills 的发起者 | OpenAI, Google |
+| **OpenAI** | 模型厂商 | shipped-reliable | 函数调用 + 严格 Structured Outputs；程序化工具调用 + 按命名空间分组的 tool_search；异步工具调用（Responses API） | GPT-6.2 Astra / Sol（2026 年 11 月 17 日，official）；Open Responses 捐赠给 AAIF（inferred） | 基于约束解码的 JSON 保证；Responses API 成为事实上的智能体 API 形态 | Anthropic, Google |
+| **Google (Gemini)** | 模型厂商 | shipped-reliable | 函数调用 + Vertex 工具 | 面向长时间运行智能体的 Gemini 4 Neon（2026 年 11 月 18 日，official）；Argon 于 10 月 13 日 GA；Carbon 于 11 月 10 日登陆付费 API（inferred） | 深厚的 Google/Vertex 工具生态；单个智能体任务成本低 | OpenAI, Anthropic |
+| **开放模型（Qwen、GLM、DeepSeek、Kimi、Llama）** | 模型厂商 | shipped-reliable | 具有竞争力的 BFCL 分数 | GLM 4.5 仍居 BFCL v3 榜首（约 76.7%，2026 年 9 月）；DeepSeek V4.1、Kimi K3.1 Pro 权重（2026 年 11 月）、Qwen3.8-Max 权重（2026 年 8 月）（inferred） | 可自托管的开放权重工具使用（注：Qwen3.7-Max 和 Qwen4-Max 旗舰版为闭源权重） | 前沿厂商 |
 | **Instructor** | 结构化输出库 | shipped-reliable | 校验 + 重试的结构化输出 | 广泛使用的开源项目（official） | Python 风格的结构化抽取 | Pydantic AI, Outlines |
 | **Outlines** | 约束解码 | shipped-reliable | 语法约束生成 | 开源约束解码（official） | 通过解码保证结构有效 | XGrammar, llguidance |
 | **Pydantic AI** | 框架 + 校验 | shipped-reliable | 类型安全的工具调用 + 自我纠错 | Pydantic 团队（official） | 校验优先的智能体框架 | Instructor, LangChain |
@@ -325,12 +368,12 @@ Anthropic、OpenAI 和各框架厂商在 2025–2026 年间都发布了工具设
 
 ## 路线图与展望（标注置信度）
 
-- **函数调用仍是商品化的模型功能** *（official；高置信度）。* 每个模型都提供它；它将在多轮和多步基准测试上持续改进。这里不会有标准之争。——*2026 年 11 月：已确认；厂商发布博文已完全不再以函数调用分数作为头条。*
+- **函数调用仍是商品化的模型功能** *（official；高置信度）。* 每个模型都提供它；它将在多轮和多步基准测试上持续改进。这里不会有标准之争。——*2026 年 11 月：已确认；厂商发布博文已完全不再以函数调用分数作为头条。*——*2026 年 12 月：再次确认；Fable 5.2、GPT-6.2 和 Gemini 4 Neon 的发布都以长时间运行的智能体工作和单任务成本为重点。*
 - **约束解码走向普及** *（inferred；高置信度）。* 结构性输出保证（严格 schema 模式）将在几乎所有端点上可用，从而把格式错误输出作为一类失败彻底消除。——*2026 年 11 月：在前沿厂商处已基本确认；Anthropic 的结构化输出与严格工具使用已 GA，与 OpenAI 的严格模式并列。Schema 功能上的限制（递归、数值约束）依然存在。*
 - **多工具问题通过检索 + CodeAct 解决** *（inferred；中高置信度）。* 工具检索与编写代码的智能体共同使大型工具集变得可控；"把所有工具塞进提示"的做法逐渐淡出。——*2026 年 11 月：已确认并产品化；工具搜索和程序化工具调用在 Anthropic 和 OpenAI 处均为厂商原生功能。*
 - **工具/集成平台围绕 MCP + 认证整合** *（inferred；中等置信度）。* 随着现成、已认证工具的供给成为真正的瓶颈，Composio/Arcade/Pipedream 式平台将会增长——并与身份层（§13）融合。——*2026 年 11 月：尚无定论；本季度未核实到重大整合。*
 - **错误恢复获得框架级支持** *（speculative（推测）；中等置信度）。* 稳健的重试/修复/验证模式将从手工实现走向框架默认能力，就像持久化在编排领域所经历的那样。——*2026 年 11 月：部分实现；MCP 的 MRTR（`input_required`）和 tasks 扩展标准化了暂停/恢复，但语义失败检测仍需手工实现。*
-- **（2026 年 11 月新增）API 表面本身走向标准化** *（inferred；中等置信度）。* 随着 Open Responses 归入 AAIF、MCP 实现无状态，预计多提供商网关将收敛到单一的工具调用条目 schema。值得关注 Anthropic 和 Google 是否会原生实现 Open Responses；截至 11 月，相关报道相互矛盾。
+- **（2026 年 11 月新增）API 表面本身走向标准化** *（inferred；中等置信度）。* 随着 Open Responses 归入 AAIF、MCP 实现无状态，预计多提供商网关将收敛到单一的工具调用条目 schema。值得关注 Anthropic 和 Google 是否会原生实现 Open Responses；截至 11 月，相关报道相互矛盾。——*2026 年 12 月：尚未实现。条目格式在持续收敛，但服务端状态进一步分化（Anthropic 的 message threads、OpenAI 带 `prefix_mismatch` 处理的持久化推理），而这类状态无法在提供商之间迁移。*
 - **（2026 年 11 月新增）工具使用评估转向多语言、语音和知识密集型场景** *（官方趋势；中高置信度）。* τ-bench 2.0 和 τ³ 银行知识领域表明，下一个可靠性差距在于检索加策略加语音，而不是单次调用准确率。
 
 ---
@@ -342,7 +385,7 @@ Anthropic、OpenAI 和各框架厂商在 2025–2026 年间都发布了工具设
 已经出现的模式包括：
 
 - **轮询。** 工具立即返回一个作业句柄；智能体轮询一个状态查询工具，直到作业完成。简单，但浪费模型回合，并迫使智能体自己管理等待过程。
-- **异步回调 / webhook。** 工具立即返回，作业完成时由运行时通知智能体（恢复其运行）——这需要 §02 中那种持久化、可中断的编排（图在回调时暂停并恢复）。这正是检查点状态直接发挥价值的地方：长时间运行的工具只是运行必须能够在暂停中存活的又一个理由。*2026 年 11 月：* MCP 2026-07-28 规范把长时间运行的 **tasks** 移入了一个正式扩展（`tasks/get`、`tasks/update`）。它还新增了 MRTR，允许工具在调用中途暂停，并在需要用户确认或缺少参数时返回 `input_required`。两者都把此前各自定制的模式标准化了*（official）*。
+- **异步回调 / webhook。** 工具立即返回，作业完成时由运行时通知智能体（恢复其运行）——这需要 §02 中那种持久化、可中断的编排（图在回调时暂停并恢复）。这正是检查点状态直接发挥价值的地方：长时间运行的工具只是运行必须能够在暂停中存活的又一个理由。*2026 年 11 月：* MCP 2026-07-28 规范把长时间运行的 **tasks** 移入了一个正式扩展（`tasks/get`、`tasks/update`）。它还新增了 MRTR，允许工具在调用中途暂停，并在需要用户确认或缺少参数时返回 `input_required`。两者都把此前各自定制的模式标准化了*（official）*。*2026 年 12 月：* 模型厂商如今也从自己这一侧应对同一问题。OpenAI 为 GPT-6 记录了*异步工具调用*：在一个慢工具运行期间，模型继续推理或调用其他工具。Anthropic 的 message threads（beta，11 月 2 日）把长循环的历史保存在服务端，因此每次恢复只需发送新的一轮*（官方文档；部分细节为 inferred）*。
 - **发出即不管，事后对账。** 对于智能体并不立即需要其结果的工具，派发出去后继续前进，稍后再对结果进行对账。
 
 与持久化编排的关联是关键洞见：**长时间运行的工具与人在回路暂停是同一个问题**——两者都要求智能体运行能够低成本地挂起，并在外部事件发生时恢复，而只有具备检查点的运行时才能干净地提供这一点。不具备持久化执行的框架会迫使人们写出别扭的轮询循环；具备这一能力的框架（LangGraph、MS Agent Framework）则把长时间运行的工具作为其中断/恢复机制的自然延伸来处理。随着智能体承担更长、后果更重大的现实任务，异步工具处理正从边缘情况变为核心需求。
@@ -378,8 +421,9 @@ Anthropic、OpenAI 和各框架厂商在 2025–2026 年间都发布了工具设
 - **误差累积是本层的量化核心。** 单步 95% 的可靠性到约 15 步时就只剩抛硬币的水平；前沿在于*更短的链条和链中验证*，而不是小幅提升单次调用准确率。并行调用和 CodeAct 组合能同时减少往返次数和误差面。
 - **长时间运行与异步工具与人在回路暂停是同一个问题**——两者都需要持久化、可恢复的运行时——而且你无法提升你看不见的工具可靠性，因此按工具、按参数以及故障恢复层面的可观测性（§11）是把这个在其他方面已经成熟的层运营好的最高杠杆投资。
 - **2026 年 11 月：** 工具搜索、程序化（基于代码的）工具调用以及基于约束解码的结构化输出，如今都已是 GA 的厂商原生功能。MCP 实现了无状态化（2026-07-28），Open Responses 和 Agent Skills 也与 MCP 一同归入 AAIF。边缘问题（语义失败、错误察觉、链式累积）仍是悬而未决的问题。
+- **2026 年 12 月：** 一轮小版本发布（Fable 5.2、GPT-6.2、Gemini 4 Neon、Qwen4-Max）在长时间运行的智能体工作和单任务成本上展开竞争。新的 API 功能（message threads、内联工具、异步工具调用）把长循环的状态处理纳入了厂商 API。工具使用排行榜依然分散。
 
-*目标篇幅：6,500 词。本节：约 8,300 词（通过 `wc` 核实，含 2026 年 11 月更新）。*
+*目标篇幅：6,500 词。本节：约 9,400 词（通过 `wc` 核实，含 2026 年 11 月和 12 月更新）。*
 
 ## 参考来源（2026 年 11 月更新）
 
@@ -400,3 +444,26 @@ Anthropic、OpenAI 和各框架厂商在 2025–2026 年间都发布了工具设
 - https://pricepertoken.com/leaderboards/benchmark/bfcl-v3
 - https://benchlm.ai/benchmarks/bfcl-v4
 - https://techcrunch.com/2026/09/30/google-releases-gemini-4-argon-called-its-most-powerful-model-yet/
+
+## 参考来源（2026 年 12 月更新）
+
+- https://platform.claude.com/docs/en/release-notes/overview
+- https://claude.com/resources/articles/message-threads
+- https://www.anthropic.com/claude/fable
+- https://www.macrumors.com/2026/11/09/anthropic-launches-claude-fable-5-2/
+- https://thenewstack.io/anthropic-fable-coding-upgrade/
+- https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra
+- https://developers.openai.com/api/docs/guides/tools
+- https://developers.openai.com/api/docs/guides/deployment-checklist
+- https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531
+- https://cyberscoop.com/openai-gpt-6-cyber-security-model/
+- https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
+- https://www.vktr.com/ai-platforms/meet-gemini-4-neon-googles-middle-child-built-for-long-running-agents/
+- https://www.scriptbyai.com/google-ai-timeline-biggest-moments/
+- https://alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max
+- https://home.alibabagroup.com/document-2021044032125272064
+- https://rits.shanghai.nyu.edu/ai/qwen3-8-2-4t-a95b-alibaba-open-weights-its-max-tier-flagship/
+- https://www.yottalabs.ai/post/kimi-k3-1-pro-specs-price-open-weights-benchmarks
+- https://llm-stats.com/leaderboards/best-ai-for-tool-calling
+- https://benchlm.ai/best/tool-use
+- https://www.developersdigest.tech/benchmarks/tau-bench

@@ -1,8 +1,8 @@
 # 05 — Planning and Reasoning
 
 *How agents think before they act. ReAct, search-based planning, reflection, and the
-long-horizon decomposition problem. Target: 7,000 words. Current as of November 2026
-(snapshot of July 22, 2026, updated November 4, 2026).*
+long-horizon decomposition problem. Target: 7,000 words. Current as of early December 2026
+(builds on the snapshot of July 22, 2026; updated November 4 and December 3, 2026).*
 
 ---
 
@@ -18,7 +18,7 @@ then reasoning modes across Anthropic, Google, DeepSeek, xAI, and others) are tr
 to produce long internal chains of thought before answering, so a great deal of
 planning now happens in the model's own "thinking" rather than in external scaffolding.
 By late 2026 the shift is complete enough that several flagships (Claude Opus 5.5 and
-Fable 5.1, for example) *cannot* have thinking switched off. You only choose how hard
+Fable 5.x, for example) *cannot* have thinking switched off. You only choose how hard
 they think.
 
 This shift is why the layer's maturity is genuinely ambiguous — it scores **5.0/10
@@ -29,6 +29,89 @@ with dozens or hundreds of interdependent steps — remains a hard bottleneck. T
 is simultaneously a triumph (reasoning benchmarks falling one after another) and a
 frustration (agents still lose the plot on genuinely long tasks). Understanding *which*
 part improved and which didn't is the key to this section.
+
+---
+
+## What changed since November 2026 (December 2026 update)
+
+November brought a point-release round at every closed lab: Claude Fable 5.2, GPT-6.2
+Astra/Sol, Gemini 4 Neon and Qwen4-Max. Each was sold on reasoning *efficiency* (fewer
+tokens, faster output or lower cost per task at a given effort level), not on a new
+reasoning mode. The best-sourced new evidence about long horizons came from METR's
+quarterly update rather than from vendor launches. ARC Prize also confirmed the
+harness gap on ARC-AGI-3 that the November update reported second-hand.
+
+- **Nov 9, 2026: Claude Fable 5.2 and Mythos 5.2.** Anthropic claims gains in coding,
+  reasoning and vision. Fable 5.2 is up to 30% faster than 5.1 and 20% cheaper.
+  Anthropic says a team of 1,000 Fable 5.2 agents formalized the proof of Fermat's
+  Last Theorem in Lean in 30 hours *(official claim; not independently verified)*.
+  Trackers report about 74% on full HLE at max effort and 93.8% on ARC-AGI-2 at
+  `xhigh` *(inferred)*.
+  [Claude Fable](https://www.anthropic.com/claude/fable),
+  [Tech Startups](https://techstartups.com/2026/11/10/anthropic-launches-claude-fable-5-2-and-mythos-5-2-its-most-advanced-ai-models-for-coding-science-and-cybersecurity/),
+  [Layer3 Labs](https://www.layer3labs.io/guides/claude-fable-5-2-benchmarks)
+- **Nov 17, 2026: GPT-6.2 Astra and Sol.** The release adds cheaper API pricing and
+  tighter cyber safeguards *(official listing)*. Astra is reported to be OpenAI's first
+  externally released model rated High for AI self-improvement *(inferred)*.
+  **GPT-6 Cyber** (Nov 5) is rated Critical for cybersecurity and limited to approved
+  Daybreak Red customers *(official via secondary)*.
+  [OpenAI Developer Community](https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531),
+  [GCN](https://gcn.com/openai-gpt-6-2-astra-sol/23366/),
+  [eSecurity Planet](https://www.esecurityplanet.com/news/news-openai-gpt-6-cyber-security-benchmarks/)
+- **Nov 16 and Nov 18, 2026: Qwen4-Max and Gemini 4 Neon.**
+  - Alibaba says Qwen4-Max beats Qwen3.8-Max with 35% fewer tokens in High-effort mode
+    and about 60% lower average cost per task. It is closed-weight.
+  - Google says Neon at its `xhigh` thinking level ranks third on the Artificial
+    Analysis index, and costs 32% less per task than Gemini 4 Carbon at default
+    settings.
+
+  *(official claims)*
+  [Alibaba Cloud](https://alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max),
+  [Google: Introducing Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
+- **HLE splits into variants.** A cleaned 1,000-question **HLE-Diamond** subset was
+  released on Sep 22, 2026. On it, independent runs reportedly put Fable 5.2 at 80.2%,
+  GPT-6.2 Astra at 72.2% and Gemini 4 Neon at 71.3% *(inferred)*. HLE is now quoted in
+  three forms: full with tools, full without tools, and Diamond.
+  [AF.NET](https://af.net/realtime/claude-fable-5-2-reaches-80-2-on-hle-diamond-benchmark/)
+- **Nov 20, 2026: METR Q4 2026 capability update.**
+  - It covers 15 checkpoints, up to GPT-6 Astra and Claude Opus 5.5, and adds a harder
+    task suite (TH2).
+  - Coverage reports frontier 50% time horizons of up to about 27 hours on TH2's
+    verifiable portion, with a doubling time of about 3.6 months.
+  - METR calls its naive extrapolation (about 200 hours by mid-2027) not a forecast.
+
+  *(official post; figures via secondary coverage, inferred)*
+  [METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/),
+  [FourWeekMBA](https://fourweekmba.com/ai-metr-claude-gpt-6-task-horizons-double-every-3-6-months/)
+- **ARC-AGI-3 and ARC Prize 2026.** ARC Prize's own write-up confirms GPT-6 Astra at
+  **62.7%** on the Semi-Private set with the standard harness, against **99.9%** best
+  observed with OpenAI's provider-adapter harness. That upgrades the November figures
+  from inferred to official.
+  - Kaggle submissions closed Nov 2, and winners are due Dec 4.
+  - Top Kaggle entries also converged on shared harnesses, such as Tufa Labs' "Duck"
+    *(official for Milestone 1; leaderboard inferred)*.
+
+  [ARC Prize: GPT-6 Astra](https://arcprize.org/blog/astra),
+  [ARC Prize Milestone #1](https://arcprize.org/blog/arc-prize-2026-milestone-1),
+  [Kaggle](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3)
+- **Other labs.**
+  - **Corrections:** Meta's Muse Wonder (Oct 12) is now confirmed by Meta as a
+    two-model closed series, Muse Wonder and Muse Wonder Full *(official)*. Alibaba's
+    Qwen3.8-Max (Aug 2026) *did* ship open weights *(inferred)*.
+  - Kimi K3.1 Pro weights were published around Nov 4.
+  - Grok 5 is still unreleased, and Grok 4.7 (Sep 21) remains xAI's flagship.
+  - No new DeepSeek model appeared in November.
+
+  *(inferred)*
+  [Meta](https://research.meta.ai/blog/muse-wonder),
+  [Alibaba Group](https://home.alibabagroup.com/document-2021044032125272064),
+  [Yotta Labs](https://www.yottalabs.ai/post/kimi-k3-1-pro-specs-price-open-weights-benchmarks),
+  [Fello AI](https://felloai.com/all-we-know-so-far-about-grok-5/)
+
+**Net effect:** test-time compute is now competed on price per unit of reasoning, and
+benchmark bodies are formalizing harness disclosure. The long-horizon trend line is
+steep, but METR itself warns that measurement is lagging capability. No release
+claims to have solved goal drift or compounding error.
 
 ---
 
@@ -110,8 +193,9 @@ GPT-5.6.
 - **Open-weight reasoning, mid-2026:**
   - DeepSeek V4 folds the R-series into a single model with thinking and non-thinking
     modes, and the legacy `deepseek-reasoner` alias was retired on Jul 24.
-  - Alibaba's Qwen3.7-Max (May) is closed-weight, so open self-hosting stays on
-    Qwen3.6.
+  - Alibaba's Qwen3.7-Max (May) is closed-weight. *Corrected Dec 2026: the later
+    Qwen3.8-Max (announced Aug 3) did ship open weights under a custom license, so
+    open self-hosting had moved to Qwen3.8 rather than staying on Qwen3.6.*
   - Moonshot's Kimi K3.1 Pro reached the API on Oct 23, with open weights promised.
 
   xAI's Grok 5 had still not shipped as of the last reports found. *(inferred)*
@@ -153,26 +237,31 @@ The pattern is unmistakable and worth stating plainly:
   benchmarks; it kept the largest human-model gap longest. Even so it climbed from
   single digits to about 85% by mid-2026, and Gemini 4 Argon is reported at 91.3%,
   ARC Prize-verified (Oct 2026, *inferred*). That is well above average individual
-  human performance.
+  human performance. Trackers report Claude Fable 5.2 at 93.8% at `xhigh` effort
+  (Nov 2026, *inferred*).
 - **ARC-AGI-3** (launched Mar 25, 2026) is *interactive*: agents have to explore
   unfamiliar game-like environments, infer the rules and plan. At launch, frontier
   models scored below 1% while humans solved every environment. By July, Claude Opus 5
   was verified at about 30%. By October the standard-harness leader (GPT-6 Astra) was
-  around 63%, and vendors claim close to 100% on custom harnesses *(inferred)*. It
+  at 62.7%, and the same model reached 99.9% on OpenAI's own provider-adapter harness.
+  ARC Prize published both numbers *(official, confirmed Dec 2026)*. It
   went from launch to majority-solved in roughly seven months, the fastest climb on
   this list, and it is the closest of these benchmarks to *agentic planning*.
 - **Humanity's Last Exam (HLE)** (frontier-difficulty, cross-domain expert questions)
   was expected to resist 50% for years. A model reached about 50% within roughly a
   year of release. By September 2026, Claude Opus 5.5 scored 67.7% *with tools*
   (*official*), and independent no-tools runs put frontier models at about 55–61%
-  (*inferred*).
+  (*inferred*). By late November, trackers reported Claude Fable 5.2 at about 74% on
+  the full set at max effort. On the cleaned 1,000-question HLE-Diamond subset (Sep
+  2026) they reported Fable 5.2 at 80.2% and GPT-6.2 Astra at 72.2% (*inferred*).
 
 The caveats (all from §11) are essential: **these numbers are partly a measure of
 benchmark exhaustion, not just capability.** Benchmarks get contaminated (test data
 leaks into training), gamed (models optimized for the benchmark's style), and
 saturated (ceiling effects). In late 2026 they also became **harness-dependent**: the
-same model's ARC-AGI-3 score can range from about 60% to about 99% depending on the
-evaluation harness, and HLE is now quoted both with and without tools. A model scoring
+same model's ARC-AGI-3 score can range from 62.7% to 99.9% depending on the
+evaluation harness (GPT-6 Astra, ARC Prize-verified). HLE is now quoted with tools,
+without tools, and on the Diamond subset. A model scoring
 93% on GPQA is genuinely excellent at
 GPQA-style questions; whether that transfers to *your* reasoning task is exactly the
 question §11 says benchmarks can't answer. And critically, **none of these benchmarks
@@ -205,7 +294,10 @@ reframed the entire economics of reasoning:
   graded and often mandatory. Anthropic exposes five effort levels from `low` to
   `max` with adaptive (always-on) thinking on its flagships *(official)*. OpenAI's
   GPT-5.6 Sol added an "ultra" mode that delegates to sub-models *(inferred)*, which
-  blurs the line between test-time compute and multi-agent fan-out (§06).
+  blurs the line between test-time compute and multi-agent fan-out (§06). *Dec 2026:*
+  Google's Gemini 4 Neon exposes thinking levels up to `xhigh`. Launch claims now
+  compete on reasoning *efficiency*: Qwen4-Max claims 35% fewer tokens at High effort
+  than Qwen3.8-Max *(official claims)*.
 - **Reasoning became a cost/latency knob.** Hard problem, high stakes, latency-
   tolerant? Turn thinking up. Simple problem, latency-sensitive? Turn it down. Agent
   designers now budget "thinking" as a resource, spending it where the reasoning is
@@ -427,7 +519,11 @@ informal metric that gained currency is the **"task horizon"** — the length of
 time or steps) an agent can complete reliably — and the observation that this horizon
 has been *growing* (roughly, the reliably-completable task length has been increasing
 year over year) is one of the more meaningful measures of real agent progress, more so
-than any single reasoning benchmark.
+than any single reasoning benchmark. *Dec 2026:* METR's Q4 2026 update (Nov 20)
+reports a frontier doubling time of about 3.6 months. It puts GPT-6 Astra and Claude
+Opus 5.5 at horizons of up to about 27 hours on the verifiable part of its harder TH2
+suite. Coverage also says models still lag humans on open-ended tasks that need
+research judgment *(official post; figures inferred from coverage)*.
 
 ---
 
@@ -441,21 +537,21 @@ external planning scaffolding, verification, and reasoning-specific tooling.
 
 | Player | Type | Maturity | Contribution to the layer | Notable (confidence) | Differentiator | Competitors |
 |---|---|---|---|---|---|---|
-| **OpenAI** | Frontier lab | shipped-reliable | Popularized test-time-compute reasoning (o-series → GPT-6) | GPT-6 Astra (Sep 3, 2026): GPQA 96%, ARC-AGI-3 ~63% standard harness (inferred) | Deep RL-over-reasoning; strong math/science; "ultra" sub-model fan-out | Anthropic, Google, DeepSeek |
-| **Anthropic** | Frontier lab | shipped-reliable | Adaptive always-on thinking with effort levels; strong agentic reasoning | Fable 5.1 (Sep 1) / Opus 5.5 (Sep 22): HLE 67.7% w/ tools (official) | Reasoning that transfers to long agentic tasks | OpenAI, Google |
-| **Google DeepMind** | Frontier lab | shipped-reliable | Gemini 4 reasoning; AlphaProof/AlphaGeometry lineage | Gemini 4 Argon GA Oct 13; ARC-AGI-2 91.3% (inferred) | Search+LLM heritage; long-horizon workflow focus | OpenAI, Anthropic |
-| **DeepSeek** | Frontier lab | shipped-reliable | Open reasoning models (R-series folded into V4) | DeepSeek V4 Pro/Flash, thinking + non-thinking modes (inferred) | Open reasoning models at low cost | Qwen, frontier labs |
-| **xAI** | Frontier lab | shipped-reliable | Grok reasoning; HLE breakthrough claims | Early ~50% HLE claim now surpassed; Grok 5 unreleased as of last reports (inferred) | Self-play + reasoning-chain verification | OpenAI, Google |
-| **Qwen (Alibaba)** | Frontier lab | shipped-reliable | Strong open reasoning models; flagship now closed | Qwen3.7-Max closed-weight (May 2026); Qwen3.6 open (inferred) | Open-weight mid tier + closed agentic flagship | DeepSeek, Moonshot |
-| **Meta (Llama / Muse)** | Frontier lab | shipped-reliable | Open models w/ reasoning; first closed frontier model | Muse Wonder, closed weights (Oct 12, 2026) (inferred) | Ecosystem scale; now split open/closed | Qwen, DeepSeek, frontier labs |
-| **Moonshot AI (Kimi)** | Frontier lab | shipped-reliable | Open-weight agentic reasoning models | Kimi K3.1 Pro API Oct 23, 2026; open weights promised (inferred) | Long-horizon agentic open models | DeepSeek, Qwen |
+| **OpenAI** | Frontier lab | shipped-reliable | Popularized test-time-compute reasoning (o-series → GPT-6) | GPT-6.2 Astra / Sol (Nov 17, 2026); GPT-6 Astra ARC-AGI-3 62.7% standard harness (ARC Prize-verified) (official) | Deep RL-over-reasoning; strong math/science; "ultra" sub-model fan-out | Anthropic, Google, DeepSeek |
+| **Anthropic** | Frontier lab | shipped-reliable | Adaptive always-on thinking with effort levels; strong agentic reasoning | Fable 5.2 (Nov 9, 2026, official); Opus 5.5 HLE 67.7% w/ tools (official); Fable 5.2 ~74% HLE at max effort (inferred) | Reasoning that transfers to long agentic tasks | OpenAI, Google |
+| **Google DeepMind** | Frontier lab | shipped-reliable | Gemini 4 reasoning; AlphaProof/AlphaGeometry lineage | Gemini 4 Neon (Nov 18) and Argon (GA Oct 13) (official); ARC-AGI-2 91.3% (inferred) | Search+LLM heritage; long-horizon workflow focus | OpenAI, Anthropic |
+| **DeepSeek** | Frontier lab | shipped-reliable | Open reasoning models (R-series folded into V4) | DeepSeek V4 Pro/Flash, V4.1-Flash (Sep 2026); no November release (inferred) | Open reasoning models at low cost | Qwen, frontier labs |
+| **xAI** | Frontier lab | shipped-reliable | Grok reasoning; HLE breakthrough claims | Grok 4.7 (Sep 21, 2026) flagship; Grok 5 still unreleased as of early Dec 2026 (inferred) | Self-play + reasoning-chain verification | OpenAI, Google |
+| **Qwen (Alibaba)** | Frontier lab | shipped-reliable | Strong open reasoning models; flagship alternates open/closed | Qwen4-Max closed-weight (Nov 16, 2026, official); Qwen3.8-Max open weights (Aug 2026, inferred) | Open-weight Qwen3.8 tier + closed agentic flagship | DeepSeek, Moonshot |
+| **Meta (Llama / Muse)** | Frontier lab | shipped-reliable | Open models w/ reasoning; first closed frontier model | Muse Wonder and Muse Wonder Full, closed weights (Oct 12, 2026) (official) | Ecosystem scale; now split open/closed | Qwen, DeepSeek, frontier labs |
+| **Moonshot AI (Kimi)** | Frontier lab | shipped-reliable | Open-weight agentic reasoning models | Kimi K3.1 Pro API Oct 23; open weights published ~Nov 4, 2026, custom license (inferred) | Long-horizon agentic open models | DeepSeek, Qwen |
 | **DSPy (Stanford)** | Research/framework | demoed→reliable | Compile/optimize reasoning programs | OSS optimization (official) | Optimizes reasoning pipelines vs. hand-tuning | LangChain, manual |
 | **Tree-of-Thought / ToT research** | Research | research-only | Search-based reasoning structures | Academic (official) | Explicit reasoning search | internalized in models |
 | **Reflexion / self-refine research** | Research | research→applied | Reflection/self-correction methods | Academic → productized (official) | Learning-from-failure patterns | critic-model approaches |
 | **Process reward models (PRMs)** | Research/labs | research→applied | Reward reasoning *steps* not just answers | Used in RL training (inferred) | Step-level verification for reasoning | outcome reward models |
 | **Formal-math systems (AlphaProof-like)** | Research labs | demoed-brittle | Verified reasoning w/ formal checkers | Olympiad-level math (official) | External verifier makes reasoning checkable | general reasoning |
 | **Cognition / coding-reasoning startups** | Startup | shipped-reliable | Applied long-horizon planning in coding | Devin planning (inferred) | Domain-specific long-horizon planning | Claude Code, Cursor |
-| **Reasoning-eval startups (e.g., Epoch, ARC Prize)** | Research/eval | shipped-reliable | Build the hard benchmarks | ARC-AGI-3 (Mar 2026), FrontierMath (official) | Define the frontier via benchmarks | internal evals |
+| **Reasoning-eval orgs (e.g., Epoch, ARC Prize, METR)** | Research/eval | shipped-reliable | Build the hard benchmarks | ARC-AGI-3 (Mar 2026), FrontierMath, METR Q4 2026 time-horizon update (official) | Define the frontier via benchmarks | internal evals |
 
 That is fifteen entries spanning labs, research programs, and applied startups (Moonshot
 added in the November 2026 update). The
@@ -742,12 +838,17 @@ coherence* that is the bottleneck.
   frontier. — *Nov 2026: confirmed and accelerating. HLE passed 60% with tools
   (67.7%, Opus 5.5); ARC-AGI-3 launched (Mar) and was majority-solved on the standard
   harness by October. The next problem is harness-dependence, not saturation alone.*
+  — *Dec 2026: HLE is now quoted in three variants (full with tools, full without
+  tools, Diamond), with best reported scores of about 74% full and 80% Diamond (Fable
+  5.2, inferred). ARC Prize 2026 winners are due Dec 4.*
 - **Test-time compute remains a core axis** *(official; high confidence).* Reasoning
   effort as a tunable resource is permanent; research pushes on making it more
   *efficient* (same accuracy, fewer thinking tokens). — *Nov 2026: confirmed. Effort
   levels (low to max) and always-on adaptive thinking are now standard on flagships,
   and efficiency is a launch talking point (Opus 5.5 is about 40% cheaper than Opus 5
-  at default settings).*
+  at default settings).* — *Dec 2026: efficiency became the headline. Fable 5.2 is 20%
+  cheaper and 30% faster, Qwen4-Max uses 35% fewer tokens at High effort, and Gemini 4
+  Neon is sold on cost per agent task.*
 - **Long-horizon reliability improves gradually, not suddenly** *(inferred; medium
   confidence).* The reliably-completable task horizon keeps growing, driven by better
   models plus better scaffolding (hierarchical planning, verification, memory), but no
@@ -755,12 +856,18 @@ coherence* that is the bottleneck.
   defining bottleneck through 2026–2027. — *Nov 2026: holding. Vendors now describe
   multi-hour autonomous runs and lead launches with long-horizon agentic suites
   (Terminal-Bench 4.0, OSWorld 2.x), but no release claims to have solved goal drift
-  or compounding error.*
+  or compounding error.* — *Dec 2026: still holding, though the measured trend is steep.
+  METR's Q4 update reports horizons doubling every ~3.6 months, with frontier models at
+  up to ~27 hours on its harder TH2 suite (inferred figures). METR also notes that
+  open-ended, judgment-heavy tasks lag well behind.*
 - **Verification-centric reasoning grows** *(inferred; medium-high confidence).* Process
   reward models, verifiers, and "reflect on real feedback" patterns spread, because the
   cheap-verifier thesis is increasingly understood as the key to reliable reasoning.
   — *Nov 2026: partly confirmed. Vendors market models that write their own tests to
-  verify their work (Fable product page). Public detail on PRM use stays thin.*
+  verify their work (Fable product page). Public detail on PRM use stays thin.* — *Dec
+  2026: Anthropic's claim that 1,000 Fable 5.2 agents formalized Fermat's Last Theorem
+  in Lean in 30 hours (unverified) is the clearest case yet of long-horizon work made
+  tractable by a formal verifier.*
 - **Planning stays model-dominated** *(inferred; high confidence).* No large independent
   planning-company market emerges; value stays in optimization frameworks, verification,
   and applied vertical planning (coding). — *Nov 2026: confirmed; no standalone
@@ -768,15 +875,21 @@ coherence* that is the bottleneck.
 - **(New, Nov 2026) Interactive reasoning benchmarks replace static ones** *(inferred;
   medium-high confidence).* ARC-AGI-3's rapid climb suggests the next round of hard
   benchmarks will be interactive and agentic, with standardized harnesses. Expect
-  benchmark bodies to require harness disclosure.
+  benchmark bodies to require harness disclosure. — *Dec 2026: happening. ARC Prize's
+  verified write-ups report standard-harness and provider-harness scores separately
+  (62.7% vs 99.9% for GPT-6 Astra).*
 - **(New, Nov 2026) Capability gating becomes part of the reasoning stack**
   *(official trend; medium confidence).* Several of the strongest reasoning models
   launched with classifier-routed fallbacks or restricted tiers: Fable/Mythos 5, GPT-6
   Astra's restricted cyber variant, and Gemini 4 Carbon's cyber-defender-only access.
   Agent builders should expect that *which* model answers a given step can change at
-  runtime.
+  runtime. — *Dec 2026: continued. GPT-6 Cyber (Nov 5) is limited to approved Daybreak
+  Red customers and Mythos 5.2 to verified organizations, while Fable 5.2 cut
+  classifier blocks by about 55%.*
 - **(New, Nov 2026) Grok 5 and open-weight Kimi K3.1 are the open items to watch**
-  *(speculative).* Both were pending at the time of writing.
+  *(speculative).* Both were pending at the time of writing. — *Dec 2026: half
+  resolved. Kimi K3.1 Pro weights were published (~Nov 4, custom license). Grok 5 is
+  still unreleased, and Grok 4.7 remains xAI's flagship.*
 
 ---
 
@@ -808,13 +921,21 @@ pattern. The strategic upshot for the whole stack is that **reasoning is
 commoditizing at the middle even as the frontier stays contested** — the same shape as
 every other maturing layer.
 
-**November 2026 nuance.** The open/closed line moved the *other* way at two former
-open-weight champions. Alibaba's agent flagship Qwen3.7-Max (May 2026) is closed-weight,
-with open self-hosting staying on Qwen3.6. Meta's first frontier model, Muse Wonder
-(Oct 2026), also ships with closed weights. DeepSeek V4 and Moonshot's Kimi line carry
-the open-weight reasoning frontier. The "useful band is open" claim still holds, but
-the set of labs providing it is narrower and more concentrated in China than a year
-earlier *(inferred)*.
+**November 2026 nuance (corrected December 2026).** At two former open-weight
+champions the open/closed line is no longer one-directional.
+
+- **Alibaba has alternated.** Qwen3.7-Max (May 2026) was closed. Qwen3.8-Max (Aug 2026)
+  shipped open weights under a custom license. Qwen4-Max (Nov 16, 2026) is closed
+  again, with smaller open Qwen4 models promised.
+- **Meta has gone closed at the top.** Its first frontier models, Muse Wonder and Muse
+  Wonder Full (Oct 2026), ship with closed weights.
+
+DeepSeek V4 and Moonshot's Kimi line carry the open-weight reasoning frontier.
+Moonshot published the Kimi K3.1 Pro weights around Nov 4, under a custom license
+rather than Apache 2.0. The "useful band is open" claim still holds. But the set of
+labs providing it is narrower and more concentrated in China than a year earlier, and
+the largest open checkpoints increasingly come with bespoke licenses
+*(inferred)*.
 
 ## World models and planning with simulation
 
@@ -897,6 +1018,10 @@ bottleneck.
   from below 1% to about 63% (standard harness) in seven months. Long-horizon
   reliability is improved but still unsolved, and benchmark scores now depend on the
   harness.
+- **Dec 2026:** a point-release round (Fable 5.2, GPT-6.2, Gemini 4 Neon, Qwen4-Max)
+  competed on reasoning efficiency. ARC Prize confirmed the ARC-AGI-3 harness gap
+  (62.7% vs 99.9%). METR reports task horizons doubling about every 3.6 months, while
+  long-horizon reliability on open-ended work stays the bottleneck.
 
 ## A note on "reasoning" versus "knowing"
 
@@ -920,7 +1045,7 @@ wasteful mistake. The cleanest agents keep the layers separate: retrieval and me
 supply *what is true*, the reasoning layer decides *what follows from it*, and evaluation
 (§11) checks both independently.
 
-*Word count target: 7,000. This section: ~8,700 (verified via `wc`, including the November 2026 update).*
+*Word count target: 7,000. This section: ~9,900 (verified via `wc`, including the November and December 2026 updates).*
 
 ## Sources (November 2026 update)
 
@@ -945,3 +1070,32 @@ supply *what is true*, the reasoning layer decides *what follows from it*, and e
 - https://testingcatalog.com/deepseek-released-3-new-open-source-v4-models/
 - https://cntechpost.com/2026/05/20/alibaba-releases-qwen3-7-max-agent-model-tackle-complex-ai-workflows/
 - https://benchlm.ai/frontier-ai-models
+
+## Sources (December 2026 update)
+
+- https://www.anthropic.com/claude/fable
+- https://techstartups.com/2026/11/10/anthropic-launches-claude-fable-5-2-and-mythos-5-2-its-most-advanced-ai-models-for-coding-science-and-cybersecurity/
+- https://www.macrumors.com/2026/11/09/anthropic-launches-claude-fable-5-2/
+- https://www.layer3labs.io/guides/claude-fable-5-2-benchmarks
+- https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531
+- https://gcn.com/openai-gpt-6-2-astra-sol/23366/
+- https://www.esecurityplanet.com/news/news-openai-gpt-6-cyber-security-benchmarks/
+- https://cyberscoop.com/openai-gpt-6-cyber-security-model/
+- https://openai.com/index/gpt-6-astra/
+- https://alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max
+- https://home.alibabagroup.com/document-2021044032125272064
+- https://rits.shanghai.nyu.edu/ai/qwen3-8-2-4t-a95b-alibaba-open-weights-its-max-tier-flagship/
+- https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
+- https://af.net/realtime/claude-fable-5-2-reaches-80-2-on-hle-diamond-benchmark/
+- https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+- https://fourweekmba.com/ai-metr-claude-gpt-6-task-horizons-double-every-3-6-months/
+- https://nglobenews.com/en/article/us-metr-ai-time-horizon-40-hours-2026-11-22
+- https://arcprize.org/blog/astra
+- https://arcprize.org/blog/arc-prize-2026-milestone-1
+- https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3
+- https://research.meta.ai/blog/muse-wonder
+- https://x.com/AIatMeta/status/2109691148943999167
+- https://www.yottalabs.ai/post/kimi-k3-1-pro-specs-price-open-weights-benchmarks
+- https://felloai.com/all-we-know-so-far-about-grok-5/
+- https://geotoolbox.ai/blog/grok-5
+- https://www.yottalabs.ai/post/deepseek-v4-release-date-specs-how-to-access-2026

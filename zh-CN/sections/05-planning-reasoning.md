@@ -2,15 +2,67 @@
 
 > **说明：** 本文为英文原文 [`sections/05-planning-reasoning.md`](../../sections/05-planning-reasoning.md) 的简体中文参考译文，仅供参考；如有出入，以英文原文为准。
 
-*智能体如何在行动之前思考。ReAct、基于搜索的规划、反思，以及长程任务分解问题。目标篇幅：7,000 词。内容截至 2026 年 11 月（2026 年 7 月 22 日快照，2026 年 11 月 4 日更新）。*
+*智能体如何在行动之前思考。ReAct、基于搜索的规划、反思，以及长程任务分解问题。目标篇幅：7,000 词。内容截至 2026 年 12 月初（基于 2026 年 7 月 22 日快照；于 2026 年 11 月 4 日和 12 月 3 日更新）。*
 
 ---
 
 ## 移入模型内部的这一层
 
-规划与推理是概念上最重要的一层，也是其重心在 2024–2026 年间转移最剧烈的一层。2023 年，规划是一个*外部*脚手架问题：模型是一个能力强但目光短浅的下一词元预测器，要让它进行规划，就需要在模型外围搭建精巧的提示结构——ReAct 循环、思维树搜索、外部规划器。到 2026 年，这种能力的很大一部分已经移入*模型内部*：推理模型（OpenAI 的 o 系列，随后是 Anthropic、Google、DeepSeek、xAI 等厂商的推理模式）经过训练，会在回答之前生成很长的内部思维链，因此大量规划工作如今发生在模型自身的“思考”中，而非外部脚手架里。到 2026 年末，这一转变已相当彻底，几款旗舰模型（例如 Claude Opus 5.5 和 Fable 5.1）*无法*关闭思考，你只能选择它们思考得多深入。
+规划与推理是概念上最重要的一层，也是其重心在 2024–2026 年间转移最剧烈的一层。2023 年，规划是一个*外部*脚手架问题：模型是一个能力强但目光短浅的下一词元预测器，要让它进行规划，就需要在模型外围搭建精巧的提示结构——ReAct 循环、思维树搜索、外部规划器。到 2026 年，这种能力的很大一部分已经移入*模型内部*：推理模型（OpenAI 的 o 系列，随后是 Anthropic、Google、DeepSeek、xAI 等厂商的推理模式）经过训练，会在回答之前生成很长的内部思维链，因此大量规划工作如今发生在模型自身的“思考”中，而非外部脚手架里。到 2026 年末，这一转变已相当彻底，几款旗舰模型（例如 Claude Opus 5.5 和 Fable 5.x）*无法*关闭思考，你只能选择它们思考得多深入。
 
 正因为这一转变，这一层的成熟度确实难以判定——在执行摘要中，它的得分是 **成熟度 5.0/10，瓶颈严重度 8.5/10**。单步和中程推理大幅提升（下文的基准测试饱和程度令人震惊），然而*长程*规划——分解并可靠执行包含数十乃至数百个相互依赖步骤的任务——仍是一个严峻的瓶颈。这一层同时是一场胜利（推理基准测试接连被攻克）和一种挫败（智能体在真正的长任务上仍会迷失方向）。理解*哪一部分*进步了、哪一部分没有，是理解本节的关键。
+
+---
+
+## 2026 年 11 月以来的变化（2026 年 12 月更新）
+
+11 月，每家闭源实验室都推出了一轮小版本：Claude Fable 5.2、GPT-6.2 Astra/Sol、Gemini 4 Neon 和 Qwen4-Max。每一款都以推理*效率*为卖点（在给定努力级别下用更少的词元、更快的输出或更低的单任务成本），而不是新的推理模式。关于长程能力最有依据的新证据来自 METR 的季度更新，而非厂商发布。ARC Prize 也证实了 11 月更新以二手方式报道的 ARC-AGI-3 脚手架差距。
+
+- **2026 年 11 月 9 日：Claude Fable 5.2 与 Mythos 5.2。** Anthropic 声称其在编码、推理和视觉方面都有提升。Fable 5.2 比 5.1 快达 30%，价格便宜 20%。Anthropic 称，一个由 1,000 个 Fable 5.2 智能体组成的团队在 30 小时内用 Lean 完成了费马大定理证明的形式化*（official 声明；未经独立核实）*。追踪网站报道其在完整 HLE 上以最大努力约为 74%，在 ARC-AGI-2 上以 `xhigh` 为 93.8%*（inferred）*。
+  [Claude Fable](https://www.anthropic.com/claude/fable)，
+  [Tech Startups](https://techstartups.com/2026/11/10/anthropic-launches-claude-fable-5-2-and-mythos-5-2-its-most-advanced-ai-models-for-coding-science-and-cybersecurity/)，
+  [Layer3 Labs](https://www.layer3labs.io/guides/claude-fable-5-2-benchmarks)
+- **2026 年 11 月 17 日：GPT-6.2 Astra 与 Sol。** 此次发布带来了更便宜的 API 定价和更严格的网络安全防护*（官方列表）*。据报道，Astra 是 OpenAI 首个在 AI 自我改进方面被评为 High 的对外发布模型*（inferred）*。**GPT-6 Cyber**（11 月 5 日）在网络安全方面被评为 Critical，仅限获批的 Daybreak Red 客户使用*（official，经二手报道）*。
+  [OpenAI Developer Community](https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531)，
+  [GCN](https://gcn.com/openai-gpt-6-2-astra-sol/23366/)，
+  [eSecurity Planet](https://www.esecurityplanet.com/news/news-openai-gpt-6-cyber-security-benchmarks/)
+- **2026 年 11 月 16 日和 11 月 18 日：Qwen4-Max 与 Gemini 4 Neon。**
+  - 阿里巴巴称，Qwen4-Max 在 High 努力模式下比 Qwen3.8-Max 少用 35% 的词元即可胜出，平均单任务成本降低约 60%。它为闭源权重。
+  - Google 称，Neon 在 `xhigh` 思考级别下位列 Artificial Analysis 指数第三，单任务成本比默认设置下的 Gemini 4 Carbon 低 32%。
+
+  *（official 声明）*
+  [Alibaba Cloud](https://alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max)，
+  [Google: Introducing Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
+- **HLE 分化为多个版本。** 2026 年 9 月 22 日发布了一个经过清理的 1,000 题 **HLE-Diamond** 子集。据报道，在该子集上的独立测试中，Fable 5.2 为 80.2%，GPT-6.2 Astra 为 72.2%，Gemini 4 Neon 为 71.3%*（inferred）*。HLE 如今以三种形式被引用：完整版有工具、完整版无工具，以及 Diamond 版。
+  [AF.NET](https://af.net/realtime/claude-fable-5-2-reaches-80-2-on-hle-diamond-benchmark/)
+- **2026 年 11 月 20 日：METR 2026 年第四季度能力更新。**
+  - 它涵盖 15 个检查点，最新至 GPT-6 Astra 和 Claude Opus 5.5，并新增了一套更难的任务集（TH2）。
+  - 报道称，在 TH2 的可验证部分上，前沿模型的 50% 任务时长最高约 27 小时，翻倍周期约为 3.6 个月。
+  - METR 称其朴素外推（到 2027 年年中约 200 小时）并非预测。
+
+  *（官方博文；数据来自二手报道，为 inferred）*
+  [METR](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)，
+  [FourWeekMBA](https://fourweekmba.com/ai-metr-claude-gpt-6-task-horizons-double-every-3-6-months/)
+- **ARC-AGI-3 与 ARC Prize 2026。** ARC Prize 自己的报告证实，GPT-6 Astra 在 Semi-Private 集上使用标准脚手架得分 **62.7%**，而使用 OpenAI 的 provider-adapter 脚手架观测到的最好成绩为 **99.9%**。这使 11 月的数据从 inferred 升级为 official。
+  - Kaggle 提交已于 11 月 2 日截止，获奖者将于 12 月 4 日公布。
+  - Kaggle 上的顶尖参赛作品也收敛到共享脚手架上，例如 Tufa Labs 的"Duck"*（Milestone 1 为 official；排行榜为 inferred）*。
+
+  [ARC Prize: GPT-6 Astra](https://arcprize.org/blog/astra)，
+  [ARC Prize Milestone #1](https://arcprize.org/blog/arc-prize-2026-milestone-1)，
+  [Kaggle](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3)
+- **其他实验室。**
+  - **更正：** Meta 的 Muse Wonder（10 月 12 日）现已由 Meta 确认是一个包含 Muse Wonder 和 Muse Wonder Full 两款模型的闭源系列*（official）*。阿里巴巴的 Qwen3.8-Max（2026 年 8 月）*确实*发布了开放权重*（inferred）*。
+  - Kimi K3.1 Pro 的权重于 11 月 4 日前后发布。
+  - Grok 5 仍未发布，Grok 4.7（9 月 21 日）仍是 xAI 的旗舰。
+  - 11 月没有出现新的 DeepSeek 模型。
+
+  *（inferred）*
+  [Meta](https://research.meta.ai/blog/muse-wonder)，
+  [Alibaba Group](https://home.alibabagroup.com/document-2021044032125272064)，
+  [Yotta Labs](https://www.yottalabs.ai/post/kimi-k3-1-pro-specs-price-open-weights-benchmarks)，
+  [Fello AI](https://felloai.com/all-we-know-so-far-about-grok-5/)
+
+**净效应：** 测试时计算如今在单位推理的价格上展开竞争，基准测试机构正在把脚手架披露制度化。长程趋势线很陡峭，但 METR 自己也警告，衡量手段正落后于能力。没有任何发布声称解决了目标漂移或误差累积。
 
 ---
 
@@ -53,7 +105,7 @@
   [AI Weekly](https://aiweekly.co/alerts/meta-releases-muse-wonder-its-first-frontier-class-ai-model)
 - **开放权重推理，2026 年年中：**
   - DeepSeek V4 将 R 系列并入单一模型，同时具备思考与非思考模式，旧的 `deepseek-reasoner` 别名已于 7 月 24 日停用。
-  - 阿里巴巴的 Qwen3.7-Max（5 月）为闭源权重，因此开放的自托管仍停留在 Qwen3.6。
+  - 阿里巴巴的 Qwen3.7-Max（5 月）为闭源权重。*2026 年 12 月更正：之后的 Qwen3.8-Max（8 月 3 日发布）确实以自定义许可证发布了开放权重，因此开放的自托管已转向 Qwen3.8，而不是停留在 Qwen3.6。*
   - Moonshot 的 Kimi K3.1 Pro 于 10 月 23 日上线 API，并承诺开放权重。
 
   截至所查到的最新报道，xAI 的 Grok 5 仍未发布。*（inferred）*
@@ -75,11 +127,11 @@
 - **MMLU**（广泛知识，2020 年代初期）已完全饱和——顶尖模型得分约 92–93%，该基准已无法区分它们。
 - **GPQA-Diamond**（研究生水平科学题，专门设计为无法靠 Google 搜索解答）从 2023 年的约 35% 升至 2026 年年中的约 93%，OpenAI 报告 GPT-6 Astra 达到 96.0%（2026 年 9 月，*inferred*）。在其题目上，模型如今已超过*可以*上网的博士专家，该基准实际上已饱和。
 - **AIME**（竞赛数学）从接近随机猜测发展到实际上已被解决（顶尖模型可解出所有题目），这种能力足以入选国家奥赛队。
-- **ARC-AGI-2**（抽象模式推理，明确设计用来抵御会抬高其他基准分数的记忆效应）是静态基准测试中最顽固的一个；它保持人类与模型之间最大差距的时间最长。即便如此，它也从个位数攀升至 2026 年年中的约 85%，据报道 Gemini 4 Argon 达到 91.3%，经 ARC Prize 验证（2026 年 10 月，*inferred*）。这远高于人类个体的平均水平。
-- **ARC-AGI-3**（2026 年 3 月 25 日发布）是*交互式*的：智能体必须探索陌生的类游戏环境，推断规则并进行规划。发布时，前沿模型得分低于 1%，而人类解出了所有环境。到 7 月，Claude Opus 5 经验证约为 30%。到 10 月，标准脚手架上的领先者（GPT-6 Astra）约为 63%，而厂商声称在自定义脚手架上接近 100% *（inferred）*。它从发布到被大部分解决只用了大约七个月，是此列表中攀升最快的，也是这些基准中最接近*智能体规划*的一个。
-- **Humanity's Last Exam（HLE）**（前沿难度、跨领域的专家级问题）原本预计多年内都难以突破 50%。结果某个模型在其发布后约一年内就达到了约 50%。到 2026 年 9 月，Claude Opus 5.5 在*使用工具*的情况下得分 67.7%（*official*），而独立的无工具测试显示前沿模型约为 55–61%（*inferred*）。
+- **ARC-AGI-2**（抽象模式推理，明确设计用来抵御会抬高其他基准分数的记忆效应）是静态基准测试中最顽固的一个；它保持人类与模型之间最大差距的时间最长。即便如此，它也从个位数攀升至 2026 年年中的约 85%，据报道 Gemini 4 Argon 达到 91.3%，经 ARC Prize 验证（2026 年 10 月，*inferred*）。这远高于人类个体的平均水平。追踪网站报道 Claude Fable 5.2 在 `xhigh` 努力下达到 93.8%（2026 年 11 月，*inferred*）。
+- **ARC-AGI-3**（2026 年 3 月 25 日发布）是*交互式*的：智能体必须探索陌生的类游戏环境，推断规则并进行规划。发布时，前沿模型得分低于 1%，而人类解出了所有环境。到 7 月，Claude Opus 5 经验证约为 30%。到 10 月，标准脚手架上的领先者（GPT-6 Astra）为 62.7%，而同一模型在 OpenAI 自己的 provider-adapter 脚手架上达到 99.9%。这两个数字均由 ARC Prize 公布*（official，2026 年 12 月确认）*。它从发布到被大部分解决只用了大约七个月，是此列表中攀升最快的，也是这些基准中最接近*智能体规划*的一个。
+- **Humanity's Last Exam（HLE）**（前沿难度、跨领域的专家级问题）原本预计多年内都难以突破 50%。结果某个模型在其发布后约一年内就达到了约 50%。到 2026 年 9 月，Claude Opus 5.5 在*使用工具*的情况下得分 67.7%（*official*），而独立的无工具测试显示前沿模型约为 55–61%（*inferred*）。到 11 月下旬，追踪网站报道 Claude Fable 5.2 以最大努力在完整题集上约为 74%。在经过清理的 1,000 题 HLE-Diamond 子集（2026 年 9 月）上，它们报道 Fable 5.2 为 80.2%，GPT-6.2 Astra 为 72.2%（*inferred*）。
 
-这些注意事项（均出自 §11）至关重要：**这些数字部分衡量的是基准测试的耗竭，而不只是能力。** 基准测试会被污染（测试数据泄露进训练数据）、被针对性优化（模型被优化以适应基准的风格），以及饱和（天花板效应）。到 2026 年末，它们还变得**依赖脚手架**：同一模型的 ARC-AGI-3 分数，会因评估脚手架不同而在约 60% 到约 99% 之间变化，而 HLE 如今也同时以有工具和无工具两种口径被引用。一个在 GPQA 上得分 93% 的模型，确实非常擅长 GPQA 类型的问题；但这能否迁移到*你的*推理任务，恰恰是 §11 所说的基准测试无法回答的问题。而且关键在于，**这些基准测试都不衡量长程智能体规划**——它们（大多）是单次回答的推理问题。饱和是真实且令人印象深刻的，但它*并不*等同于“智能体能够可靠地规划长任务”。这一差距正是本节的核心张力。
+这些注意事项（均出自 §11）至关重要：**这些数字部分衡量的是基准测试的耗竭，而不只是能力。** 基准测试会被污染（测试数据泄露进训练数据）、被针对性优化（模型被优化以适应基准的风格），以及饱和（天花板效应）。到 2026 年末，它们还变得**依赖脚手架**：同一模型的 ARC-AGI-3 分数，会因评估脚手架不同而在 62.7% 到 99.9% 之间变化（GPT-6 Astra，经 ARC Prize 验证）。HLE 如今以有工具、无工具和 Diamond 子集三种口径被引用。一个在 GPQA 上得分 93% 的模型，确实非常擅长 GPQA 类型的问题；但这能否迁移到*你的*推理任务，恰恰是 §11 所说的基准测试无法回答的问题。而且关键在于，**这些基准测试都不衡量长程智能体规划**——它们（大多）是单次回答的推理问题。饱和是真实且令人印象深刻的，但它*并不*等同于“智能体能够可靠地规划长任务”。这一差距正是本节的核心张力。
 
 ---
 
@@ -91,7 +143,7 @@
 
 这条曲线具有真实扩展定律的典型形状：仅仅让模型开始思考就带来陡峭的初始收益，随后随着思考预算增长，收益递减。这重塑了推理的整个经济学：
 
-- **一条新的扩展轴。** 过去，获得更聪明模型的途径是训练更大、成本更高的模型。测试时计算增加了第二条轴：使用一个固定的模型，在每个难题上投入更多*推理*算力。这就是“推理努力程度”成为面向用户的参数的原因——你根据问题的难度以及延迟/成本预算，调节模型思考的深度。到 2026 年末，该参数已是分级的，而且往往是强制的。Anthropic 在其旗舰模型上提供从 `low` 到 `max` 的五个努力级别，并配合自适应（始终开启的）思考 *（official）*。OpenAI 的 GPT-5.6 Sol 增加了委派给子模型的“ultra”模式 *（inferred）*，这模糊了测试时计算与多智能体扇出（§06）之间的界限。
+- **一条新的扩展轴。** 过去，获得更聪明模型的途径是训练更大、成本更高的模型。测试时计算增加了第二条轴：使用一个固定的模型，在每个难题上投入更多*推理*算力。这就是“推理努力程度”成为面向用户的参数的原因——你根据问题的难度以及延迟/成本预算，调节模型思考的深度。到 2026 年末，该参数已是分级的，而且往往是强制的。Anthropic 在其旗舰模型上提供从 `low` 到 `max` 的五个努力级别，并配合自适应（始终开启的）思考 *（official）*。OpenAI 的 GPT-5.6 Sol 增加了委派给子模型的“ultra”模式 *（inferred）*，这模糊了测试时计算与多智能体扇出（§06）之间的界限。*2026 年 12 月：* Google 的 Gemini 4 Neon 提供最高到 `xhigh` 的思考级别。发布宣传如今在推理*效率*上竞争：Qwen4-Max 声称在 High 努力下比 Qwen3.8-Max 少用 35% 的词元*（official 声明）*。
 - **推理成为成本/延迟旋钮。** 问题难、风险高、能容忍延迟？把思考调高。问题简单、对延迟敏感？把它调低。智能体设计者如今把“思考”当作一种资源来做预算，在推理困难之处投入，在不难之处节省。
 - **它改变了“规划脚手架”的用途。** 2023 年外部思维树和自洽性脚手架所做的很多事情（探索多条推理路径、投票、回溯），如今由模型在思考过程中内部完成。这就是为什么外部规划脚手架对中程推理变得*不那么*必要——模型已经吸收了它。
 
@@ -195,7 +247,7 @@ ReAct 在现实世界中的局限，以及相应的缓解措施：
 - **深层错误恢复。** 在第 5 步犯下、在第 150 步才发现的错误，可能需要撤销大量工作；从深层错误中优雅地恢复很难，而智能体往往根本察觉不到这些错误。
 - **功劳分配（credit assignment）。** 当一个长任务失败时，是*哪一步*导致的？无论是智能体（为了自我纠错）还是开发者（为了调试），都难以在长轨迹中定位失败——这个问题同样困扰着评估（§11）。
 
-缓解措施是整个技术栈其余部分的协同：分层规划（进行分解，使任何单个 ReAct 循环都不会过长）、检查点（§02，使错误不至于让整个运行作废）、子任务边界处的验证（在错误累积之前捕获它们）、记忆（§03，用于维持目标和状态），以及在关键节点上的人在回路。但并不存在干净利落的解决方案——**可靠的长程自主性是 2026 年智能体领域最具代表性的未解问题**，而在这一问题上的进展，正是区分“令人印象深刻的演示”与“值得信赖的自主智能体”的主要因素。一个逐渐流行的有用非正式指标是**“任务时长”（task horizon）**——智能体能够可靠完成的任务长度（以时间或步数计）——而这一时长一直在*增长*（大致而言，可可靠完成的任务长度逐年增加）这一观察，是衡量智能体真实进展的较有意义的指标之一，比任何单一推理基准测试都更有意义。
+缓解措施是整个技术栈其余部分的协同：分层规划（进行分解，使任何单个 ReAct 循环都不会过长）、检查点（§02，使错误不至于让整个运行作废）、子任务边界处的验证（在错误累积之前捕获它们）、记忆（§03，用于维持目标和状态），以及在关键节点上的人在回路。但并不存在干净利落的解决方案——**可靠的长程自主性是 2026 年智能体领域最具代表性的未解问题**，而在这一问题上的进展，正是区分“令人印象深刻的演示”与“值得信赖的自主智能体”的主要因素。一个逐渐流行的有用非正式指标是**“任务时长”（task horizon）**——智能体能够可靠完成的任务长度（以时间或步数计）——而这一时长一直在*增长*（大致而言，可可靠完成的任务长度逐年增加）这一观察，是衡量智能体真实进展的较有意义的指标之一，比任何单一推理基准测试都更有意义。*2026 年 12 月：* METR 的 2026 年第四季度更新（11 月 20 日）报告前沿翻倍周期约为 3.6 个月。它估计 GPT-6 Astra 和 Claude Opus 5.5 在其更难的 TH2 任务集可验证部分上的任务时长最高约 27 小时。报道还称，在需要研究判断力的开放式任务上，模型仍落后于人类*（官方博文；数据从报道推断）*。
 
 ---
 
@@ -207,21 +259,21 @@ ReAct 在现实世界中的局限，以及相应的缓解措施：
 
 | 参与者 | 类型 | 成熟度 | 对本层的贡献 | 代表性成果（置信度） | 差异化优势 | 竞争对手 |
 |---|---|---|---|---|---|---|
-| **OpenAI** | 前沿实验室 | shipped-reliable | 推广了测试时计算推理（o 系列 → GPT-6） | GPT-6 Astra（2026 年 9 月 3 日）：GPQA 96%，ARC-AGI-3 标准脚手架约 63%（inferred） | 深度的推理 RL；数学/科学能力强；“ultra”子模型扇出 | Anthropic, Google, DeepSeek |
-| **Anthropic** | 前沿实验室 | shipped-reliable | 带努力级别的自适应始终开启思考；强大的智能体推理 | Fable 5.1（9 月 1 日）/ Opus 5.5（9 月 22 日）：使用工具的 HLE 67.7%（official） | 能迁移到长程智能体任务的推理 | OpenAI, Google |
-| **Google DeepMind** | 前沿实验室 | shipped-reliable | Gemini 4 推理；AlphaProof/AlphaGeometry 一脉 | Gemini 4 Argon 于 10 月 13 日 GA；ARC-AGI-2 91.3%（inferred） | 搜索+LLM 传统；聚焦长程工作流 | OpenAI, Anthropic |
-| **DeepSeek** | 前沿实验室 | shipped-reliable | 开放推理模型（R 系列并入 V4） | DeepSeek V4 Pro/Flash，思考 + 非思考模式（inferred） | 低成本的开放推理模型 | Qwen、前沿实验室 |
-| **xAI** | 前沿实验室 | shipped-reliable | Grok 推理；HLE 突破性声明 | 早期约 50% 的 HLE 声明现已被超越；截至最新报道 Grok 5 尚未发布（inferred） | 自我对弈 + 推理链验证 | OpenAI, Google |
-| **Qwen（阿里巴巴）** | 前沿实验室 | shipped-reliable | 强大的开放推理模型；旗舰现已闭源 | Qwen3.7-Max 闭源权重（2026 年 5 月）；Qwen3.6 开放（inferred） | 开放权重中间层 + 闭源智能体旗舰 | DeepSeek, Moonshot |
-| **Meta（Llama / Muse）** | 前沿实验室 | shipped-reliable | 具备推理能力的开放模型；首个闭源前沿模型 | Muse Wonder，闭源权重（2026 年 10 月 12 日）（inferred） | 生态规模；现已分为开放/闭源两线 | Qwen、DeepSeek、前沿实验室 |
-| **Moonshot AI（Kimi）** | 前沿实验室 | shipped-reliable | 开放权重的智能体推理模型 | Kimi K3.1 Pro API 于 2026 年 10 月 23 日上线；承诺开放权重（inferred） | 长程智能体开放模型 | DeepSeek, Qwen |
+| **OpenAI** | 前沿实验室 | shipped-reliable | 推广了测试时计算推理（o 系列 → GPT-6） | GPT-6.2 Astra / Sol（2026 年 11 月 17 日）；GPT-6 Astra ARC-AGI-3 标准脚手架 62.7%（经 ARC Prize 验证）（official） | 深度的推理 RL；数学/科学能力强；“ultra”子模型扇出 | Anthropic, Google, DeepSeek |
+| **Anthropic** | 前沿实验室 | shipped-reliable | 带努力级别的自适应始终开启思考；强大的智能体推理 | Fable 5.2（2026 年 11 月 9 日，official）；Opus 5.5 使用工具的 HLE 67.7%（official）；Fable 5.2 以最大努力 HLE 约 74%（inferred） | 能迁移到长程智能体任务的推理 | OpenAI, Google |
+| **Google DeepMind** | 前沿实验室 | shipped-reliable | Gemini 4 推理；AlphaProof/AlphaGeometry 一脉 | Gemini 4 Neon（11 月 18 日）与 Argon（10 月 13 日 GA）（official）；ARC-AGI-2 91.3%（inferred） | 搜索+LLM 传统；聚焦长程工作流 | OpenAI, Anthropic |
+| **DeepSeek** | 前沿实验室 | shipped-reliable | 开放推理模型（R 系列并入 V4） | DeepSeek V4 Pro/Flash、V4.1-Flash（2026 年 9 月）；11 月无新发布（inferred） | 低成本的开放推理模型 | Qwen、前沿实验室 |
+| **xAI** | 前沿实验室 | shipped-reliable | Grok 推理；HLE 突破性声明 | Grok 4.7（2026 年 9 月 21 日）为旗舰；截至 2026 年 12 月初 Grok 5 仍未发布（inferred） | 自我对弈 + 推理链验证 | OpenAI, Google |
+| **Qwen（阿里巴巴）** | 前沿实验室 | shipped-reliable | 强大的开放推理模型；旗舰在开放/闭源之间交替 | Qwen4-Max 闭源权重（2026 年 11 月 16 日，official）；Qwen3.8-Max 开放权重（2026 年 8 月，inferred） | 开放权重的 Qwen3.8 层级 + 闭源智能体旗舰 | DeepSeek, Moonshot |
+| **Meta（Llama / Muse）** | 前沿实验室 | shipped-reliable | 具备推理能力的开放模型；首个闭源前沿模型 | Muse Wonder 与 Muse Wonder Full，闭源权重（2026 年 10 月 12 日）（official） | 生态规模；现已分为开放/闭源两线 | Qwen、DeepSeek、前沿实验室 |
+| **Moonshot AI（Kimi）** | 前沿实验室 | shipped-reliable | 开放权重的智能体推理模型 | Kimi K3.1 Pro API 于 10 月 23 日上线；开放权重于 2026 年 11 月 4 日前后发布，自定义许可证（inferred） | 长程智能体开放模型 | DeepSeek, Qwen |
 | **DSPy（Stanford）** | 研究/框架 | demoed→reliable | 编译/优化推理程序 | 开源优化（official） | 优化推理流水线，而非手工调优 | LangChain、手工调优 |
 | **Tree-of-Thought / ToT 研究** | 研究 | research-only | 基于搜索的推理结构 | 学术（official） | 显式推理搜索 | 已内化进模型 |
 | **Reflexion / self-refine 研究** | 研究 | research→applied | 反思/自我纠错方法 | 学术 → 产品化（official） | 从失败中学习的模式 | 评论者模型方法 |
 | **过程奖励模型（PRMs）** | 研究/实验室 | research→applied | 奖励推理*步骤*而不只是答案 | 用于 RL 训练（inferred） | 面向推理的步骤级验证 | 结果奖励模型 |
 | **形式化数学系统（类 AlphaProof）** | 研究实验室 | demoed-brittle | 借助形式化检查器的可验证推理 | 奥赛级数学（official） | 外部验证器使推理可检验 | 通用推理 |
 | **Cognition / 编码推理初创公司** | 初创公司 | shipped-reliable | 在编码中应用长程规划 | Devin 规划（inferred） | 领域专用的长程规划 | Claude Code, Cursor |
-| **推理评估初创公司（如 Epoch、ARC Prize）** | 研究/评估 | shipped-reliable | 构建高难度基准测试 | ARC-AGI-3（2026 年 3 月）、FrontierMath（official） | 通过基准测试定义前沿 | 内部评估 |
+| **推理评估机构（如 Epoch、ARC Prize、METR）** | 研究/评估 | shipped-reliable | 构建高难度基准测试 | ARC-AGI-3（2026 年 3 月）、FrontierMath、METR 2026 年第四季度任务时长更新（official） | 通过基准测试定义前沿 | 内部评估 |
 
 以上共十五个条目，涵盖实验室、研究项目和应用型初创公司（Moonshot 为 2026 年 11 月更新时新增）。结构性的现实是：**这一层由前沿实验室主导，因为能力存在于模型之中**，而独立价值体现在：(a) 从给定模型中榨取更多能力的*优化*框架（DSPy），(b) 使推理可检验的*验证*研究（过程奖励模型、形式化检查器），以及 (c) 在拥有良好验证器的垂直领域（编码）中的*应用型*长程规划。与编排或记忆不同，这里不存在一个由独立“规划公司”构成的大市场——因为你无法把规划与执行规划的模型分开来单独出售。
 
@@ -326,14 +378,14 @@ ReAct 在现实世界中的局限，以及相应的缓解措施：
 
 ## 路线图与展望（附置信度标注）
 
-- **推理基准测试持续饱和；更难的新基准不断出现** *（official 趋势；高置信度）。* GPQA→ARC-AGI-2→HLE 的递进仍在继续；预计 HLE 将会饱和，后继基准将被构建出来。单次回答的推理在前沿已近乎解决。——*2026 年 11 月：已确认且在加速。HLE 在使用工具的情况下突破 60%（67.7%，Opus 5.5）；ARC-AGI-3 于 3 月发布，并在 10 月前于标准脚手架上被大部分解决。下一个问题是对脚手架的依赖，而不仅仅是饱和。*
-- **测试时计算仍是一条核心轴** *（official；高置信度）。* 推理努力程度作为一种可调资源已成定局；研究正致力于让它更*高效*（同样的准确率，更少的思考词元）。——*2026 年 11 月：已确认。努力级别（从 low 到 max）和始终开启的自适应思考如今已是旗舰模型的标配，效率也成了发布时的宣传要点（在默认设置下，Opus 5.5 比 Opus 5 便宜约 40%）。*
-- **长程可靠性渐进而非突然地提升** *（inferred；中等置信度）。* 可可靠完成的任务时长持续增长，其驱动力是更好的模型加上更好的脚手架（分层规划、验证、记忆），但短期内不会有任何单一突破“解决”长程自主性。在 2026–2027 年间，这仍将是该领域最具代表性的瓶颈。——*2026 年 11 月：仍然成立。厂商如今描述长达数小时的自主运行，并以长程智能体测试套件（Terminal-Bench 4.0、OSWorld 2.x）作为发布卖点，但没有任何发布声称解决了目标漂移或误差累积。*
-- **以验证为中心的推理不断发展** *（inferred；中高置信度）。* 过程奖励模型、验证器以及“基于真实反馈进行反思”的模式不断普及，因为“廉价验证器”论点日益被视为可靠推理的关键。——*2026 年 11 月：部分确认。厂商宣传其模型会编写自己的测试来验证工作成果（Fable 产品页）。关于 PRM 使用的公开细节仍然很少。*
+- **推理基准测试持续饱和；更难的新基准不断出现** *（official 趋势；高置信度）。* GPQA→ARC-AGI-2→HLE 的递进仍在继续；预计 HLE 将会饱和，后继基准将被构建出来。单次回答的推理在前沿已近乎解决。——*2026 年 11 月：已确认且在加速。HLE 在使用工具的情况下突破 60%（67.7%，Opus 5.5）；ARC-AGI-3 于 3 月发布，并在 10 月前于标准脚手架上被大部分解决。下一个问题是对脚手架的依赖，而不仅仅是饱和。*——*2026 年 12 月：HLE 如今以三种口径被引用（完整版有工具、完整版无工具、Diamond），报道的最佳成绩约为完整版 74%、Diamond 版 80%（Fable 5.2，inferred）。ARC Prize 2026 获奖者将于 12 月 4 日公布。*
+- **测试时计算仍是一条核心轴** *（official；高置信度）。* 推理努力程度作为一种可调资源已成定局；研究正致力于让它更*高效*（同样的准确率，更少的思考词元）。——*2026 年 11 月：已确认。努力级别（从 low 到 max）和始终开启的自适应思考如今已是旗舰模型的标配，效率也成了发布时的宣传要点（在默认设置下，Opus 5.5 比 Opus 5 便宜约 40%）。*——*2026 年 12 月：效率成了头条。Fable 5.2 便宜 20%、快 30%，Qwen4-Max 在 High 努力下少用 35% 的词元，Gemini 4 Neon 则以单个智能体任务的成本为卖点。*
+- **长程可靠性渐进而非突然地提升** *（inferred；中等置信度）。* 可可靠完成的任务时长持续增长，其驱动力是更好的模型加上更好的脚手架（分层规划、验证、记忆），但短期内不会有任何单一突破“解决”长程自主性。在 2026–2027 年间，这仍将是该领域最具代表性的瓶颈。——*2026 年 11 月：仍然成立。厂商如今描述长达数小时的自主运行，并以长程智能体测试套件（Terminal-Bench 4.0、OSWorld 2.x）作为发布卖点，但没有任何发布声称解决了目标漂移或误差累积。*——*2026 年 12 月：依然成立，尽管测得的趋势很陡峭。METR 的第四季度更新报告任务时长约每 3.6 个月翻一番，前沿模型在其更难的 TH2 任务集上最高约 27 小时（数据为 inferred）。METR 也指出，开放式、重判断的任务仍远远落后。*
+- **以验证为中心的推理不断发展** *（inferred；中高置信度）。* 过程奖励模型、验证器以及“基于真实反馈进行反思”的模式不断普及，因为“廉价验证器”论点日益被视为可靠推理的关键。——*2026 年 11 月：部分确认。厂商宣传其模型会编写自己的测试来验证工作成果（Fable 产品页）。关于 PRM 使用的公开细节仍然很少。*——*2026 年 12 月：Anthropic 声称 1,000 个 Fable 5.2 智能体在 30 小时内用 Lean 完成了费马大定理的形式化（未经核实），这是迄今为止借助形式化验证器使长程工作变得可行的最清晰案例。*
 - **规划仍由模型主导** *（inferred；高置信度）。* 不会出现大规模的独立规划公司市场；价值仍集中在优化框架、验证以及垂直领域的应用型规划（编码）上。——*2026 年 11 月：已确认；本季度未出现独立的规划公司。*
-- **（新增，2026 年 11 月）交互式推理基准测试取代静态基准** *（inferred；中高置信度）。* ARC-AGI-3 的快速攀升表明，下一轮高难度基准测试将是交互式和智能体式的，并配有标准化的脚手架。预计基准测试机构将要求披露所用脚手架。
-- **（新增，2026 年 11 月）能力管控成为推理技术栈的一部分** *（official 趋势；中等置信度）。* 若干最强的推理模型在发布时带有由分类器路由的回退机制或受限层级：Fable/Mythos 5、GPT-6 Astra 的受限网络安全变体，以及仅向网络安全防御方开放的 Gemini 4 Carbon。智能体构建者应当预期，回答某一步骤的*究竟是哪个*模型可能在运行时发生变化。
-- **（新增，2026 年 11 月）Grok 5 和开放权重的 Kimi K3.1 是值得关注的待定事项** *（speculative（推测））。* 截至撰写时两者均尚未落地。
+- **（新增，2026 年 11 月）交互式推理基准测试取代静态基准** *（inferred；中高置信度）。* ARC-AGI-3 的快速攀升表明，下一轮高难度基准测试将是交互式和智能体式的，并配有标准化的脚手架。预计基准测试机构将要求披露所用脚手架。——*2026 年 12 月：正在发生。ARC Prize 经验证的报告分别列出标准脚手架和提供商脚手架的分数（GPT-6 Astra 为 62.7% 对 99.9%）。*
+- **（新增，2026 年 11 月）能力管控成为推理技术栈的一部分** *（official 趋势；中等置信度）。* 若干最强的推理模型在发布时带有由分类器路由的回退机制或受限层级：Fable/Mythos 5、GPT-6 Astra 的受限网络安全变体，以及仅向网络安全防御方开放的 Gemini 4 Carbon。智能体构建者应当预期，回答某一步骤的*究竟是哪个*模型可能在运行时发生变化。——*2026 年 12 月：仍在继续。GPT-6 Cyber（11 月 5 日）仅限获批的 Daybreak Red 客户使用，Mythos 5.2 仅限经过验证的组织使用，而 Fable 5.2 将分类器拦截减少了约 55%。*
+- **（新增，2026 年 11 月）Grok 5 和开放权重的 Kimi K3.1 是值得关注的待定事项** *（speculative（推测））。* 截至撰写时两者均尚未落地。——*2026 年 12 月：已解决一半。Kimi K3.1 Pro 的权重已发布（11 月 4 日前后，自定义许可证）。Grok 5 仍未发布，Grok 4.7 仍是 xAI 的旗舰。*
 
 ---
 
@@ -347,7 +399,12 @@ ReAct 在现实世界中的局限，以及相应的缓解措施：
 
 细微之处在于：推理的*最*前沿（最难的基准测试、最长的任务时长）仍由闭源实验室领先，但推理能力中*有用的*那一档——足以胜任绝大多数生产智能体任务——如今已可公开获得。这与一般的开放/闭源动态如出一辙：前沿是闭源且高价的，“足以胜任大多数工作”的层级是开放且便宜的，而智能体构建者越来越多地通过模型路由模式将二者混合使用（前沿模型处理困难推理，开放模型处理常规任务）。对整个技术栈而言，战略上的结论是：**推理正在中间层商品化，即便前沿仍处于激烈竞争之中**——这与其他每一个正在走向成熟的层的形态相同。
 
-**2026 年 11 月的细微变化。** 在两家曾经的开放权重领军者那里，开放/闭源的界线朝*另一个*方向移动了。阿里巴巴的智能体旗舰 Qwen3.7-Max（2026 年 5 月）为闭源权重，开放的自托管仍停留在 Qwen3.6。Meta 的首个前沿模型 Muse Wonder（2026 年 10 月）同样以闭源权重发布。DeepSeek V4 和 Moonshot 的 Kimi 系列扛起了开放权重推理前沿的大旗。“有用的那一档是开放的”这一论断依然成立，但提供它的实验室范围比一年前更窄，且更集中于中国 *（inferred）*。
+**2026 年 11 月的细微变化（2026 年 12 月更正）。** 在两家曾经的开放权重领军者那里，开放/闭源的界线已不再是单向的。
+
+- **阿里巴巴一直在交替。** Qwen3.7-Max（2026 年 5 月）为闭源。Qwen3.8-Max（2026 年 8 月）以自定义许可证发布了开放权重。Qwen4-Max（2026 年 11 月 16 日）再次闭源，并承诺推出更小的开放 Qwen4 模型。
+- **Meta 在顶端转向闭源。** 其首批前沿模型 Muse Wonder 和 Muse Wonder Full（2026 年 10 月）以闭源权重发布。
+
+DeepSeek V4 和 Moonshot 的 Kimi 系列扛起了开放权重推理前沿的大旗。Moonshot 于 11 月 4 日前后发布了 Kimi K3.1 Pro 的权重，采用自定义许可证而非 Apache 2.0。“有用的那一档是开放的”这一论断依然成立。但提供它的实验室范围比一年前更窄，且更集中于中国，而最大的开放检查点也越来越多地附带定制许可证 *（inferred）*。
 
 ## 世界模型与基于模拟的规划
 
@@ -378,6 +435,7 @@ ReAct 在现实世界中的局限，以及相应的缓解措施：
 - 这一层**由模型实验室主导**；独立价值在于优化框架、验证研究和垂直领域的应用型规划，而非独立的规划产品。
 - **推理与知识是不同的层，需要不同的修复手段**：一个推理严密却错误的答案，通常源于知识/检索缺口；而一个信息充分却错误的结论，则源于推理/验证缺口——诊断出自己面对的是哪一种是一项核心技能，混淆二者则会白费力气。推理也正在**中间层商品化**（开放推理模型），即便前沿和长程可靠性仍存在激烈竞争。
 - **2026 年 11 月：** Claude 5.x / GPT-6 / Gemini 4 这一代模型使思考变为始终开启并按努力级别分级。HLE 在使用工具的情况下突破 60%，交互式的 ARC-AGI-3 在七个月内从不到 1% 升至约 63%（标准脚手架）。长程可靠性有所提升但仍未解决，而基准测试分数如今取决于所用的脚手架。
+- **2026 年 12 月：** 一轮小版本发布（Fable 5.2、GPT-6.2、Gemini 4 Neon、Qwen4-Max）在推理效率上展开竞争。ARC Prize 证实了 ARC-AGI-3 的脚手架差距（62.7% 对 99.9%）。METR 报告任务时长约每 3.6 个月翻一番，而开放式工作上的长程可靠性仍是瓶颈。
 
 ## 关于“推理”与“知道”的说明
 
@@ -385,7 +443,7 @@ ReAct 在现实世界中的局限，以及相应的缓解措施：
 
 这一区分对智能体设计很重要，因为这两种失败模式有不同的修复办法。一个推理良好但缺少某个事实的智能体，需要的是*检索或记忆*，而不是更好的推理模型——在知识缺口上叠加更多推理，只会产生推理严密的错误答案（自信的幻觉）。一个掌握了事实却得出错误结论的智能体，需要的是*更好的推理或验证*，而不是更多检索——堆砌更多上下文并不能修复有缺陷的推断。诊断你面对的是哪种失败——知识还是推理——是一项核心调试技能，而把二者混为一谈（用检索去解决推理问题，或用推理努力去弥补知识缺口）是一种常见且浪费的错误。最干净的智能体会将这些层分开：检索和记忆提供*什么是真的*，推理层决定*由此能推出什么*，评估（§11）则独立地检查两者。
 
-*目标篇幅：7,000 词。本节：约 8,700 词（经 `wc` 核实，含 2026 年 11 月更新）。*
+*目标篇幅：7,000 词。本节：约 9,900 词（经 `wc` 核实，含 2026 年 11 月和 12 月更新）。*
 
 ## 参考来源（2026 年 11 月更新）
 
@@ -410,3 +468,32 @@ ReAct 在现实世界中的局限，以及相应的缓解措施：
 - https://testingcatalog.com/deepseek-released-3-new-open-source-v4-models/
 - https://cntechpost.com/2026/05/20/alibaba-releases-qwen3-7-max-agent-model-tackle-complex-ai-workflows/
 - https://benchlm.ai/frontier-ai-models
+
+## 参考来源（2026 年 12 月更新）
+
+- https://www.anthropic.com/claude/fable
+- https://techstartups.com/2026/11/10/anthropic-launches-claude-fable-5-2-and-mythos-5-2-its-most-advanced-ai-models-for-coding-science-and-cybersecurity/
+- https://www.macrumors.com/2026/11/09/anthropic-launches-claude-fable-5-2/
+- https://www.layer3labs.io/guides/claude-fable-5-2-benchmarks
+- https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531
+- https://gcn.com/openai-gpt-6-2-astra-sol/23366/
+- https://www.esecurityplanet.com/news/news-openai-gpt-6-cyber-security-benchmarks/
+- https://cyberscoop.com/openai-gpt-6-cyber-security-model/
+- https://openai.com/index/gpt-6-astra/
+- https://alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max
+- https://home.alibabagroup.com/document-2021044032125272064
+- https://rits.shanghai.nyu.edu/ai/qwen3-8-2-4t-a95b-alibaba-open-weights-its-max-tier-flagship/
+- https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
+- https://af.net/realtime/claude-fable-5-2-reaches-80-2-on-hle-diamond-benchmark/
+- https://metr.org/blog/2026-11-20-q4-2026-capability-update/
+- https://fourweekmba.com/ai-metr-claude-gpt-6-task-horizons-double-every-3-6-months/
+- https://nglobenews.com/en/article/us-metr-ai-time-horizon-40-hours-2026-11-22
+- https://arcprize.org/blog/astra
+- https://arcprize.org/blog/arc-prize-2026-milestone-1
+- https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3
+- https://research.meta.ai/blog/muse-wonder
+- https://x.com/AIatMeta/status/2109691148943999167
+- https://www.yottalabs.ai/post/kimi-k3-1-pro-specs-price-open-weights-benchmarks
+- https://felloai.com/all-we-know-so-far-about-grok-5/
+- https://geotoolbox.ai/blog/grok-5
+- https://www.yottalabs.ai/post/deepseek-v4-release-date-specs-how-to-access-2026
