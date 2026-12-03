@@ -2,8 +2,8 @@
 
 *How agents get the facts they need. Agentic RAG, knowledge freshness, and hybrid
 retrieval — and why retrieval, not generation, is now the bottleneck. Target: 6,000 words.
-Current as of November 2026 (snapshot of July 22, 2026, updated with developments through early
-November 2026).*
+Current as of early December 2026 (builds on the snapshot of July 22, 2026, with updates through
+early November and early December 2026).*
 
 > **Reader's orientation.** This layer is where "the model doesn't know our data" gets
 > solved. It is technically mature but operationally demanding: the pattern is settled,
@@ -34,6 +34,82 @@ a grounded system comes far more from better retrieval than from a better genera
 is why this "mature" layer still gets enormous engineering attention — the pattern is
 settled, but getting retrieval *right* for a specific corpus and agent is hard, ongoing
 work.
+
+---
+
+## What changed since November 2026 (December 2026 update)
+
+This month's retrieval news came mostly from the platforms around the search-API startups, not
+from the startups themselves. Microsoft (at Ignite) and AWS (at re:Invent) both shipped
+**knowledge layers for agents**. These services compile enterprise data into a governed graph
+or index once and then serve it to any agent, with permissions and source citations built in.
+Pinecone had already moved the same way with Nexus, which went GA in August; the November update
+missed it. The agent-search APIs kept competing on price, and an independent multimodal data
+layer (LanceDB) raised a large round. Three earlier 2026 items that the November update missed
+are included below.
+
+- **2026-04-22 (missed earlier): Google made Gemini Embedding 2 generally available.** It is
+  Google's first natively multimodal embedding model. It uses Matryoshka dimensions (3,072 by
+  default) and had been in preview since March 10 *(official)*.
+  [Google Cloud docs](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/embedding-2)
+- **2026-08-06 (missed earlier): Pinecone made Nexus generally available.** Nexus is a
+  "knowledge engine for agents" that sits above Pinecone's vector database. It compiles
+  enterprise data into governed, agent-ready knowledge once, serves cited answers in a single
+  call, and runs in the customer's own cloud. Pinecone reports a top score of 47.4% on Sierra's
+  τ-Knowledge benchmark and 74% lower cost per task than a frontier-model agent without Nexus.
+  Both figures are vendor-reported *(official)*.
+  [Pinecone](https://www.pinecone.io/newsroom/general-availability-of-pinecone-nexus-proves-knowledge-drives-real-outcomes-for-agentic-ai/)
+- **2026-10-27 (missed earlier): Pinecone released pg_pinecone.** It is an Apache-2.0
+  open-source Postgres extension that adds Pinecone-style search over Postgres data *(official)*.
+  [Unite.AI](https://unite.ai/pinecone-releases-pg-pinecone-an-open-source-postgres-search-extension)
+- **2026-11-05: Perplexity cut Agent API prices and added an "ultra" effort level.** Every effort
+  preset now costs less per query, and the xhigh preset's output cap rose from 128K to 512K
+  tokens *(official changelog)*. Third-party reports put the cut for the medium preset at close
+  to 90% *(inferred)*.
+  [Perplexity changelog](https://docs.perplexity.ai/changelog/changelog)
+- **2026-11-08 to 11-13: Exa cut a price and opened an EU region.** A pricing tracker reports
+  that Exa cut its Monitors API price by 87% *(inferred)*. On November 13, Exa Search became
+  available in the EU with data residency *(official changelog)*.
+  [Exa changelog](https://exa.ai/docs/changelog)
+- **2026-11-10 to 11-12: Pinecone's integrated embedding added OpenAI text-embedding-3 and
+  Gemini Embedding 2.** The database can now embed in-line with third-party models as well as
+  its own *(official)*.
+  [Pinecone newsroom](https://www.pinecone.io/newsroom/)
+- **2026-11-17: Microsoft added knowledge graphs and a retrieval-planning model to Foundry IQ
+  (Ignite).** Both are in public preview. Microsoft Retriever 1 is a specialized model that
+  plans each search at lower cost, so no frontier model is needed for the retrieval plan.
+  The cost claims are Microsoft's own. Ignite coverage also reports that Microsoft IQ, which
+  combines Work IQ, Fabric IQ, Foundry IQ and Web IQ, is now generally available *(official for
+  the previews; Microsoft IQ GA inferred)*.
+  [Microsoft Tech Community](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-introducing-knowledge-graphs-engineered-for-agents/4572683) ·
+  [InfoWorld](https://www.infoworld.com/article/4250726/microsoft-adds-knowledge-graphs-retrieval-model-to-foundry-iq-for-better-ai-grounding.html)
+- **2026-11-17: LanceDB raised a $57.5M Series B, led by Bessemer Venture Partners and
+  Innovation Endeavors.** LanceDB is an open-source multimodal "lakehouse" used for retrieval
+  and training data. Its total funding is about $98.5M, and it reports more than 10x revenue
+  growth year on year *(inferred, press-reported)*.
+  [Unite.AI](https://unite.ai/lancedb-raises-57-5m-series-b-to-expand-its-multimodal-ai-lakehouse)
+- **2026-12-02: AWS made AWS Context generally available (re:Invent).** AWS Context builds a
+  governed "context graph" over company data and documents and exposes it to any agent through
+  a hosted MCP server. Agents inherit their existing IAM permissions, and results trace back to
+  their sources. Ontologies and Snowflake/Databricks catalog support are still in preview
+  *(official announcement; date and details from press coverage, inferred)*.
+  [ITPro](https://www.itpro.com/artificial-intelligence/agentic-ai/business-context-is-a-fundamental-requirement-for-effective-ai-agents-heres-how-aws-aims-to-bridge-glaring-gaps) ·
+  [Caylent](https://caylent.com/blog/aws-context-aws-automated-knowledge-graph-for-ai-agents)
+- **Through early December: the Artificial Analysis Search Index kept growing.** It launched with
+  7 providers and now lists about a dozen, with Perplexity Search (medium) still on top at 80
+  *(inferred; scores are snapshots)*.
+  [Artificial Analysis](https://artificialanalysis.ai/agents/search-api)
+- *Confidence upgrade.* Parallel's own announcement confirms its $100M Series B at a $2B
+  valuation, led by Sequoia, so that November item moves from *inferred* to *official*.
+  [Parallel](https://parallel.ai/blog/series-b)
+
+**Net read.** A new tier is forming between the vector database and the agent: a compiled,
+governed *knowledge layer* (Pinecone Nexus, Microsoft Foundry IQ, AWS Context). It packages the
+things this section says matter most as one managed service: permissions, citations, graph and
+structure-aware retrieval, and freshness. That weakens the claim that the substrate is purely a
+race to the bottom. Vector-DB vendors are moving up the stack, and the hyperscalers are bundling
+the same idea into their clouds. Agent-search APIs, meanwhile, are competing on price, as the
+November update predicted.
 
 ---
 
@@ -316,7 +392,10 @@ with the rise of **agent-oriented search APIs** distinct from consumer search:
 
 This web-search layer is a real and growing market, and a richly valued one. Exa
 ($2.2B, May 2026) and Parallel ($2B, April 2026) are both valued at about $2B or more, and
-Nebius bought Tavily for a reported ~$275M *(inferred)*. It sits at the intersection of
+Nebius bought Tavily for a reported ~$275M *(inferred)*. By late 2026 it had also become a
+price war. Exa added a cheaper Lite tier in October, and in November Perplexity cut Agent API
+prices at every effort level *(official)* while Exa reportedly cut its Monitors API price by
+87% *(inferred)*. It sits at the intersection of
 retrieval (§07), tool use (§04), and the model vendors' native capabilities (all frontier
 vendors now offer web search as a built-in agent tool). It is also where the "retrieval as
 a live tool the agent calls" framing is most natural — web search is definitionally a live
@@ -339,19 +418,23 @@ APIs**, and the **model vendors' native retrieval**. It is a dense, commoditizin
 | **Glean** | Enterprise search/RAG | shipped-reliable | Work-wide search + agents | $7.2B at June 2025 Series F (official); later round rumoured, unconfirmed (speculative) | Enterprise knowledge graph + connectors | Vectara, Onyx, MS |
 | **Cohere (Rerank/Embed)** | Model provider | shipped-reliable | Reranking + embeddings | Embed 5 Pro/Fast (Sep 2026), Rerank 4 (official) | Multimodal embeddings; Pro/Fast share one vector space | Voyage, OpenAI, Google embed |
 | **Voyage AI (MongoDB)** | Embeddings/rerank | shipped-reliable | Embeddings + rerankers | MongoDB-owned; Voyage 4 family incl. open-weights nano (Jan 2026; official) | High-quality domain embeddings, in-DB auto-embedding | Cohere, OpenAI |
-| **Exa** | Agent search API | shipped-reliable | Web search + research agent | $250M Series C at $2.2B (May 2026); Exa 3.0 (Oct 2026) (official) | Embedding-based web index; Lite tier, Dynamic Highlights | Parallel, Perplexity, Tavily |
+| **Exa** | Agent search API | shipped-reliable | Web search + research agent | $250M Series C at $2.2B (May 2026); Exa 3.0 (Oct 2026); EU availability (Nov 2026) (official) | Embedding-based web index; Lite tier, Dynamic Highlights | Parallel, Perplexity, Tavily |
 | **Tavily (Nebius)** | Agent search API | shipped-reliable | Web search + extract | Acquired by Nebius, announced Feb 2026 (official); ~$275M reported (inferred) | Search+extract bundled with an AI cloud | Exa, Parallel, Brave API |
-| **Perplexity (API)** | Search/answer | shipped-reliable | Search API + Agent API | Sonar chat completions retired Sep 27, 2026 → Agent API (official) | Own web index; multi-model agent endpoint w/ citations | Exa, Parallel, vendor web search |
-| **Parallel Web Systems** | Agent search API | shipped-reliable | Search, extract, deep-research tasks | $100M Series B at $2B, Sequoia-led (Apr 2026; inferred) | Web APIs designed for agents, incl. Task/Monitor | Exa, Perplexity, Tavily |
+| **Perplexity (API)** | Search/answer | shipped-reliable | Search API + Agent API | Sonar chat completions retired Sep 27, 2026 → Agent API; price cuts and "ultra" effort level Nov 5, 2026 (official) | Own web index; multi-model agent endpoint w/ citations | Exa, Parallel, vendor web search |
+| **Parallel Web Systems** | Agent search API | shipped-reliable | Search, extract, deep-research tasks | $100M Series B at $2B, Sequoia-led (Apr 2026; official) | Web APIs designed for agents, incl. Task/Monitor | Exa, Perplexity, Tavily |
 | **LlamaIndex** | RAG framework | shipped-reliable | RAG/agentic-doc framework | ~$60M (official) | Data/document-centric RAG orchestration | LangChain, Haystack |
 | **Onyx (ex-Danswer)** | OSS enterprise RAG | shipped-reliable | Self-hostable enterprise RAG | OSS + connectors (inferred) | Open-source enterprise search/RAG | Glean, Vectara |
-| **Pinecone / Weaviate / Qdrant** | Vector DB | shipped-reliable | Retrieval substrate | Ubiquitous (official); Qdrant $50M Series B Mar 2026 (inferred) | Vector storage + hybrid search | each other |
+| **Pinecone / Weaviate / Qdrant / LanceDB** | Vector DB | shipped-reliable | Retrieval substrate | Ubiquitous (official); Qdrant $50M Series B Mar 2026; LanceDB $57.5M Series B Nov 2026 (inferred) | Vector storage + hybrid search; LanceDB multimodal lakehouse | each other |
+| **Pinecone Nexus** | Knowledge layer | demoed→reliable | Compiled, governed knowledge for agents | GA Aug 6, 2026; τ-Knowledge results vendor-reported (official) | Vector-DB vendor moving up the stack; runs in the customer's cloud | Foundry IQ, AWS Context, Glean |
+| **Microsoft Foundry IQ / AWS Context** | Hyperscaler knowledge layer | demoed→reliable | Agent knowledge graphs + retrieval over enterprise data | Foundry IQ knowledge graphs + Microsoft Retriever 1 preview (Nov 17, 2026; official); AWS Context GA at re:Invent (Dec 2026; inferred) | Bundled with the cloud; inherits cloud permissions; MCP access (AWS) | Pinecone Nexus, Glean, standalone RAG |
 | **Elastic / OpenSearch** | Search engine | shipped-reliable | Hybrid (BM25+vector) | Mature search infra (official) | BM25 heritage + added vectors | vector DBs |
 | **Model-vendor retrieval** | Native | shipped-reliable | Built-in web/file search | OpenAI/Anthropic/Google; Gemini File Search went multimodal in May 2026 (official) | Retrieval bundled with the model | standalone RAG |
-| **Graph-RAG (Microsoft GraphRAG, Neo4j)** | Graph retrieval | demoed→reliable | Graph-augmented retrieval | MS GraphRAG, Neo4j (official) | Retrieval over knowledge graphs | vector RAG |
+| **Graph-RAG (Microsoft GraphRAG, Neo4j)** | Graph retrieval | demoed→reliable | Graph-augmented retrieval | MS GraphRAG, Neo4j (official); graph retrieval now also a hyperscaler feature (Foundry IQ, AWS Context) | Retrieval over knowledge graphs | vector RAG |
 
-That is fifteen entries spanning platforms, model providers, search APIs, and
+That is seventeen entries spanning platforms, model providers, search APIs, and
 substrate. Parallel was added in November 2026, and Tavily is now marked as Nebius-owned.
+Pinecone Nexus and the hyperscaler knowledge layers (Microsoft Foundry IQ, AWS Context) were
+added in December 2026, and LanceDB joined the vector-DB row.
 The structural read: **retrieval is a layered, commoditizing
 market where the substrate (vector DBs, search engines) is a race to the bottom, the
 model pieces (embeddings, rerankers) are a small oligopoly (Cohere, Voyage, OpenAI), and
@@ -369,6 +452,16 @@ Parallel) raised enough capital to try to become their own layer. Our read is th
 agent-search tier is splitting. A few well-capitalized index owners with their own web
 crawl and index are separating from thin wrappers over someone else's index, and the
 wrappers are being acquired or squeezed *(inferred)*.
+
+*December 2026 addendum.* The substrate is moving up the stack. Pinecone, the best-known
+pure-play vector DB, now sells Nexus as a "knowledge engine" above its database, and it shipped
+an open-source Postgres extension (pg_pinecone) that meets Postgres users where their data
+already lives. In the same weeks Microsoft (Foundry IQ knowledge graphs and Microsoft
+Retriever 1) and AWS (AWS Context) productized the same idea inside their clouds. Our read is
+that the "platform" tier of this table is being contested from below by vector-DB vendors and
+from above by the hyperscalers. Independent enterprise-RAG platforms will have to win on
+connectors, cross-cloud reach and grounding quality rather than on the pipeline itself
+*(inferred)*.
 
 ---
 
@@ -464,8 +557,10 @@ consequential, sometimes-overlooked choice:
   differences are real and measurable. The 2026 refreshes kept the oligopoly intact and
   changed its shape. MongoDB shipped Voyage 4 (January 2026), whose lineup includes an
   open-weights nano model. Cohere shipped Embed 5 Pro/Fast (September 2026), natively
-  multimodal with Matryoshka dimensions up to 2,048 *(official)*. Each vendor claims
-  benchmark leadership over the other, so evaluate on your own corpus.
+  multimodal with Matryoshka dimensions up to 2,048 *(official)*. Google made Gemini
+  Embedding 2, its first natively multimodal embedding model, generally available in April
+  2026 *(official)*; the November update missed it. Each vendor claims benchmark leadership
+  over the others, so evaluate on your own corpus.
 - **Re-embedding cost on model change.** Switching embedding models means re-embedding the
   entire corpus — a real switching cost that creates lock-in to whatever model you
   indexed with. This is an underappreciated form of vendor lock-in in the retrieval layer.
@@ -506,6 +601,14 @@ the structure warrants it" judgment as everywhere else. Many mature systems use 
 graph+vector RAG: vector retrieval for the common semantic case, graph traversal for the
 relational subset.
 
+*December 2026 update.* The graph-construction cost is now being absorbed by managed
+services. Microsoft added knowledge graphs to Foundry IQ (public preview, November 2026), and
+AWS Context builds a governed "context graph" over company data automatically and exposes it to
+agents over MCP (GA at re:Invent, December 2026) *(official for Foundry IQ; AWS details from
+press coverage, inferred)*. That lowers the barrier to graph retrieval, but the
+staleness and extraction-quality questions above still apply. AWS Context lets humans review
+the graph before agents use it, which is an admission that automatic extraction needs checking.
+
 ## Multimodal retrieval
 
 As documents are increasingly visual (charts, diagrams, screenshots, scanned forms) and
@@ -525,7 +628,9 @@ The 2026 direction favors native multimodal retrieval for visually-rich domains 
 documents, technical manuals, medical imaging reports), tracking the general improvement
 in multimodal models. By November 2026 this was a shipped default, not an experiment.
 Cohere Embed 5 embeds text, images and mixed PDF pages into a single vector, and Gemini API
-File Search added multimodal corpora with page-level citations in May 2026 *(official)* — but text-based retrieval over parsed content remains the pragmatic
+File Search added multimodal corpora with page-level citations in May 2026 *(official)*.
+Google's Gemini Embedding 2 (GA April 2026) is natively multimodal too, and multimodal data
+stores such as LanceDB attracted fresh capital in November 2026 *(inferred)* — but text-based retrieval over parsed content remains the pragmatic
 default for mostly-textual corpora. As with §05's multimodal reasoning, the perception
 (parsing/embedding the visual) is often the weaker link, and better visual document
 understanding directly improves retrieval over real-world documents.
@@ -573,7 +678,9 @@ don't measure.
 - **↔ Identity (§13).** Enterprise retrieval must respect *permissions* — an agent
   retrieving for user A must not surface documents A isn't allowed to see. Permission-
   aware retrieval (only retrieve what the requesting principal may access) is a hard,
-  essential enterprise requirement that naive RAG ignores.
+  essential enterprise requirement that naive RAG ignores. The December 2026 hyperscaler
+  knowledge layers build this in: AWS Context agents inherit their existing IAM permissions,
+  and Foundry IQ enforces sensitivity labels in preview *(inferred)*.
 
 ---
 
@@ -676,7 +783,9 @@ grounded accuracy, and the frontier is freshness, permission-awareness, multimod
 retrieval, and knowing when *not* to retrieve. The second half of 2026 added two things.
 The agent web-search tier got independent measurement (the Artificial Analysis Search
 Index, August 2026). It also went through a round of consolidation: Nebius bought
-Tavily, and Google DeepMind took Contextual AI's team.
+Tavily, and Google DeepMind took Contextual AI's team. By December 2026 a further layer had
+appeared: managed *knowledge layers* that compile enterprise data for agents (Pinecone Nexus,
+Microsoft Foundry IQ's knowledge graphs, AWS Context).
 
 The arc rhymes with the rest of the stack — an over-hyped naive version (2023 vector RAG)
 gave way to sober engineering (2024 pipelines) and then to the agentic reframing (2025–26)
@@ -692,7 +801,9 @@ pattern into a reliable production capability.
   shift from "retrieve once, fixed" to "retrieve as an adaptive tool with iterate/verify"
   continues; naive one-shot RAG becomes the low-end default only. — *Nov 2026: on track.
   Search vendors are now shipping agentic deep-research modes as products (Exa Agent /
-  Agent Ultra, Parallel Task API, Perplexity Agent API).*
+  Agent Ultra, Parallel Task API, Perplexity Agent API).* — *Dec 2026: on track. Retrieval
+  planning is becoming its own model: Microsoft Retriever 1 (preview) plans searches without
+  a frontier model, and Perplexity added an "ultra" effort level for its broadest research.*
 - **Hybrid + rerank + query rewriting is the settled quality pipeline** *(official; high
   confidence).* This stack is standard and stable; the debate is over how much agentic
   looping to add on top, not over the core pipeline. — *Nov 2026: confirmed; no change.*
@@ -708,23 +819,34 @@ pattern into a reliable production capability.
   per-user permissions and providing audit/citation trails moves from nice-to-have to
   mandatory — a differentiator for enterprise RAG platforms over raw vector search. —
   *Nov 2026: not yet resolved. No new standard has emerged; this is still each platform's
-  own feature.*
+  own feature.* — *Dec 2026: partial progress. The hyperscaler knowledge layers ship
+  permission inheritance as a default (AWS Context uses existing IAM permissions; Foundry IQ
+  enforces sensitivity labels in preview), but there is still no cross-vendor standard.*
 - **The model vendors keep bundling retrieval** *(official; high confidence).* Native web/
   file search bundled with models pressures the low end; standalone value concentrates in
   enterprise grounding (connectors, permissions, governance, quality) and specialized
   reranking/embedding models. — *Nov 2026: confirmed and extended. Google's File Search
   went multimodal, labs and clouds absorbed retrieval startups (Contextual AI's team to
   Google DeepMind; Tavily to Nebius), and Perplexity turned its API into a multi-model
-  agent endpoint.*
+  agent endpoint.* — *Dec 2026: extended to the clouds. Microsoft (Foundry IQ knowledge
+  graphs, Microsoft IQ) and AWS (AWS Context) now bundle managed enterprise knowledge layers,
+  not just file search.*
 - **New (Nov 2026): Agent-search APIs compete on cost per task and token efficiency, not
   raw quality** *(inferred; medium-high confidence).* On the independent Search Index the
   top providers are within a few points of each other. Expect price cuts (for example
   Exa's Lite tier), token-budgeted snippets instead of full pages, and bundling with
-  inference clouds to decide share through 2027.
+  inference clouds to decide share through 2027. — *Dec 2026: confirmed. Perplexity cut
+  Agent API prices at every effort level (Nov 5), and Exa reportedly cut its Monitors price.*
 - **New (Nov 2026): More acqui-licensing of retrieval startups by labs and clouds**
   *(speculative; medium confidence).* The Contextual AI and Tavily deals suggest
   independent RAG platforms without a proprietary index or data moat will be absorbed
-  rather than scale to IPO.
+  rather than scale to IPO. — *Dec 2026: no new deal this month. Independent data-layer
+  companies could still raise money (LanceDB, $57.5M Series B).*
+- **New (Dec 2026): A managed "knowledge layer" forms between the vector DB and the agent**
+  *(inferred; medium confidence).* Pinecone Nexus, Microsoft Foundry IQ and AWS Context all
+  compile enterprise data once (index, graph, permissions, citations) and serve it to any
+  agent, often over MCP. Expect vector-DB vendors to keep moving up into this tier, and
+  standalone RAG platforms to be squeezed between them and the hyperscalers through 2027.
 
 ---
 
@@ -789,8 +911,13 @@ by a portfolio of techniques (caching, retrieval, memory, context editing), not 
   index scores providers. Exa and Parallel are valued at about $2B or more, Tavily went to
   Nebius, and Perplexity moved its developers to an Agent API. Choose providers on
   cost per task and token efficiency as well as quality.
+- **(Dec 2026) A knowledge layer is forming above the vector DB.** Pinecone Nexus, Microsoft
+  Foundry IQ (knowledge graphs plus a retrieval-planning model) and AWS Context compile
+  enterprise data once, with permissions and citations, and serve it to any agent. Evaluate
+  them against a home-built pipeline on your own corpus, and watch the switching cost: the
+  compiled graph or index is the new lock-in.
 
-*Word count target: 6,000. This section: ~7,500 (approximate, via `wc`, including the November 2026 update).*
+*Word count target: 6,000. This section: ~9,300 (approximate, via `wc`, including the November and December 2026 updates).*
 
 ## Sources (November 2026 update)
 
@@ -809,3 +936,28 @@ by a portfolio of techniques (caching, retrieval, memory, context editing), not 
 - https://docs.cohere.com/changelog/embed-v5
 - https://cohere.com/blog/embed-5
 - https://www.marktechpost.com/2026/10/20/exa-3-0-search-api-lite/
+
+## Sources (December 2026 update)
+
+- https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/embedding-2
+- https://developers.googleblog.com/en/building-with-gemini-embedding-2/
+- https://www.pinecone.io/newsroom/general-availability-of-pinecone-nexus-proves-knowledge-drives-real-outcomes-for-agentic-ai/
+- https://docs.pinecone.io/guides/nexus/overview.md
+- https://unite.ai/pinecone-releases-pg-pinecone-an-open-source-postgres-search-extension
+- https://www.pinecone.io/newsroom/
+- https://docs.pinecone.io/release-notes/2026.md
+- https://docs.perplexity.ai/changelog/changelog
+- https://www.datastudios.org/post/perplexity-agent-api-ultra-effort-medium-cost-cut-almost-90-percent
+- https://exa.ai/docs/changelog
+- https://pricingsaas.com/companies/exa/diffs/2026W47
+- https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-introducing-knowledge-graphs-engineered-for-agents/4572683
+- https://www.infoworld.com/article/4250726/microsoft-adds-knowledge-graphs-retrieval-model-to-foundry-iq-for-better-ai-grounding.html
+- https://news.microsoft.com/events/ignite/2026/book-of-news/
+- https://www.jamesserra.com/archive/2026/12/microsoft-ignite-announcements-nov-2026/
+- https://unite.ai/lancedb-raises-57-5m-series-b-to-expand-its-multimodal-ai-lakehouse
+- https://www.citybiz.co/article/937925/lancedb-raises-57-5m-series-b-to-scale-multimodal-ai-data-infrastructure/
+- https://www.itpro.com/artificial-intelligence/agentic-ai/business-context-is-a-fundamental-requirement-for-effective-ai-agents-heres-how-aws-aims-to-bridge-glaring-gaps
+- https://caylent.com/blog/aws-context-aws-automated-knowledge-graph-for-ai-agents
+- https://dev.to/damogallagher/aws-context-is-ga-shared-business-knowledge-for-your-agents-setup-and-cost-2h5b
+- https://artificialanalysis.ai/agents/search-api
+- https://parallel.ai/blog/series-b

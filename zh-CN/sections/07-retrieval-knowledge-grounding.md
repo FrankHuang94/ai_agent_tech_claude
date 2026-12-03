@@ -3,7 +3,7 @@
 > **说明：** 本文为英文原文 [`sections/07-retrieval-knowledge-grounding.md`](../../sections/07-retrieval-knowledge-grounding.md) 的简体中文参考译文，仅供参考；如有出入，以英文原文为准。
 
 *智能体如何获得所需的事实。智能体式 RAG、知识新鲜度与混合检索——以及为什么如今的瓶颈在于检索而非生成。目标篇幅：6,000 词。
-内容截至 2026 年 11 月（基于 2026 年 7 月 22 日的快照，并补充了截至 2026 年 11 月初的进展）。*
+内容截至 2026 年 12 月初（基于 2026 年 7 月 22 日的快照，并补充了截至 2026 年 11 月初和 12 月初的进展）。*
 
 > **读者导引。** “模型不了解我们的数据”这一问题正是在这一层得到解决。它在技术上已经成熟，但在运营上要求很高：模式已经定型，然而能否针对特定语料库把检索*做对*，仍然决定了一个接地的智能体是值得信赖，还是会自信满满地引用错误内容。
 
@@ -14,6 +14,39 @@
 检索增强生成（RAG）最初是为解决一个特定问题而提出的：语言模型存在训练截止时间，也不了解你的私有数据，因此在生成之前先*检索*相关文档并将其放入上下文。这一基本模式——对语料库做嵌入、针对查询做向量检索、把排名靠前的结果塞进提示词——就是 2023 年“RAG”的含义，而如今它已是检索故事中*最不*有趣的部分。在执行摘要中，这一层的评分为 **成熟度 7.0/10、争议度 4.0/10**——一个正在商品化的层——但这个分数掩盖了一场真实的演变：面向*智能体*的检索与面向单轮问答的检索在本质上是不同的问题，而从“RAG 作为固定的预取流水线”转向“检索作为智能体所掌握的工具”，正是 2025–2026 年的标志性变化。
 
 整个领域反复强调的一个最重要的框架是：**在 2026 年，接地准确性的瓶颈在于检索，而非生成。** 模型能够流畅地生成并很好地推理；当一个接地的智能体给出错误答案时，原因绝大多数是*正确的信息没有被检索进上下文*，而不是模型在正确信息上推理出错。这颠倒了投入的方向：接地系统的边际改进更多来自更好的检索，而非更好的生成器。这也是为什么这一“成熟”层仍然获得大量工程关注——模式已经定型，但针对特定语料库和智能体把检索*做对*，是一项困难且持续的工作。
+
+---
+
+## 2026 年 11 月以来的变化（2026 年 12 月更新）
+
+本月的检索新闻主要来自搜索 API 初创公司周边的平台，而不是这些初创公司本身。Microsoft（在 Ignite 上）和 AWS（在 re:Invent 上）都推出了 **面向智能体的知识层**。这类服务把企业数据一次性编译成受治理的图谱或索引，再提供给任何智能体使用，并内置权限和来源引用。Pinecone 早已凭借 Nexus 朝同一方向迈进，Nexus 于 8 月 GA，但 11 月更新遗漏了它。智能体搜索 API 继续在价格上竞争，一个独立的多模态数据层（LanceDB）完成了一轮大额融资。以下还收录了 11 月更新遗漏的三项 2026 年早些时候的事件。
+
+- **2026-04-22（此前遗漏）：Google 将 Gemini Embedding 2 推向正式可用（GA）。** 它是 Google 首个原生多模态嵌入模型，采用 Matryoshka 维度（默认 3,072 维），自 3 月 10 日起处于预览阶段 *（official）*。
+  [Google Cloud docs](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/embedding-2)
+- **2026-08-06（此前遗漏）：Pinecone 将 Nexus 推向正式可用。** Nexus 是位于 Pinecone 向量数据库之上的“面向智能体的知识引擎”。它把企业数据一次性编译成受治理、可供智能体使用的知识，通过单次调用提供带引用的答案，并运行在客户自己的云中。Pinecone 报告称其在 Sierra 的 τ-Knowledge 基准测试上取得了 47.4% 的最高分，且单任务成本比不使用 Nexus 的前沿模型智能体低 74%。这两个数字均为厂商自报 *（official）*。
+  [Pinecone](https://www.pinecone.io/newsroom/general-availability-of-pinecone-nexus-proves-knowledge-drives-real-outcomes-for-agentic-ai/)
+- **2026-10-27（此前遗漏）：Pinecone 发布 pg_pinecone。** 这是一个 Apache-2.0 许可的开源 Postgres 扩展，为 Postgres 数据增加 Pinecone 风格的搜索 *（official）*。
+  [Unite.AI](https://unite.ai/pinecone-releases-pg-pinecone-an-open-source-postgres-search-extension)
+- **2026-11-05：Perplexity 下调 Agent API 价格，并新增“ultra”投入档位。** 每个投入预设的单次查询成本都有所降低，xhigh 预设的输出上限从 128K 提高到 512K token *（official changelog）*。第三方报道称 medium 预设的降幅接近 90% *（inferred）*。
+  [Perplexity changelog](https://docs.perplexity.ai/changelog/changelog)
+- **2026-11-08 至 11-13：Exa 下调一项价格并开放欧盟区域。** 一个定价追踪网站报道称，Exa 将其 Monitors API 价格下调了 87% *（inferred）*。11 月 13 日，Exa Search 在欧盟上线并支持数据驻留 *（official changelog）*。
+  [Exa changelog](https://exa.ai/docs/changelog)
+- **2026-11-10 至 11-12：Pinecone 的集成嵌入新增对 OpenAI text-embedding-3 和 Gemini Embedding 2 的支持。** 该数据库现在除自有模型外，也能在线调用第三方模型进行嵌入 *（official）*。
+  [Pinecone newsroom](https://www.pinecone.io/newsroom/)
+- **2026-11-17：Microsoft 为 Foundry IQ 增加知识图谱和一个检索规划模型（Ignite）。** 两者均处于公开预览阶段。Microsoft Retriever 1 是一个专用模型，能以更低成本规划每次搜索，因此检索规划无需部署前沿模型。成本方面的说法来自 Microsoft 自己。Ignite 相关报道还称，整合了 Work IQ、Fabric IQ、Foundry IQ 和 Web IQ 的 Microsoft IQ 现已正式可用 *（预览功能为 official；Microsoft IQ 的 GA 为 inferred）*。
+  [Microsoft Tech Community](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-introducing-knowledge-graphs-engineered-for-agents/4572683) ·
+  [InfoWorld](https://www.infoworld.com/article/4250726/microsoft-adds-knowledge-graphs-retrieval-model-to-foundry-iq-for-better-ai-grounding.html)
+- **2026-11-17：LanceDB 完成 5,750 万美元 B 轮融资，由 Bessemer Venture Partners 和 Innovation Endeavors 领投。** LanceDB 是一个开源的多模态“湖仓”（lakehouse），用于检索和训练数据。其累计融资约 9,850 万美元，并称收入同比增长超过 10 倍 *（inferred，媒体报道）*。
+  [Unite.AI](https://unite.ai/lancedb-raises-57-5m-series-b-to-expand-its-multimodal-ai-lakehouse)
+- **2026-12-02：AWS 将 AWS Context 推向正式可用（re:Invent）。** AWS Context 在公司数据和文档之上构建受治理的“上下文图谱”（context graph），并通过托管的 MCP 服务器提供给任何智能体。智能体继承其现有的 IAM 权限，结果可追溯到来源。本体（ontologies）以及 Snowflake/Databricks 目录支持仍处于预览阶段 *（official 公告；日期和细节来自媒体报道，inferred）*。
+  [ITPro](https://www.itpro.com/artificial-intelligence/agentic-ai/business-context-is-a-fundamental-requirement-for-effective-ai-agents-heres-how-aws-aims-to-bridge-glaring-gaps) ·
+  [Caylent](https://caylent.com/blog/aws-context-aws-automated-knowledge-graph-for-ai-agents)
+- **截至 12 月初：Artificial Analysis Search Index 持续扩容。** 它上线时涵盖 7 家提供商，现已列出约十几家，Perplexity Search（medium）仍以 80 分居首 *（inferred；分数为快照）*。
+  [Artificial Analysis](https://artificialanalysis.ai/agents/search-api)
+- *置信度上调。* Parallel 自己的公告证实了其以 20 亿美元估值完成、由 Sequoia 领投的 1 亿美元 B 轮融资，因此 11 月的这一条目从 *inferred* 上调为 *official*。
+  [Parallel](https://parallel.ai/blog/series-b)
+
+**综合判断。** 在向量数据库和智能体之间，一个新的层级正在形成：经过编译、受治理的*知识层*（Pinecone Nexus、Microsoft Foundry IQ、AWS Context）。它把本节认为最重要的东西打包成一项托管服务：权限、引用、图谱与结构感知检索，以及新鲜度。这削弱了“底层纯粹是一场逐底竞争”的说法。向量数据库厂商正在向技术栈上层移动，超大规模云厂商也在把同样的理念捆绑进各自的云中。与此同时，智能体搜索 API 正如 11 月更新所预测的那样，在价格上展开竞争。
 
 ---
 
@@ -138,7 +171,7 @@ flowchart TD
 - 价值在于*面向智能体消费的提取与排序质量*——没有广告/导航杂质的干净内容、针对问答而非人类浏览调优的相关性，以及通常内置的摘要功能。以网络为依据的智能体需要的是*内容*，而不是十条蓝色链接。
 - 新鲜度是内在的（网络是实时的），这正是其吸引力所在——网络接地是智能体获取比其训练数据更新、也比任何内部索引更新的信息的途径。
 
-这一网络搜索层是一个真实且不断增长的市场，估值也很高。Exa（22 亿美元，2026 年 5 月）和 Parallel（20 亿美元，2026 年 4 月）的估值都在约 20 亿美元或以上，Nebius 以据报道约 2.75 亿美元收购了 Tavily *（inferred）*。它位于检索（§07）、工具使用（§04）与模型厂商原生能力的交汇处（所有前沿厂商现在都把网络搜索作为内置的智能体工具提供）。它也是“检索作为智能体调用的实时工具”这一框架最自然的场景——网络搜索在定义上就是实时检索工具，而非预先构建的索引。
+这一网络搜索层是一个真实且不断增长的市场，估值也很高。Exa（22 亿美元，2026 年 5 月）和 Parallel（20 亿美元，2026 年 4 月）的估值都在约 20 亿美元或以上，Nebius 以据报道约 2.75 亿美元收购了 Tavily *（inferred）*。到 2026 年底，它还演变成了一场价格战：Exa 在 10 月推出了更便宜的 Lite 档位；11 月，Perplexity 下调了所有投入档位的 Agent API 价格 *（official）*，Exa 据报道将其 Monitors API 价格下调了 87% *（inferred）*。它位于检索（§07）、工具使用（§04）与模型厂商原生能力的交汇处（所有前沿厂商现在都把网络搜索作为内置的智能体工具提供）。它也是“检索作为智能体调用的实时工具”这一框架最自然的场景——网络搜索在定义上就是实时检索工具，而非预先构建的索引。
 
 ---
 
@@ -155,20 +188,24 @@ flowchart TD
 | **Glean** | 企业搜索/RAG | shipped-reliable | 全工作范围搜索 + 智能体 | 2025 年 6 月 F 轮估值 72 亿美元（official）；后续一轮融资有传闻，未经证实（speculative） | 企业知识图谱 + 连接器 | Vectara, Onyx, MS |
 | **Cohere (Rerank/Embed)** | 模型提供商 | shipped-reliable | 重排序 + 嵌入 | Embed 5 Pro/Fast（2026 年 9 月）、Rerank 4（official） | 多模态嵌入；Pro/Fast 共享同一向量空间 | Voyage, OpenAI, Google embed |
 | **Voyage AI (MongoDB)** | 嵌入/重排序 | shipped-reliable | 嵌入 + 重排序器 | 归 MongoDB 所有；Voyage 4 系列含开放权重 nano 模型（2026 年 1 月；official） | 高质量领域嵌入，数据库内自动嵌入 | Cohere, OpenAI |
-| **Exa** | 智能体搜索 API | shipped-reliable | 网络搜索 + 研究型智能体 | 以 22 亿美元估值完成 2.5 亿美元 C 轮（2026 年 5 月）；Exa 3.0（2026 年 10 月）（official） | 基于嵌入的网络索引；Lite 档位、Dynamic Highlights | Parallel, Perplexity, Tavily |
+| **Exa** | 智能体搜索 API | shipped-reliable | 网络搜索 + 研究型智能体 | 以 22 亿美元估值完成 2.5 亿美元 C 轮（2026 年 5 月）；Exa 3.0（2026 年 10 月）；在欧盟上线（2026 年 11 月）（official） | 基于嵌入的网络索引；Lite 档位、Dynamic Highlights | Parallel, Perplexity, Tavily |
 | **Tavily (Nebius)** | 智能体搜索 API | shipped-reliable | 网络搜索 + 提取 | 被 Nebius 收购，2026 年 2 月宣布（official）；据报道约 2.75 亿美元（inferred） | 搜索+提取与 AI 云捆绑 | Exa, Parallel, Brave API |
-| **Perplexity (API)** | 搜索/问答 | shipped-reliable | Search API + Agent API | Sonar 聊天补全于 2026 年 9 月 27 日停用 → Agent API（official） | 自有网络索引；带引用的多模型智能体端点 | Exa, Parallel, 厂商网络搜索 |
-| **Parallel Web Systems** | 智能体搜索 API | shipped-reliable | 搜索、提取、深度研究任务 | 以 20 亿美元估值完成 1 亿美元 B 轮，Sequoia 领投（2026 年 4 月；inferred） | 专为智能体设计的网络 API，含 Task/Monitor | Exa, Perplexity, Tavily |
+| **Perplexity (API)** | 搜索/问答 | shipped-reliable | Search API + Agent API | Sonar 聊天补全于 2026 年 9 月 27 日停用 → Agent API；2026 年 11 月 5 日降价并新增“ultra”投入档位（official） | 自有网络索引；带引用的多模型智能体端点 | Exa, Parallel, 厂商网络搜索 |
+| **Parallel Web Systems** | 智能体搜索 API | shipped-reliable | 搜索、提取、深度研究任务 | 以 20 亿美元估值完成 1 亿美元 B 轮，Sequoia 领投（2026 年 4 月；official） | 专为智能体设计的网络 API，含 Task/Monitor | Exa, Perplexity, Tavily |
 | **LlamaIndex** | RAG 框架 | shipped-reliable | RAG/智能体式文档框架 | 约 6,000 万美元（official） | 以数据/文档为中心的 RAG 编排 | LangChain, Haystack |
 | **Onyx (ex-Danswer)** | 开源企业 RAG | shipped-reliable | 可自托管的企业 RAG | 开源 + 连接器（inferred） | 开源企业搜索/RAG | Glean, Vectara |
-| **Pinecone / Weaviate / Qdrant** | 向量数据库 | shipped-reliable | 检索底层 | 无处不在（official）；Qdrant 2026 年 3 月 5,000 万美元 B 轮（inferred） | 向量存储 + 混合搜索 | 彼此互为对手 |
+| **Pinecone / Weaviate / Qdrant / LanceDB** | 向量数据库 | shipped-reliable | 检索底层 | 无处不在（official）；Qdrant 2026 年 3 月 5,000 万美元 B 轮；LanceDB 2026 年 11 月 5,750 万美元 B 轮（inferred） | 向量存储 + 混合搜索；LanceDB 为多模态湖仓 | 彼此互为对手 |
+| **Pinecone Nexus** | 知识层 | demoed→reliable | 面向智能体的已编译、受治理知识 | 2026 年 8 月 6 日 GA；τ-Knowledge 结果为厂商自报（official） | 向量数据库厂商向技术栈上层移动；运行在客户自己的云中 | Foundry IQ, AWS Context, Glean |
+| **Microsoft Foundry IQ / AWS Context** | 超大规模云厂商知识层 | demoed→reliable | 企业数据之上的智能体知识图谱 + 检索 | Foundry IQ 知识图谱 + Microsoft Retriever 1 预览（2026 年 11 月 17 日；official）；AWS Context 在 re:Invent 上 GA（2026 年 12 月；inferred） | 与云捆绑；继承云权限；通过 MCP 访问（AWS） | Pinecone Nexus, Glean, 独立 RAG |
 | **Elastic / OpenSearch** | 搜索引擎 | shipped-reliable | 混合（BM25+向量） | 成熟的搜索基础设施（official） | BM25 传统 + 新增向量能力 | 向量数据库 |
 | **模型厂商检索** | 原生 | shipped-reliable | 内置网络/文件搜索 | OpenAI/Anthropic/Google；Gemini File Search 于 2026 年 5 月支持多模态（official） | 检索与模型捆绑 | 独立 RAG |
-| **Graph-RAG (Microsoft GraphRAG, Neo4j)** | 图检索 | demoed→reliable | 图增强检索 | MS GraphRAG、Neo4j（official） | 基于知识图谱的检索 | 向量 RAG |
+| **Graph-RAG (Microsoft GraphRAG, Neo4j)** | 图检索 | demoed→reliable | 图增强检索 | MS GraphRAG、Neo4j（official）；图检索现在也成了超大规模云厂商的功能（Foundry IQ、AWS Context） | 基于知识图谱的检索 | 向量 RAG |
 
-以上共十五个条目，涵盖平台、模型提供商、搜索 API 和底层基础设施。Parallel 于 2026 年 11 月新增，Tavily 现已标注为归 Nebius 所有。结构性解读：**检索是一个分层且正在商品化的市场：底层（向量数据库、搜索引擎）是一场逐底竞争；模型组件（嵌入、重排序器）是一个小型寡头市场（Cohere、Voyage、OpenAI）；而差异化价值在于为企业整合连接器、流水线、治理与接地质量的*平台*（Glean、Contextual AI、Vectara）。** 与记忆和编排一样，模型厂商捆绑检索（原生网络/文件搜索）对低端形成压力，而具备安全、权限和连接器的企业级接地 RAG 仍是一个真实且可防守的市场。
+以上共十七个条目，涵盖平台、模型提供商、搜索 API 和底层基础设施。Parallel 于 2026 年 11 月新增，Tavily 现已标注为归 Nebius 所有。Pinecone Nexus 和超大规模云厂商的知识层（Microsoft Foundry IQ、AWS Context）于 2026 年 12 月新增，LanceDB 并入向量数据库一行。结构性解读：**检索是一个分层且正在商品化的市场：底层（向量数据库、搜索引擎）是一场逐底竞争；模型组件（嵌入、重排序器）是一个小型寡头市场（Cohere、Voyage、OpenAI）；而差异化价值在于为企业整合连接器、流水线、治理与接地质量的*平台*（Glean、Contextual AI、Vectara）。** 与记忆和编排一样，模型厂商捆绑检索（原生网络/文件搜索）对低端形成压力，而具备安全、权限和连接器的企业级接地 RAG 仍是一个真实且可防守的市场。
 
 *2026 年 11 月补充。* 2026 年的交易显示，外围各层正从两个方向被吸纳。基础设施云厂商在收购智能体搜索层：Nebius 收购了 Tavily。前沿实验室通过授权加聘用交易获取 RAG 平台人才：Google DeepMind 与 Contextual AI。与此同时，最强的独立搜索 API（Exa、Parallel）筹集了足够的资本，试图自成一层。我们的判断是，智能体搜索层正在分化：少数资本雄厚、拥有自有网络爬取和索引的索引所有者，正在与依附于他人索引的薄封装层拉开距离，而后者正被收购或挤压 *（inferred）*。
+
+*2026 年 12 月补充。* 底层正在向技术栈上层移动。最知名的纯向量数据库厂商 Pinecone 如今在其数据库之上销售作为“知识引擎”的 Nexus，并发布了一个开源 Postgres 扩展（pg_pinecone），在 Postgres 用户数据所在之处满足他们的需求。同一时期，Microsoft（Foundry IQ 知识图谱和 Microsoft Retriever 1）和 AWS（AWS Context）在各自的云中把同一理念产品化。我们的判断是，本表中的“平台”层正受到来自下方（向量数据库厂商）和上方（超大规模云厂商）的双重挤压。独立的企业 RAG 平台将不得不依靠连接器、跨云覆盖和接地质量取胜，而不是依靠流水线本身 *（inferred）*。
 
 ---
 
@@ -203,7 +240,7 @@ flowchart TD
 
 - **质量参差不齐，且对领域敏感。** 通用嵌入模型在领域术语占主导的专业内容（法律、医疗、代码）上可能检索效果不佳。针对领域调优或领域专用的嵌入（以及在你自己的数据上微调的嵌入）在专业语料库上可以大幅超越通用嵌入。
 - **维度与成本。** 维度更高的嵌入能捕捉更多信息，但存储和检索成本更高；*Matryoshka* 嵌入（允许截断到更少的维度，质量平缓下降）让团队可以在同一个模型上以质量换取成本/速度。存储与检索成本随维度 × 语料库规模增长，这在大规模时很重要。
-- **提供商寡头格局。** 高质量的嵌入和重排序模型是一个小市场——Cohere、Voyage（现属 MongoDB）、OpenAI、Google，以及少数强大的开源模型（BGE/GTE 系列）。这是检索技术栈中少数真正呈寡头格局的部分之一，因为训练出色的嵌入模型很难，而质量差异真实且可衡量。2026 年的更新保持了寡头格局，但改变了其形态。MongoDB 发布了 Voyage 4（2026 年 1 月），其产品线包括一个开放权重的 nano 模型。Cohere 发布了 Embed 5 Pro/Fast（2026 年 9 月），原生支持多模态，Matryoshka 维度最高可达 2,048 *（official）*。每家厂商都声称在基准测试上领先对方，因此请在你自己的语料库上进行评估。
+- **提供商寡头格局。** 高质量的嵌入和重排序模型是一个小市场——Cohere、Voyage（现属 MongoDB）、OpenAI、Google，以及少数强大的开源模型（BGE/GTE 系列）。这是检索技术栈中少数真正呈寡头格局的部分之一，因为训练出色的嵌入模型很难，而质量差异真实且可衡量。2026 年的更新保持了寡头格局，但改变了其形态。MongoDB 发布了 Voyage 4（2026 年 1 月），其产品线包括一个开放权重的 nano 模型。Cohere 发布了 Embed 5 Pro/Fast（2026 年 9 月），原生支持多模态，Matryoshka 维度最高可达 2,048 *（official）*。Google 于 2026 年 4 月将其首个原生多模态嵌入模型 Gemini Embedding 2 推向正式可用 *（official）*；11 月更新遗漏了这一点。每家厂商都声称在基准测试上领先其他厂商，因此请在你自己的语料库上进行评估。
 - **更换模型时的重新嵌入成本。** 更换嵌入模型意味着要对整个语料库重新做嵌入——这是一种真实的切换成本，会让你锁定在当初建索引时所用的模型上。这是检索层中一种被低估的厂商锁定形式。2026 年的一种设计应对是*共享同一嵌入空间的分层模型*。Cohere 的 Embed 5 Pro 和 Fast 就是一个例子：用昂贵的模型建一次索引，用便宜的模型查询 *（official）*。这降低了服务成本，但在更换厂商或模型代际时仍需重新嵌入。
 
 实用建议：**嵌入模型是一个真实的质量杠杆，而不是可以随意挑选的商品**——在你实际的语料库和查询上评估几个模型，针对专业内容考虑领域调优，并意识到这一选择带有重新嵌入的切换成本。
@@ -219,6 +256,8 @@ Graph RAG 在向量 RAG 处理不佳的两类查询上表现出色：
 
 其代价与图记忆相似：昂贵的图构建（在整个语料库上进行基于 LLM 的实体/关系抽取）、运营复杂度，以及所抽取图谱的陈旧问题。因此，graph RAG **对于关系密集或需要大量综合的语料库具有生产价值，而对于直接的问答则属大材小用**——与其他地方一样，遵循“在结构值得时才使用”的判断。许多成熟系统采用图+向量的*混合* RAG：常见的语义场景用向量检索，关系型子集用图遍历。
 
+*2026 年 12 月更新。* 图构建的成本如今正被托管服务所吸收。Microsoft 为 Foundry IQ 增加了知识图谱（公开预览，2026 年 11 月），AWS Context 则自动在公司数据之上构建受治理的“上下文图谱”，并通过 MCP 提供给智能体（在 re:Invent 上 GA，2026 年 12 月）*（Foundry IQ 为 official；AWS 的细节来自媒体报道，inferred）*。这降低了图检索的门槛，但上文提到的陈旧问题和抽取质量问题依然存在。AWS Context 允许人工在智能体使用之前审核图谱，这本身就承认了自动抽取需要核查。
+
 ## 多模态检索
 
 随着文档越来越视觉化（图表、示意图、截图、扫描表单），智能体也越来越多模态（§05、§10），**多模态检索**——对图像、表格和混合内容而不仅仅是文本进行检索——的重要性日益增长。有两种方法：
@@ -226,7 +265,7 @@ Graph RAG 在向量 RAG 处理不佳的两类查询上表现出色：
 - **先解析为文本再检索。** 把视觉内容转换为文本（OCR、图表转文本、表格提取），再对文本进行检索。简单，但有损——图表的视觉信息在文本形式中会退化。
 - **原生多模态嵌入。** 把图像和文本嵌入到共享空间（视觉-语言嵌入）中，直接跨模态检索——检索实际的图表图像，而不是它的文字描述。这保留了视觉信息，是视觉内容丰富的语料库更强的方法，代价是更复杂的基础设施。
 
-2026 年的方向在视觉内容丰富的领域（金融文档、技术手册、医学影像报告）倾向于原生多模态检索，这与多模态模型的整体进步同步。到 2026 年 11 月，这已成为已发布的默认方案，而非实验。Cohere Embed 5 能将文本、图像和混合 PDF 页面嵌入为单个向量，Gemini API File Search 也于 2026 年 5 月增加了支持页面级引用的多模态语料库 *（official）*——但对于以文本为主的语料库，对解析后内容进行基于文本的检索仍是务实的默认选择。与 §05 的多模态推理一样，感知（解析/嵌入视觉内容）往往是较弱的环节，更好的视觉文档理解能直接改善对现实世界文档的检索。
+2026 年的方向在视觉内容丰富的领域（金融文档、技术手册、医学影像报告）倾向于原生多模态检索，这与多模态模型的整体进步同步。到 2026 年 11 月，这已成为已发布的默认方案，而非实验。Cohere Embed 5 能将文本、图像和混合 PDF 页面嵌入为单个向量，Gemini API File Search 也于 2026 年 5 月增加了支持页面级引用的多模态语料库 *（official）*。Google 的 Gemini Embedding 2（2026 年 4 月 GA）同样是原生多模态的，而 LanceDB 等多模态数据存储也在 2026 年 11 月获得了新的资本 *（inferred）*——但对于以文本为主的语料库，对解析后内容进行基于文本的检索仍是务实的默认选择。与 §05 的多模态推理一样，感知（解析/嵌入视觉内容）往往是较弱的环节，更好的视觉文档理解能直接改善对现实世界文档的检索。
 
 ## 评估检索
 
@@ -244,7 +283,7 @@ Graph RAG 在向量 RAG 处理不佳的两类查询上表现出色：
 - **↔ 工具使用（§04）。** 智能体式检索和实时检索*本身就是*工具调用；“给智能体一个搜索工具”往往优于“构建一个索引”。多工具问题与检索问题共享同一套机制（检索相关工具 = 检索相关文档）。
 - **↔ 规划（§05）。** 智能体式 RAG 的迭代/核验循环就是一个规划循环；多跳检索就是推理。知识（检索）与推理（规划）是不同的层，它们的故障需要不同的修复方式。
 - **↔ 安全（§12）。** 检索到的内容是不可信输入——语料库中的文档可能携带提示注入，被智能体摄取并据此行动（通过检索内容进行的间接提示注入是主要的攻击向量）。检索扩大了注入攻击面。
-- **↔ 身份（§13）。** 企业检索必须遵守*权限*——为用户 A 检索的智能体不得呈现 A 无权查看的文档。权限感知检索（只检索发起请求的主体有权访问的内容）是一项困难且必不可少的企业需求，而朴素 RAG 忽略了这一点。
+- **↔ 身份（§13）。** 企业检索必须遵守*权限*——为用户 A 检索的智能体不得呈现 A 无权查看的文档。权限感知检索（只检索发起请求的主体有权访问的内容）是一项困难且必不可少的企业需求，而朴素 RAG 忽略了这一点。2026 年 12 月推出的超大规模云厂商知识层内置了这一能力：AWS Context 中的智能体继承其现有的 IAM 权限，Foundry IQ 则在预览中强制执行敏感度标签 *（inferred）*。
 
 ---
 
@@ -287,19 +326,20 @@ Graph RAG 在向量 RAG 处理不佳的两类查询上表现出色：
 
 这段历程有助于理解当前状态。**2020–2022 年** 在学术上确立了 RAG（最初的 RAG 论文、稠密段落检索）——检索作为开放域问答的一种研究技术。**2023 年** 是向量数据库的淘金热：ChatGPT 让每个人都想“和自己的文档聊天”，朴素向量 RAG 成为默认方案，向量数据库获得了巨额融资。它在演示中有效，在生产中却令人失望，因为在分块糟糕的文档上进行朴素的 top-k 向量检索效果平平——这是那个时代的惨痛教训。
 
-**2024 年** 是流水线成熟之年：业界认识到混合搜索、重排序、更好的分块和查询改写是必需的，而非可选的，“规范的 RAG 流水线”得以定型。**2025 年** 迎来了智能体转向——检索成为*智能体自适应运用的工具*，而非固定的前置步骤；最先进的智能体在语料库允许的情况下开始跳过向量索引，改用直接/智能体式搜索（代码是标志性例子）。**2026 年** 是当前的综合阶段：流水线已经定型，智能体式检索成为主流模式，检索被公认为接地准确性的*头号*瓶颈，而前沿在于新鲜度、权限感知、多模态检索，以及知道何时*不*检索。2026 年下半年又增加了两件事：智能体网络搜索层获得了独立的衡量标准（Artificial Analysis Search Index，2026 年 8 月）；它还经历了一轮整合：Nebius 收购了 Tavily，Google DeepMind 接收了 Contextual AI 的团队。
+**2024 年** 是流水线成熟之年：业界认识到混合搜索、重排序、更好的分块和查询改写是必需的，而非可选的，“规范的 RAG 流水线”得以定型。**2025 年** 迎来了智能体转向——检索成为*智能体自适应运用的工具*，而非固定的前置步骤；最先进的智能体在语料库允许的情况下开始跳过向量索引，改用直接/智能体式搜索（代码是标志性例子）。**2026 年** 是当前的综合阶段：流水线已经定型，智能体式检索成为主流模式，检索被公认为接地准确性的*头号*瓶颈，而前沿在于新鲜度、权限感知、多模态检索，以及知道何时*不*检索。2026 年下半年又增加了两件事：智能体网络搜索层获得了独立的衡量标准（Artificial Analysis Search Index，2026 年 8 月）；它还经历了一轮整合：Nebius 收购了 Tavily，Google DeepMind 接收了 Contextual AI 的团队。到 2026 年 12 月，又出现了新的一层：为智能体编译企业数据的托管*知识层*（Pinecone Nexus、Microsoft Foundry IQ 的知识图谱、AWS Context）。
 
 这段历程与技术栈的其他部分遥相呼应——一个被过度炒作的朴素版本（2023 年的向量 RAG）让位于冷静的工程实践（2024 年的流水线），然后是贯穿每一层的智能体式重构（2025–26 年）。而且与其他地方一样，模型厂商也入场了（原生网络/文件搜索），使低端商品化，而企业级接地仍是一个真实的市场。检索之所以成熟，不是因为它简单，而是因为业界完成了那些不起眼的工作——分块、混合检索、重排序、评估——把一个平庸的演示模式变成了可靠的生产能力。
 
 ## 路线图与展望（附置信度标注）
 
-- **智能体式检索取代固定流水线 RAG** *（inferred；高置信度）。* 从“检索一次、固定不变”到“作为具备迭代/核验能力的自适应工具进行检索”的转变仍在继续；朴素的一次性 RAG 只会成为低端默认方案。——*2026 年 11 月：按预期推进。搜索厂商正在把智能体式深度研究模式作为产品发布（Exa Agent / Agent Ultra、Parallel Task API、Perplexity Agent API）。*
+- **智能体式检索取代固定流水线 RAG** *（inferred；高置信度）。* 从“检索一次、固定不变”到“作为具备迭代/核验能力的自适应工具进行检索”的转变仍在继续；朴素的一次性 RAG 只会成为低端默认方案。——*2026 年 11 月：按预期推进。搜索厂商正在把智能体式深度研究模式作为产品发布（Exa Agent / Agent Ultra、Parallel Task API、Perplexity Agent API）。*——*2026 年 12 月：按预期推进。检索规划正在成为一个独立的模型：Microsoft Retriever 1（预览）无需前沿模型即可规划搜索，Perplexity 则为其最广泛的研究任务新增了“ultra”投入档位。*
 - **混合检索 + 重排序 + 查询改写是已定型的质量流水线** *（official；高置信度）。* 这一技术栈已标准化且稳定；争论的焦点在于在其上叠加多少智能体式循环，而不在于核心流水线。——*2026 年 11 月：已确认；无变化。*
 - **实时/直接检索相对于静态索引的占比上升** *（inferred；中高置信度）。* 对于易变且可导航的数据（运营数据、代码、网络），智能体越来越多地通过工具从实时来源检索，而不是从快照检索——在适用场景中，新鲜度和“直接调查源头”的模式胜出。——*2026 年 11 月：在网络领域已得到确认。搜索 API 融资（Exa 2.5 亿美元、Parallel 1 亿美元）和新的 Artificial Analysis Search Index 都表明，实时网络检索如今已是核心的智能体基础设施。*
-- **权限感知与受治理的检索成为企业需求** *（inferred；高置信度）。* 随着智能体在敏感语料库上进行检索，遵守按用户划分的权限并提供审计/引用追踪，正从锦上添花变为强制要求——这是企业 RAG 平台相对于原始向量检索的差异化因素。——*2026 年 11 月：尚未解决。没有出现新的标准；这仍是各平台各自的功能。*
-- **模型厂商持续捆绑检索** *（official；高置信度）。* 与模型捆绑的原生网络/文件搜索对低端形成压力；独立价值集中于企业接地（连接器、权限、治理、质量）以及专业的重排序/嵌入模型。——*2026 年 11 月：已确认并进一步扩展。Google 的 File Search 支持了多模态，实验室和云厂商吸纳了检索初创公司（Contextual AI 的团队并入 Google DeepMind；Tavily 并入 Nebius），Perplexity 则把其 API 转变为多模型智能体端点。*
-- **新增（2026 年 11 月）：智能体搜索 API 在单任务成本和 token 效率上竞争，而非原始质量** *（inferred；中高置信度）。* 在独立的 Search Index 上，排名靠前的提供商彼此仅相差几分。预计价格下调（例如 Exa 的 Lite 档位）、以 token 预算控制的摘要片段取代整页内容，以及与推理云的捆绑，将决定 2027 年之前的市场份额。
-- **新增（2026 年 11 月）：实验室和云厂商对检索初创公司进行更多的“收购式授权”** *（speculative（推测）；中等置信度）。* Contextual AI 和 Tavily 的交易表明，没有专有索引或数据护城河的独立 RAG 平台将被吸纳，而不是成长到 IPO。
+- **权限感知与受治理的检索成为企业需求** *（inferred；高置信度）。* 随着智能体在敏感语料库上进行检索，遵守按用户划分的权限并提供审计/引用追踪，正从锦上添花变为强制要求——这是企业 RAG 平台相对于原始向量检索的差异化因素。——*2026 年 11 月：尚未解决。没有出现新的标准；这仍是各平台各自的功能。*——*2026 年 12 月：取得部分进展。超大规模云厂商的知识层把权限继承作为默认能力（AWS Context 使用现有的 IAM 权限；Foundry IQ 在预览中强制执行敏感度标签），但仍没有跨厂商的标准。*
+- **模型厂商持续捆绑检索** *（official；高置信度）。* 与模型捆绑的原生网络/文件搜索对低端形成压力；独立价值集中于企业接地（连接器、权限、治理、质量）以及专业的重排序/嵌入模型。——*2026 年 11 月：已确认并进一步扩展。Google 的 File Search 支持了多模态，实验室和云厂商吸纳了检索初创公司（Contextual AI 的团队并入 Google DeepMind；Tavily 并入 Nebius），Perplexity 则把其 API 转变为多模型智能体端点。*——*2026 年 12 月：已扩展到云厂商。Microsoft（Foundry IQ 知识图谱、Microsoft IQ）和 AWS（AWS Context）如今捆绑提供托管的企业知识层，而不仅仅是文件搜索。*
+- **新增（2026 年 11 月）：智能体搜索 API 在单任务成本和 token 效率上竞争，而非原始质量** *（inferred；中高置信度）。* 在独立的 Search Index 上，排名靠前的提供商彼此仅相差几分。预计价格下调（例如 Exa 的 Lite 档位）、以 token 预算控制的摘要片段取代整页内容，以及与推理云的捆绑，将决定 2027 年之前的市场份额。——*2026 年 12 月：已确认。Perplexity 下调了所有投入档位的 Agent API 价格（11 月 5 日），Exa 据报道也下调了 Monitors 的价格。*
+- **新增（2026 年 11 月）：实验室和云厂商对检索初创公司进行更多的“收购式授权”** *（speculative（推测）；中等置信度）。* Contextual AI 和 Tavily 的交易表明，没有专有索引或数据护城河的独立 RAG 平台将被吸纳，而不是成长到 IPO。——*2026 年 12 月：本月没有新的交易。独立的数据层公司仍能融到资金（LanceDB，5,750 万美元 B 轮）。*
+- **新增（2026 年 12 月）：在向量数据库与智能体之间形成托管的“知识层”** *（inferred；中等置信度）。* Pinecone Nexus、Microsoft Foundry IQ 和 AWS Context 都把企业数据一次性编译（索引、图谱、权限、引用），再提供给任何智能体，通常经由 MCP。预计向量数据库厂商会继续向这一层移动，而独立的 RAG 平台在 2027 年之前将受到它们与超大规模云厂商的双重挤压。
 
 ---
 
@@ -326,8 +366,9 @@ Graph RAG 在向量 RAG 处理不佳的两类查询上表现出色：
 - **摄取决定上限。** 很大一部分“我们的 RAG 不好用”问题实际上是*文档处理*问题——糟糕的解析、糟糕的分块、丢失的上下文——而不是检索算法问题。在追求更花哨的检索之前，先修好不起眼的摄取路径，并且要知道何时根本*不*检索（参数化知识、放入上下文的小型语料库、对数据库的结构化查询、针对易变数据的实时工具）。
 - **缓存与检索是互补的杠杆**，而非二选一——缓存稳定的主体部分，检索具体且易变的其余部分——因为稀缺资源（模型的注意力和你的 token 预算）最好由一组技术组合来管理。
 - **（2026 年 11 月）智能体网络搜索如今是一个可衡量、正在整合的市场。** 一个独立指数为提供商打分。Exa 和 Parallel 的估值约为 20 亿美元或以上，Tavily 归入 Nebius，Perplexity 将其开发者迁移到了 Agent API。选择提供商时，应在质量之外同时考虑单任务成本和 token 效率。
+- **（2026 年 12 月）向量数据库之上正在形成一个知识层。** Pinecone Nexus、Microsoft Foundry IQ（知识图谱加检索规划模型）和 AWS Context 把企业数据连同权限和引用一次性编译好，再提供给任何智能体。请在你自己的语料库上把它们与自建流水线进行对比评估，并留意切换成本：编译出的图谱或索引就是新的锁定点。
 
-*目标篇幅：6,000 词。本节（英文原文）：约 7,500 词（近似值，通过 `wc` 统计，含 2026 年 11 月更新）。*
+*目标篇幅：6,000 词。本节（英文原文）：约 9,300 词（近似值，通过 `wc` 统计，含 2026 年 11 月和 12 月更新）。*
 
 ## 参考来源（2026 年 11 月更新）
 
@@ -346,3 +387,28 @@ Graph RAG 在向量 RAG 处理不佳的两类查询上表现出色：
 - https://docs.cohere.com/changelog/embed-v5
 - https://cohere.com/blog/embed-5
 - https://www.marktechpost.com/2026/10/20/exa-3-0-search-api-lite/
+
+## 参考来源（2026 年 12 月更新）
+
+- https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/embedding-2
+- https://developers.googleblog.com/en/building-with-gemini-embedding-2/
+- https://www.pinecone.io/newsroom/general-availability-of-pinecone-nexus-proves-knowledge-drives-real-outcomes-for-agentic-ai/
+- https://docs.pinecone.io/guides/nexus/overview.md
+- https://unite.ai/pinecone-releases-pg-pinecone-an-open-source-postgres-search-extension
+- https://www.pinecone.io/newsroom/
+- https://docs.pinecone.io/release-notes/2026.md
+- https://docs.perplexity.ai/changelog/changelog
+- https://www.datastudios.org/post/perplexity-agent-api-ultra-effort-medium-cost-cut-almost-90-percent
+- https://exa.ai/docs/changelog
+- https://pricingsaas.com/companies/exa/diffs/2026W47
+- https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-introducing-knowledge-graphs-engineered-for-agents/4572683
+- https://www.infoworld.com/article/4250726/microsoft-adds-knowledge-graphs-retrieval-model-to-foundry-iq-for-better-ai-grounding.html
+- https://news.microsoft.com/events/ignite/2026/book-of-news/
+- https://www.jamesserra.com/archive/2026/12/microsoft-ignite-announcements-nov-2026/
+- https://unite.ai/lancedb-raises-57-5m-series-b-to-expand-its-multimodal-ai-lakehouse
+- https://www.citybiz.co/article/937925/lancedb-raises-57-5m-series-b-to-scale-multimodal-ai-data-infrastructure/
+- https://www.itpro.com/artificial-intelligence/agentic-ai/business-context-is-a-fundamental-requirement-for-effective-ai-agents-heres-how-aws-aims-to-bridge-glaring-gaps
+- https://caylent.com/blog/aws-context-aws-automated-knowledge-graph-for-ai-agents
+- https://dev.to/damogallagher/aws-context-is-ga-shared-business-knowledge-for-your-agents-setup-and-cost-2h5b
+- https://artificialanalysis.ai/agents/search-api
+- https://parallel.ai/blog/series-b

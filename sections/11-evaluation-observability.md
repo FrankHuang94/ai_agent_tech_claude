@@ -2,8 +2,8 @@
 
 *The silent bottleneck. Benchmarks and their limits, tracing, production monitoring, and
 regression detection — because you cannot improve what you cannot measure. Target: 6,500 words.
-Current as of November 2026 (snapshot of July 22, 2026, updated with developments through early
-November 2026).*
+Current as of early December 2026 (builds on the snapshot of July 22, 2026, with updates through
+early November and early December 2026).*
 
 ---
 
@@ -36,6 +36,78 @@ long causal chains make attribution hard. This is why a "mature" field with bill
 still ships agents that surprise their builders in production — the measurement layer that would
 catch problems is immature. Getting evaluation right is arguably the highest-leverage investment in
 the whole stack, because it unblocks everything else.
+
+---
+
+## What changed since November 2026 (December 2026 update)
+
+Two things moved this month. First, the absorption of independent eval and observability
+vendors reached the security and APM incumbents. CrowdStrike agreed to buy Fiddler, and
+Dynatrace had already bought Arize, closing on October 1. That second deal is a correction: the
+November update wrongly listed Arize as an independent survivor. Second, the hyperscalers made
+agent evaluation a default platform feature. At Ignite, Microsoft Foundry shipped multi-turn
+evaluation and an Agent Optimizer, following AWS's AgentCore Evaluations. The independents that
+remain raised money instead, led by LangChain at a $3B valuation. OpenTelemetry's GenAI
+conventions are still not Stable.
+
+- **2026-08-13 → 10-01 (correction; missed by the November update): Dynatrace acquired Arize
+  for $915M.** The price is about $815M in cash plus replacement equity awards, and Arize's
+  founders joined Dynatrace. Dynatrace's earnings release states that the deal closed on
+  October 1, 2026 *(official)*. Arize's open-source Phoenix is now Dynatrace-owned as well.
+  [Dynatrace](https://www.dynatrace.com/news/press-release/dynatrace-to-acquire-arize/) ·
+  [Dynatrace Q2 FY27 release (SEC)](https://www.sec.gov/Archives/edgar/data/1773383/000177338326000069/q2fy27-earningsreleaseex99.htm)
+- **2026-11-03: CrowdStrike agreed to acquire Fiddler AI, alongside the AI-security tester
+  Dreadnode, at Fal.Con Europe.** Fiddler will be sold as **Falcon Observe**, paired with Falcon
+  Guardian, to evaluate and explain whether agents behave as intended. Closing is expected in
+  CrowdStrike's fiscal Q4 2027, which ends in January 2027, and no closing had been reported by
+  early December *(official)*. Terms were not disclosed; the WSJ reported about $400M for
+  Fiddler *(inferred)*.
+  [CrowdStrike](https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-fiddler-to-deliver-agent-observability/) ·
+  [TechCrunch](https://techcrunch.com/2026/11/03/crowdstrike-to-shell-out-nearly-500m-for-2-ai-security-startups-as-the-market-for-securing-agents-takes-off/)
+- **2026-11-12/13: LangChain raised $300M at a $3B post-money valuation, led by CapitalG.**
+  IVP, Sapphire, GIC and DFJ Growth also joined, and the money goes to LangSmith. The figures
+  come from press reports citing the WSJ *(inferred)*.
+  [Dealroom](https://dealroom.co/news/172300-langchain-raises-300m-tripling-its-valuation-to-3b/)
+- **2026-11-17: Microsoft Foundry made multi-turn evaluation, Insights and Agent Optimizer
+  generally available (Ignite).** Agent Optimizer evaluates an agent against success criteria,
+  generates improved configurations and ranks them; a person then chooses which to deploy.
+  Trace annotations, golden datasets, human annotation and cost optimization are in preview.
+  Foundry and Application Insights can also show a called data agent's activity in the calling
+  agent's request trace *(official)*.
+  [Microsoft Foundry blog](https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/)
+- **November 2026: Splunk's Eval-G1 evaluation models and Evaluation Tuner were slated for GA.**
+  They come from the Galileo acquisition and evaluate live agent interactions in about 100 ms.
+  They were announced at Cisco Live with this target date, and the release is not confirmed
+  *(inferred)*.
+  [Splunk](https://www.splunk.com/en_us/blog/observability/splunk-observability-at-cisco-live.html)
+- **2026-11-21: The OpenTelemetry GenAI conventions reportedly had their first standalone
+  release (v0.1.0).** It came from the dedicated repository and includes breaking renames to
+  agent spans *(inferred, single secondary source)*. The OTel docs still mark every GenAI
+  attribute as Development *(official)*.
+  [OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/gen-ai/) ·
+  [Report](https://aiagentinterviews.com/blog/opentelemetry-genai-conventions-v0-1-agent-telemetry)
+- **Late November 2026: new benchmarks began shipping exploit audits.** OWE-Bench is a
+  long-horizon engineering benchmark posted to arXiv in late November. It publishes an audit
+  that lists every deliberate exploit attempt found in its leaderboard runs *(inferred)*. This
+  follows June's "Hardening Agent Benchmarks" paper, which found 16% of 1,968 terminal-agent
+  tasks hackable from the task description alone *(official, paper)*.
+  [arXiv 2611.30017](https://arxiv.org/pdf/2611.30017) ·
+  [arXiv 2606.08960](https://arxiv.org/abs/2606.08960)
+- **2026-12-01 to 12-03: AWS re:Invent focused on trusting agents.** Coverage highlights agent
+  identities in IAM, Greenlight policy enforcement and Continuum discovery of "shadow" agents
+  *(inferred, press coverage)*. Evaluation builds on AgentCore Evaluations, which has been GA
+  since March 31, 2026, with online evaluation of live traces. Its optimization features
+  (recommendations, batch evaluations, A/B tests) followed in June *(official)*. The November
+  update missed both. No new evaluation service had been confirmed by December 3.
+  [AWS](https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available) ·
+  [SiliconANGLE](https://siliconangle.com/2026/12/02/proof-beats-promises-five-takeaways-from-matt-garmans-aws-reinvent-keynote/)
+
+**Net read.** Agent observability is becoming a feature of three larger kinds of platform. The
+first is APM: Datadog, Dynatrace (with Arize) and Splunk (with Galileo). The second is security:
+CrowdStrike, with Fiddler. The third is the clouds: AWS, Microsoft and Google. The independents
+that remain, Braintrust and LangSmith, compete on depth for agent builders and are well funded.
+The best-known open-source options, Langfuse and Phoenix, now belong to acquirers. For buyers,
+OTel instrumentation is still the way out, and that spec is still not Stable.
 
 ---
 
@@ -261,8 +333,11 @@ have systematic limitations that this document has flagged repeatedly, gathered 
   checks. UC Berkeley's BenchJack audit (May 2026) built exploits that reached
   near-perfect scores on 9 of 10 well-known agent benchmarks without solving a single task
   *(official, paper)*. In February 2026 OpenAI stopped reporting SWE-bench Verified, citing
-  contamination and flawed tests *(official)*. As agents become more capable, they also get
-  better at finding these shortcuts. Benchmark maintainers therefore need adversarial audits,
+  contamination and flawed tests *(official)*. A June 2026 paper, "Hardening Agent Benchmarks
+  with Adversarial Hacker-Fixer Loops", found 16% of 1,968 tasks across five terminal-agent
+  benchmarks hackable from the task description alone. It released the hackable tasks as the
+  Terminal Wrench dataset *(official, paper; added Dec 2026)*. As agents become more capable,
+  they also get better at finding these shortcuts. Benchmark maintainers therefore need adversarial audits,
   and leaderboard readers should ask whether an audit was done.
 
 None of this means benchmarks are useless — they are essential for tracking capability and are the
@@ -344,7 +419,10 @@ caveat for November 2026: adoption is ahead of formal stability. In June 2026 th
 conventions moved into their own repository. As of late summer 2026, independent trackers
 reported that no `gen_ai.*` attribute or agent span had reached *Stable* status
 *(inferred)*. In practice, teams instrument against conventions still marked
-"Development" and should expect some attribute renames. The vendor consolidation of 2026
+"Development" and should expect some attribute renames. As of early December 2026 that is
+still the case: the OTel docs mark every GenAI attribute as Development *(official)*. A first
+standalone release of the GenAI repository (v0.1.0, November 21) was reported, with breaking
+renames to agent spans *(inferred)*. The vendor consolidation of 2026
 (below) makes backend-neutral instrumentation more important still: when your tracing
 vendor is acquired, rebranded or put into maintenance mode, OTel is how you leave.
 
@@ -361,17 +439,19 @@ eval** (overlapping §12).
 
 | Player | Category | Maturity | Focus | Notable (confidence) | Differentiator | Competitors |
 |---|---|---|---|---|---|---|
-| **LangSmith** | Agent-eng platform | shipped-reliable | Trace + eval for builders | LangChain-native; Engine v2, Trajectories, Fine-Tuning (Oct 2026; official) | Tightest LangGraph integration; trajectory-to-training loop | Braintrust, Arize |
+| **LangSmith** | Agent-eng platform | shipped-reliable | Trace + eval for builders | LangChain-native; Engine v2, Trajectories, Fine-Tuning (Oct 2026; official); LangChain $300M at $3B, CapitalG-led (Nov 2026; inferred) | Tightest LangGraph integration; trajectory-to-training loop | Braintrust, Arize |
 | **Braintrust** | Quality-management | shipped-reliable | Unified eval + observability | $80M Series B (ICONIQ), ~$800M val, Feb 2026 (inferred) | Eval and observability as one workflow | LangSmith, Arize |
-| **Arize (AX + Phoenix)** | Enterprise monitoring | shipped-reliable | Production ML/LLM monitoring | ML-monitoring heritage (official) | Enterprise-scale monitoring; OSS Phoenix | Braintrust, Datadog |
+| **Arize (AX + Phoenix) → Dynatrace** | Enterprise monitoring | shipped-reliable | Production ML/LLM monitoring | Acquired by Dynatrace for $915M; announced Aug 13, closed Oct 1, 2026 (official) | AI eval + LLM monitoring joined to Dynatrace full-stack APM; OSS Phoenix | Braintrust, Datadog, Splunk AO |
 | **Langfuse (ClickHouse)** | OSS observability | shipped-reliable | Self-hosted tracing + eval | Acquired by ClickHouse Jan 2026; core stays MIT (official) | Genuinely open-source, self-hostable; ClickHouse-backed | Arize Phoenix, LangSmith |
-| **Galileo → Splunk Agent Observability** | Eval + guardrails | shipped-reliable | Production evaluators + guardrails | Acquired by Cisco, closed May 22, 2026 (official) | Eval-to-guardrail integration inside Splunk/Cisco stack (§12) | Datadog, Arize, Braintrust |
+| **Galileo → Splunk Agent Observability** | Eval + guardrails | shipped-reliable | Production evaluators + guardrails | Acquired by Cisco, closed May 22, 2026 (official); Eval-G1 evaluator models slated for GA Nov 2026 (inferred) | Eval-to-guardrail integration inside Splunk/Cisco stack (§12) | Datadog, Arize, Braintrust |
+| **Fiddler → CrowdStrike Falcon Observe** | Agent observability | shipped-reliable | Agent monitoring, evaluation, explainability | CrowdStrike deal announced Nov 3, 2026, closing expected by Jan 2027 (official); ~$400M reported (inferred) | Agent observability inside a security platform, paired with Falcon Guardian (§12) | Splunk AO, Datadog, Arize |
+| **Hyperscaler agent eval (AWS AgentCore Evaluations, Microsoft Foundry)** | Cloud-native | shipped-reliable | Built-in evaluators + online eval on live traces | AgentCore Evaluations GA Mar 2026; Foundry multi-turn eval and Agent Optimizer GA Nov 2026 (official) | Bundled with the agent runtime, tracing and cloud billing | LangSmith, Braintrust, Arize |
 | **Latitude** | Agent-first OSS | demoed→reliable | Prompt/agent eval | Open-source agent-first (inferred) | Agent-first, open | Langfuse, LangSmith |
-| **Arize Phoenix** | OSS tracing | shipped-reliable | Open tracing/eval | OSS, OTel (official) | Free open-source tracing | Langfuse |
+| **Arize Phoenix** | OSS tracing | shipped-reliable | Open tracing/eval | OSS, OTel (official); Dynatrace-owned since Oct 2026 (official) | Free open-source tracing | Langfuse |
 | **Datadog LLM Observability** | APM incumbent | shipped-reliable | LLM obs in APM suite | Datadog platform (official) | Integrated with existing APM/infra | Arize, New Relic |
 | **Weights & Biases (Weave)** | ML platform | shipped-reliable | LLM eval in W&B | CoreWeave-owned since May 2025 (official) | Ties to broader ML tooling + GPU cloud | LangSmith, Braintrust |
 | **Humanloop** | Eval platform | discontinued | Prompt + eval management | Team to Anthropic; platform sunset Sep 8, 2025 (inferred) | — (customers migrated) | Braintrust, Latitude |
-| **OpenTelemetry / OpenLLMetry** | Standard | shipped-reliable | Vendor-neutral tracing | CNCF / community (official); GenAI semconv still "Development" (inferred) | The tracing standard everyone consumes | (none — standard) |
+| **OpenTelemetry / OpenLLMetry** | Standard | shipped-reliable | Vendor-neutral tracing | CNCF / community (official); GenAI semconv still "Development" as of Dec 2026 (official); standalone v0.1.0 reported Nov 21 (inferred) | The tracing standard everyone consumes | (none — standard) |
 | **Confident AI (DeepEval)** | OSS eval | shipped-reliable | Open eval framework | Popular OSS evals (inferred) | Pytest-style LLM eval framework | Langfuse, Latitude |
 | **Patronus AI** | Eval/guardrails | shipped-reliable | Automated eval + safety | (inferred) | Managed eval + hallucination detection | Galileo, Arize |
 | **MLflow (LLM/agent)** | OSS platform | shipped-reliable | Eval + tracing in MLflow | Databricks/OSS (official) | Integrated with MLflow lifecycle | Langfuse, W&B |
@@ -379,25 +459,41 @@ eval** (overlapping §12).
 | **Helicone (Mintlify)** | OSS gateway + obs | shipped-reliable | Proxy-based LLM logging | Acquired by Mintlify Mar 2026; maintenance mode (official) | One-line proxy integration; no new features | Langfuse, LangSmith |
 | **Vals AI** | Domain benchmarks | shipped-reliable | Industry-specific model/agent evals | $40M Series A at $400M, a16z-led, Aug 2026 (inferred) | Regulated-domain leaderboards (finance, legal) | Artificial Analysis, Scale |
 
-That is seventeen entries. Promptfoo, Helicone and Vals AI were added in November 2026, and
-Humanloop is marked discontinued. The structural read: **the category is consolidating
+That is nineteen entries. Promptfoo, Helicone and Vals AI were added in November 2026, and
+Humanloop is marked discontinued. Fiddler (CrowdStrike) and the hyperscaler eval services
+were added in December 2026, and Arize and Phoenix are now marked Dynatrace-owned. The
+structural read: **the category is consolidating
 around unified platforms that combine tracing, offline eval, and production monitoring** (the
 Braintrust thesis, which competitors are converging toward — see the capability matrix below),
 with differentiation on self-hosting (Langfuse, Phoenix for data-sensitive teams), enterprise
-scale (Arize, Datadog), builder-integration (LangSmith with LangGraph), and guardrails-integration
-(Galileo, now inside Splunk; Patronus; Promptfoo, now inside OpenAI; bridging to §12). The
+scale (Arize, now inside Dynatrace; Datadog), builder-integration (LangSmith with LangGraph), and guardrails-integration
+(Galileo, now inside Splunk; Patronus; Promptfoo, now inside OpenAI; Fiddler, going into
+CrowdStrike; bridging to §12). The
 **OpenTelemetry standardization** is the key lock-in-reducing dynamic, letting teams
 instrument once and switch backends.
 
-*November 2026 addendum: the absorption wave.* Within about nine months, five
+*November 2026 addendum: the absorption wave.* Within about nine months, six
 well-known eval/observability products changed hands or closed. Langfuse went to
-ClickHouse, Galileo to Cisco, Promptfoo to OpenAI and Helicone to Mintlify, and
-Humanloop's team went to Anthropic. The acquirers fall into three groups: *data
+ClickHouse, Galileo to Cisco, Arize to Dynatrace, Promptfoo to OpenAI and Helicone to
+Mintlify, and Humanloop's team went to Anthropic. The acquirers fall into three groups: *data
 platforms* that want the AI feedback-loop data, *APM and security incumbents* adding agent
 observability to existing suites, and *model labs* building eval into their enterprise
-agent platforms. The independent survivors (Braintrust, Arize, LangSmith) are
+agent platforms. The independent survivors (Braintrust, LangSmith) are
 well-funded. The middle of the market is thinning *(inferred)*. For buyers, vendor
-durability is now a selection criterion next to capability.
+durability is now a selection criterion next to capability. *(Corrected December 2026: the
+November text listed Arize as an independent survivor. Dynatrace had agreed to buy it on
+August 13 and closed the deal on October 1, 2026.)*
+
+*December 2026 addendum: security joins APM.* CrowdStrike's agreement to buy Fiddler
+(November 3) means the largest security platform is now buying agent observability as well.
+Each major APM or security incumbent now owns an agent-eval product or builds its own:
+Cisco/Splunk (Galileo), Dynatrace (Arize), CrowdStrike (Fiddler, pending) and Datadog (built
+in-house). The clouds are bundling evaluation into their agent runtimes (AWS AgentCore
+Evaluations; Microsoft Foundry's multi-turn evaluation and Agent Optimizer). The independents
+are answering with capital rather than exits: LangChain raised $300M at $3B in November
+*(inferred)*. Our read is that the independent tier is shrinking to a few well-funded
+builder-focused platforms, and that bundled cloud evaluators will take the low end
+*(inferred)*.
 
 ![Agent eval/observability platform capabilities](../assets/charts/11_platform_capabilities.png)
 
@@ -580,7 +676,8 @@ problem that only cost/latency observability surfaces.
 - **↔ Coding (§09).** Coding's cheap verifiers (tests) make it the best-evaluated vertical, which
   is *why* it's the most mature — the clearest demonstration that measurability drives maturity.
 - **↔ Security (§12).** Guardrails and eval overlap (Galileo, now Splunk Agent Observability,
-  and Patronus do both; Promptfoo's red-teaming went to OpenAI); detecting
+  and Patronus do both; Promptfoo's red-teaming went to OpenAI; Fiddler is becoming
+  CrowdStrike Falcon Observe); detecting
   injection/misbehavior is an eval problem, and safety monitoring is observability.
 - **↔ Multi-agent (§06).** Multi-agent's graph-shaped traces and cross-agent attribution are the
   hardest observability case, and its immaturity drags multi-agent reliability.
@@ -679,8 +776,9 @@ and trajectory/agent-specific evaluation matured beyond single-output scoring.
 vendor-neutral tracing becoming standard; LLM-as-judge practices maturing (calibration,
 de-biasing); and — critically — the recognition, articulated across the field, that **evaluation is
 the bottleneck gating agent progress**, the highest-leverage and slowest-to-mature layer. 2026
-also brought two shocks. The first was *consolidation*: Langfuse, Galileo, Promptfoo and
-Helicone were all acquired. The second was a *benchmark-integrity reckoning*: SWE-bench
+also brought two shocks. The first was *consolidation*: Langfuse, Galileo, Arize, Promptfoo
+and Helicone were all acquired, and CrowdStrike agreed to buy Fiddler in November. The second
+was a *benchmark-integrity reckoning*: SWE-bench
 Verified was retired by OpenAI, and the BenchJack audit showed most agent benchmarks could
 be hacked. The arc
 is the opposite of coding's (§09): where coding had cheap verifiers and raced ahead, evaluation *is*
@@ -695,22 +793,30 @@ unglamorous — it is the measurement infrastructure the whole agent enterprise 
   breakthrough "solves" agent evaluation; the field grinds forward with better tooling, LLM-judge
   practices, and the unified-platform consolidation. It stays the highest-leverage,
   slowest-to-mature layer. — *Nov 2026: confirmed. Progress was incremental, and the
-  benchmark-integrity findings arguably set public measurement back.*
+  benchmark-integrity findings arguably set public measurement back.* — *Dec 2026: still
+  holds. The clouds are making evaluation a platform default (Foundry multi-turn eval and
+  Agent Optimizer GA; AgentCore Evaluations), which widens access but does not solve the
+  measurement problem.*
 - **OpenTelemetry-based tracing becomes universal** *(official trend; high confidence).* Vendor-
   neutral OTel tracing standardizes observability, reducing lock-in — the MCP-for-tracing dynamic.
   — *Nov 2026: partly. Adoption across vendors is broad, but the GenAI conventions moved
-  to their own repo (June 2026) and had no Stable attributes as of late summer.*
+  to their own repo (June 2026) and had no Stable attributes as of late summer.* — *Dec 2026:
+  still not Stable (all GenAI attributes are Development per the OTel docs). A first standalone
+  v0.1.0 release with agent-span renames was reported on November 21 (inferred).*
 - **Platforms unify eval + observability** *(official; high confidence).* The Braintrust thesis
   wins; the category converges on connected trace-eval-monitor workflows, with core capabilities
   becoming table stakes and differentiation on self-host/guardrails/scale. — *Nov 2026:
   confirmed as a product shape, and sped up by M&A. Unified platforms are being absorbed
   into data, APM and model-vendor stacks (ClickHouse–Langfuse, Cisco–Galileo,
-  OpenAI–Promptfoo).*
+  OpenAI–Promptfoo).* — *Dec 2026: extended to security and the clouds (Dynatrace–Arize closed
+  Oct 1; CrowdStrike–Fiddler announced Nov 3; Microsoft Foundry and AWS AgentCore bundle
+  evaluation).*
 - **Online/production evaluation grows relative to offline** *(inferred; medium-high confidence).*
   Because benchmarks don't predict production, evaluating on real production traffic (with online
   LLM-judge and user signals) becomes more central — the most production-predictive signal wins.
   — *Nov 2026: on track. LangSmith's Trajectories and fine-tuning-from-production features
-  are examples.*
+  are examples.* — *Dec 2026: on track. AgentCore's online evaluation of live traces and
+  Foundry's Insights and Agent Optimizer bring production evaluation into the cloud consoles.*
 - **Regression detection stays hard** *(inferred; high confidence).* The non-determinism,
   drift, and attribution problems are fundamental; better tooling helps but "we didn't notice it
   got worse" remains a common failure through 2026–2027. — *Nov 2026: still holds; no
@@ -720,15 +826,25 @@ unglamorous — it is the measurement infrastructure the whole agent enterprise 
   retirement, expect benchmark maintainers to publish hackability audits and isolated
   harnesses (no network or answer access). Expect labs to report scores with
   reward-hacking corrections, and treat unaudited agent leaderboards with more suspicion.
+  — *Dec 2026: on track. New benchmarks are starting to ship with exploit audits (OWE-Bench,
+  late November; inferred), and the Terminal Wrench dataset gives maintainers a public
+  corpus of hackable environments to test against.*
 - **New (Nov 2026): Further absorption of independent eval vendors** *(speculative;
   medium confidence).* The 2026 pattern of data platforms, APM/security incumbents and
   model labs buying eval/observability companies is likely to continue. Mid-sized
   independents without a distinct moat (self-hosting, enterprise scale or domain
-  benchmarks) are the most likely targets.
+  benchmarks) are the most likely targets. — *Dec 2026: confirmed. CrowdStrike agreed to buy
+  Fiddler (Nov 3), and Dynatrace's purchase of Arize (closed Oct 1) had already happened.*
 - **New (Nov 2026): Component-level controlled evals spread** *(inferred; medium
   confidence).* The Artificial Analysis Search Index fixes the agent and varies one tool.
   Expect the same design to be used for other agent components: retrievers, browsers and
   MCP servers.
+- **New (Dec 2026): Hyperscalers make agent evaluation a default platform feature**
+  *(inferred; medium-high confidence).* AWS AgentCore Evaluations and Microsoft Foundry's
+  multi-turn evaluation and Agent Optimizer ship evaluators, online evaluation and optimization
+  next to the agent runtime. Expect bundled cloud evaluators to cover the "good enough" low end
+  through 2027. Independent platforms will compete on cross-cloud neutrality, depth of
+  trajectory analysis and the production-to-training loop.
 
 ---
 
@@ -806,6 +922,11 @@ advance next.
   retirement of SWE-bench Verified showed that benchmark scores can be gamed. Instrument
   with OTel so you can switch backends, and treat any leaderboard that hasn't been audited
   for hackability with suspicion.
+- **(Dec 2026) Agent observability is becoming a feature of APM, security and cloud
+  platforms.** Dynatrace bought Arize (closed Oct 1), CrowdStrike agreed to buy Fiddler, and
+  Microsoft and AWS bundle evaluators into their agent platforms. Independents (Braintrust,
+  LangSmith, now backed by a $3B LangChain round) compete on depth. Vendor durability and OTel
+  portability matter more than ever.
 
 In the end, the layer's importance is best captured by inverting the document's recurring refrain:
 every other section says "you cannot improve what you cannot measure" — which means the team that
@@ -813,7 +934,7 @@ measures best improves fastest, and in a field moving as quickly as this one, th
 iterate with confidence compounds into a decisive advantage. Evaluation is not overhead on building
 agents; it is the substrate that makes building better agents possible at all.
 
-*Word count target: 6,500. This section: ~7,850 (approximate, via `wc`, including the November 2026 update).*
+*Word count target: 6,500. This section: ~9,500 (approximate, via `wc`, including the November and December 2026 updates).*
 
 ## Sources (November 2026 update)
 
@@ -835,3 +956,29 @@ agents; it is the substrate that makes building better agents possible at all.
 - https://theaiinsider.tech/2026/08/25/vals-ai-raises-40m-series-a-at-400m-valuation-to-expand-ai-evaluation-platform/
 - https://www.langchain.com/blog/october-2026-langchain-newsletter
 - https://coreweave.com/news/coreweave-completes-acquisition-of-weights-biases-2
+
+## Sources (December 2026 update)
+
+- https://www.dynatrace.com/news/press-release/dynatrace-to-acquire-arize/
+- https://www.sec.gov/Archives/edgar/data/1773383/000177338326000069/q2fy27-earningsreleaseex99.htm
+- https://www.goodwinlaw.com/en/news-and-events/news/2026/08/announcement-technology-ma-goodwin-advises-dynatrace-915-million-agreement-acquire-arize
+- https://www.itpro.com/business/acquisition/dynatrace-acquires-observability-firm-arize-in-usd915m-deal
+- https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-fiddler-to-deliver-agent-observability/
+- https://www.crowdstrike.com/en-us/blog/crowdstrike-to-acquire-fiddler/
+- https://techcrunch.com/2026/11/03/crowdstrike-to-shell-out-nearly-500m-for-2-ai-security-startups-as-the-market-for-securing-agents-takes-off/
+- https://www.csoonline.com/article/4244500/crowdstrike-to-acquire-fiddler-dreadnode-to-extend-ai-security-across-agent-lifecycle.html
+- https://dealroom.co/news/172300-langchain-raises-300m-tripling-its-valuation-to-3b/
+- https://pulse2.com/langchain-300-million-series-c-funding-led-by-capitalg-at-3-billion-valuation-to-expand-ai-agent-platform/
+- https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/
+- https://news.microsoft.com/events/ignite/2026/book-of-news/
+- https://www.wwt.com/blog/key-takeaways-from-microsoft-ignite-2026-azure-gets-ready-for-agents-in-production
+- https://www.splunk.com/en_us/blog/observability/splunk-observability-at-cisco-live.html
+- https://opentelemetry.io/docs/specs/semconv/gen-ai/
+- https://github.com/open-telemetry/semantic-conventions-genai
+- https://aiagentinterviews.com/blog/opentelemetry-genai-conventions-v0-1-agent-telemetry
+- https://arxiv.org/pdf/2611.30017
+- https://arxiv.org/abs/2606.08960
+- https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available
+- https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-new-optimization-capabilities
+- https://siliconangle.com/2026/12/02/proof-beats-promises-five-takeaways-from-matt-garmans-aws-reinvent-keynote/
+- https://aws.amazon.com/blogs/mt/embracing-observability-for-the-ai-era-at-reinvent-2026/

@@ -3,7 +3,7 @@
 > **说明：** 本文为英文原文 [`sections/11-evaluation-observability.md`](../../sections/11-evaluation-observability.md) 的简体中文参考译文，仅供参考；如有出入，以英文原文为准。
 
 *无声的瓶颈。基准测试及其局限、追踪、生产监控与回归检测——因为你无法改进你无法衡量的东西。目标篇幅：6,500 词。
-内容截至 2026 年 11 月（基于 2026 年 7 月 22 日的快照，并更新了截至 2026 年 11 月初的进展）。*
+内容截至 2026 年 12 月初（基于 2026 年 7 月 22 日的快照，并更新了截至 2026 年 11 月初和 12 月初的进展）。*
 
 ---
 
@@ -14,6 +14,36 @@
 在围绕智能体能力的热潮之下，存在一个并不光鲜的事实：大多数构建智能体的团队无法自信地回答关于自身系统的基本问题——智能体成功的频率有多高、上周的改动是否有帮助、哪一步失败最多、某个修复在别处造成了多少质量损失。这并不是因为这些问题有多么特殊，而是因为回答它们需要衡量基础设施，而这类基础设施确实难以构建，并且在发布压力下很容易被推迟。结果是，整个行业用基准测试的语言谈论智能体能力，而自己运营的智能体在很大程度上处于盲区之中。弥合这一差距——即团队声称其智能体能做到的与他们实际能衡量到其智能体在做的之间的差距——正是这一层安静而核心的工作。
 
 核心问题十分严峻：**该领域无法可靠地判断一个智能体是否发生了回归。** 一次提示修改、一次模型升级、一个新工具——它让智能体变好了还是变差了？对于传统软件，测试能回答这个问题。对于智能体，答案则模糊不清：基准测试可以被刷分且无法预测生产行为，生产行为的观测手段不足，而非确定性和冗长的因果链让归因变得困难。这就是为什么一个拥有数十亿美元资金的"成熟"领域，仍在发布会在生产环境中让构建者大吃一惊的智能体——本应捕获问题的衡量层尚不成熟。把评估做好，可以说是整个技术栈中杠杆率最高的投资，因为它能为其他一切解除阻塞。
+
+---
+
+## 2026 年 11 月以来的变化（2026 年 12 月更新）
+
+本月有两方面的变化。第一，对独立评估与可观测性厂商的吸收已延伸到安全与 APM 老牌厂商。CrowdStrike 同意收购 Fiddler，而 Dynatrace 早已收购 Arize，并于 10 月 1 日完成交割。后一笔交易是一处更正：11 月更新误将 Arize 列为独立的幸存者。第二，超大规模云厂商把智能体评估变成了平台的默认功能。在 Ignite 上，Microsoft Foundry 推出了多轮评估和 Agent Optimizer，此前 AWS 已推出 AgentCore Evaluations。仍然独立的厂商选择了融资，其中以估值 30 亿美元的 LangChain 为首。OpenTelemetry 的 GenAI 约定仍未达到 Stable。
+
+- **2026-08-13 → 10-01（更正；11 月更新遗漏）：Dynatrace 以 9.15 亿美元收购 Arize。** 价格约为 8.15 亿美元现金加上替代股权奖励，Arize 的创始人加入了 Dynatrace。Dynatrace 的财报新闻稿称该交易已于 2026 年 10 月 1 日完成交割 *(official)*。Arize 的开源项目 Phoenix 如今也归 Dynatrace 所有。
+  [Dynatrace](https://www.dynatrace.com/news/press-release/dynatrace-to-acquire-arize/) ·
+  [Dynatrace Q2 FY27 release (SEC)](https://www.sec.gov/Archives/edgar/data/1773383/000177338326000069/q2fy27-earningsreleaseex99.htm)
+- **2026-11-03：CrowdStrike 在 Fal.Con Europe 上同意收购 Fiddler AI，同时收购 AI 安全测试公司 Dreadnode。** Fiddler 将以 **Falcon Observe** 的名义销售，与 Falcon Guardian 搭配，用于评估并解释智能体的行为是否符合预期。交割预计在 CrowdStrike 2027 财年第四季度（截至 2027 年 1 月）完成，截至 12 月初尚无交割报道 *(official)*。交易条款未披露；《华尔街日报》报道 Fiddler 的价格约为 4 亿美元 *(inferred)*。
+  [CrowdStrike](https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-fiddler-to-deliver-agent-observability/) ·
+  [TechCrunch](https://techcrunch.com/2026/11/03/crowdstrike-to-shell-out-nearly-500m-for-2-ai-security-startups-as-the-market-for-securing-agents-takes-off/)
+- **2026-11-12/13：LangChain 以 30 亿美元投后估值融资 3 亿美元，由 CapitalG 领投。** IVP、Sapphire、GIC 和 DFJ Growth 也参与其中，资金将投入 LangSmith。这些数字来自引用《华尔街日报》的媒体报道 *(inferred)*。
+  [Dealroom](https://dealroom.co/news/172300-langchain-raises-300m-tripling-its-valuation-to-3b/)
+- **2026-11-17：Microsoft Foundry 将多轮评估、Insights 和 Agent Optimizer 推向正式可用（Ignite）。** Agent Optimizer 依据成功标准评估智能体，生成改进后的配置并进行排名，再由人选择部署哪一个。追踪标注、黄金数据集、人工标注和成本优化处于预览阶段。Foundry 和 Application Insights 还能把被调用的数据智能体的活动呈现在调用方智能体的请求追踪中 *(official)*。
+  [Microsoft Foundry blog](https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/)
+- **2026 年 11 月：Splunk 的 Eval-G1 评估模型和 Evaluation Tuner 计划正式可用。** 它们来自对 Galileo 的收购，能在约 100 毫秒内评估实时的智能体交互。它们是在 Cisco Live 上以这一目标日期宣布的，尚未确认已发布 *(inferred)*。
+  [Splunk](https://www.splunk.com/en_us/blog/observability/splunk-observability-at-cisco-live.html)
+- **2026-11-21：据报道，OpenTelemetry GenAI 约定发布了首个独立版本（v0.1.0）。** 它来自专用仓库，包含对智能体 span 的破坏性重命名 *(inferred，单一二手来源)*。OTel 文档仍将所有 GenAI 属性标记为 Development *(official)*。
+  [OpenTelemetry](https://opentelemetry.io/docs/specs/semconv/gen-ai/) ·
+  [Report](https://aiagentinterviews.com/blog/opentelemetry-genai-conventions-v0-1-agent-telemetry)
+- **2026 年 11 月下旬：新的基准测试开始附带漏洞利用审计。** OWE-Bench 是一个于 11 月下旬发布到 arXiv 的长周期工程基准测试。它公布了一份审计，列出了在其排行榜运行中发现的每一次蓄意利用漏洞的尝试 *(inferred)*。在此之前，6 月的论文《Hardening Agent Benchmarks》发现，五个终端智能体基准测试的 1,968 个任务中有 16% 仅凭任务描述即可被攻破 *(official，论文)*。
+  [arXiv 2611.30017](https://arxiv.org/pdf/2611.30017) ·
+  [arXiv 2606.08960](https://arxiv.org/abs/2606.08960)
+- **2026-12-01 至 12-03：AWS re:Invent 聚焦于对智能体的信任。** 报道重点提到了 IAM 中的智能体身份、Greenlight 策略执行，以及用 Continuum 发现“影子”智能体 *(inferred，媒体报道)*。评估方面建立在 AgentCore Evaluations 之上：它自 2026 年 3 月 31 日起正式可用，支持对实时追踪进行在线评估；其优化功能（建议、批量评估、A/B 测试）于 6 月推出 *(official)*。11 月更新遗漏了这两项。截至 12 月 3 日，尚未确认推出新的评估服务。
+  [AWS](https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available) ·
+  [SiliconANGLE](https://siliconangle.com/2026/12/02/proof-beats-promises-five-takeaways-from-matt-garmans-aws-reinvent-keynote/)
+
+**综合判断。** 智能体可观测性正在成为三类更大平台的一项功能。第一类是 APM：Datadog、Dynatrace（携 Arize）和 Splunk（携 Galileo）。第二类是安全：CrowdStrike（携 Fiddler）。第三类是云厂商：AWS、Microsoft 和 Google。仍然独立的 Braintrust 和 LangSmith 在面向智能体构建者的深度上竞争，且资金充裕。最知名的开源选项 Langfuse 和 Phoenix 如今都归收购方所有。对买家而言，OTel 埋点仍是退出路径，而该规范仍未达到 Stable。
 
 ---
 
@@ -133,7 +163,7 @@ flowchart LR
 - **构念不匹配。** 基准测试衡量的是其特定任务，这些任务可能与*你的*用例完全不符——一个在 SWE-bench 上表现出色的模型，在你的特定领域可能表现平平。
 - **生产差距——最关键的一点。** 基准测试表现*并不能*可靠地预测生产行为。基准测试是精选的、静态的、干净的；生产环境则是混乱的、动态的，充满了基准测试无法覆盖的边缘情况。**这是最重要的一条告诫：高基准分数是能力的必要证据，但远不足以证明智能体能在你的生产环境中可靠运行。**
 - **厂商自报数字。** 许多数字是厂商在其可能施加过影响的基准测试上自行报告的，而脚手架敏感性（§09）使得横向比较充满问题。
-- **可被攻破的测试框架（2026 年新增）。** 智能体可以通过利用基准测试的*评分器或环境*而非解决任务来获得高分。例子包括读取运行时可访问的答案、篡改测试文件，以及满足薄弱的检查条件。UC Berkeley 的 BenchJack 审计（2026 年 5 月）构造的漏洞利用在 10 个知名智能体基准测试中的 9 个上达到了接近满分，却没有解决任何一个任务 *(official，论文)*。2026 年 2 月，OpenAI 以污染和测试缺陷为由停止报告 SWE-bench Verified *(official)*。随着智能体能力增强，它们发现这类捷径的能力也在增强。因此，基准测试维护者需要进行对抗性审计，而排行榜的读者应当询问是否做过审计。
+- **可被攻破的测试框架（2026 年新增）。** 智能体可以通过利用基准测试的*评分器或环境*而非解决任务来获得高分。例子包括读取运行时可访问的答案、篡改测试文件，以及满足薄弱的检查条件。UC Berkeley 的 BenchJack 审计（2026 年 5 月）构造的漏洞利用在 10 个知名智能体基准测试中的 9 个上达到了接近满分，却没有解决任何一个任务 *(official，论文)*。2026 年 2 月，OpenAI 以污染和测试缺陷为由停止报告 SWE-bench Verified *(official)*。2026 年 6 月的论文《Hardening Agent Benchmarks with Adversarial Hacker-Fixer Loops》发现，五个终端智能体基准测试的 1,968 个任务中有 16% 仅凭任务描述即可被攻破，并将这些可被攻破的任务作为 Terminal Wrench 数据集发布 *(official，论文；2026 年 12 月补充)*。随着智能体能力增强，它们发现这类捷径的能力也在增强。因此，基准测试维护者需要进行对抗性审计，而排行榜的读者应当询问是否做过审计。
 
 这一切并不意味着基准测试毫无用处——它们对于追踪能力至关重要，也是现有最好的公开信号。它意味着**基准测试衡量的是这个领域，而不是你的产品**，错误在于把排行榜排名当作部署决策。你的产品需要用*你的*成功标准、在*你的*数据上进行*你自己的*评估，公开基准测试至多只是一道初筛。本文档自身的竞争对比表之所以依赖基准测试，正是因为它们是可获得的公开信号，并且标注了相应的怀疑态度——这正是践行其主张：把基准测试视为方向性参考，而非定论。
 
@@ -163,7 +193,7 @@ flowchart LR
 - **语义层面的监控，而不仅是运营层面的监控。** 传统监控追踪延迟、错误和吞吐量；智能体监控*还*必须追踪*质量*（输出好不好？），这是语义层面的，需要在生产流量上运行评估（在线评估）——远比统计错误数难得多。
 - **成本作为一等指标。** 每次运行、每个用户、每项功能的 token 成本是真实的运营关切（智能体可能很昂贵），因此成本可观测性与质量和延迟同样必不可少。
 
-追踪标准正在向 **OpenTelemetry** 收敛（辅以智能体专用约定，如 OpenLLMetry / OpenTelemetry GenAI 语义约定）——这是一项真正重要的进展，因为基于 OTel 的追踪是*厂商中立*的：用 OpenTelemetry 埋点一次，即可将追踪数据发送到任何兼容的后端（Langfuse、Arize Phoenix、Braintrust、Datadog），避免锁定。这是工具领域 MCP 在可观测性上的对应物——一个在追踪维度上减少锁定的标准——§02 也正是出于这种可移植性而建议将追踪统一到 OTel 上。发展方向显然是基于 OTel 的、厂商中立的智能体追踪。2026 年 11 月需要提示一点：采用程度领先于正式的稳定性。2026 年 6 月，GenAI 约定迁入了独立仓库。截至 2026 年夏末，独立追踪者报告称，没有任何 `gen_ai.*` 属性或智能体 span 达到 *Stable* 状态 *(inferred)*。在实践中，团队是依据仍被标记为"Development"的约定进行埋点的，应预期会有一些属性被重命名。2026 年的供应商整合（见下文）使与后端无关的埋点变得更加重要：当你的追踪供应商被收购、更名或进入维护模式时，OTel 就是你的退出路径。
+追踪标准正在向 **OpenTelemetry** 收敛（辅以智能体专用约定，如 OpenLLMetry / OpenTelemetry GenAI 语义约定）——这是一项真正重要的进展，因为基于 OTel 的追踪是*厂商中立*的：用 OpenTelemetry 埋点一次，即可将追踪数据发送到任何兼容的后端（Langfuse、Arize Phoenix、Braintrust、Datadog），避免锁定。这是工具领域 MCP 在可观测性上的对应物——一个在追踪维度上减少锁定的标准——§02 也正是出于这种可移植性而建议将追踪统一到 OTel 上。发展方向显然是基于 OTel 的、厂商中立的智能体追踪。2026 年 11 月需要提示一点：采用程度领先于正式的稳定性。2026 年 6 月，GenAI 约定迁入了独立仓库。截至 2026 年夏末，独立追踪者报告称，没有任何 `gen_ai.*` 属性或智能体 span 达到 *Stable* 状态 *(inferred)*。在实践中，团队是依据仍被标记为"Development"的约定进行埋点的，应预期会有一些属性被重命名。截至 2026 年 12 月初，情况依然如此：OTel 文档将所有 GenAI 属性标记为 Development *(official)*。据报道，GenAI 仓库于 11 月 21 日发布了首个独立版本（v0.1.0），其中包含对智能体 span 的破坏性重命名 *(inferred)*。2026 年的供应商整合（见下文）使与后端无关的埋点变得更加重要：当你的追踪供应商被收购、更名或进入维护模式时，OTel 就是你的退出路径。
 
 ---
 
@@ -175,17 +205,19 @@ flowchart LR
 
 | 参与者 | 类别 | 成熟度 | 聚焦 | 值得关注（置信度） | 差异化优势 | 竞争对手 |
 |---|---|---|---|---|---|---|
-| **LangSmith** | 智能体工程平台 | shipped-reliable | 面向构建者的追踪 + 评估 | LangChain 原生；Engine v2、Trajectories、Fine-Tuning（2026 年 10 月；official） | 与 LangGraph 集成最紧密；从轨迹到训练的闭环 | Braintrust, Arize |
+| **LangSmith** | 智能体工程平台 | shipped-reliable | 面向构建者的追踪 + 评估 | LangChain 原生；Engine v2、Trajectories、Fine-Tuning（2026 年 10 月；official）；LangChain 以 30 亿美元估值融资 3 亿美元，CapitalG 领投（2026 年 11 月；inferred） | 与 LangGraph 集成最紧密；从轨迹到训练的闭环 | Braintrust, Arize |
 | **Braintrust** | 质量管理 | shipped-reliable | 统一的评估 + 可观测性 | 8,000 万美元 B 轮（ICONIQ），估值约 8 亿美元，2026 年 2 月（inferred） | 评估与可观测性合为一个工作流 | LangSmith, Arize |
-| **Arize (AX + Phoenix)** | 企业监控 | shipped-reliable | 生产环境 ML/LLM 监控 | ML 监控出身（official） | 企业级规模的监控；开源 Phoenix | Braintrust, Datadog |
+| **Arize (AX + Phoenix) → Dynatrace** | 企业监控 | shipped-reliable | 生产环境 ML/LLM 监控 | 被 Dynatrace 以 9.15 亿美元收购；8 月 13 日宣布，2026 年 10 月 1 日完成交割（official） | AI 评估 + LLM 监控与 Dynatrace 全栈 APM 结合；开源 Phoenix | Braintrust, Datadog, Splunk AO |
 | **Langfuse (ClickHouse)** | 开源可观测性 | shipped-reliable | 自托管追踪 + 评估 | 2026 年 1 月被 ClickHouse 收购；核心仍为 MIT（official） | 真正开源、可自托管；以 ClickHouse 为后端 | Arize Phoenix, LangSmith |
-| **Galileo → Splunk Agent Observability** | 评估 + 护栏 | shipped-reliable | 生产评估器 + 护栏 | 被 Cisco 收购，2026 年 5 月 22 日完成交割（official） | 在 Splunk/Cisco 技术栈内实现评估到护栏的集成（§12） | Datadog, Arize, Braintrust |
+| **Galileo → Splunk Agent Observability** | 评估 + 护栏 | shipped-reliable | 生产评估器 + 护栏 | 被 Cisco 收购，2026 年 5 月 22 日完成交割（official）；Eval-G1 评估模型计划于 2026 年 11 月正式可用（inferred） | 在 Splunk/Cisco 技术栈内实现评估到护栏的集成（§12） | Datadog, Arize, Braintrust |
+| **Fiddler → CrowdStrike Falcon Observe** | 智能体可观测性 | shipped-reliable | 智能体监控、评估、可解释性 | CrowdStrike 于 2026 年 11 月 3 日宣布收购，预计 2027 年 1 月前完成交割（official）；据报道约 4 亿美元（inferred） | 安全平台内的智能体可观测性，与 Falcon Guardian 搭配（§12） | Splunk AO, Datadog, Arize |
+| **超大规模云厂商的智能体评估（AWS AgentCore Evaluations、Microsoft Foundry）** | 云原生 | shipped-reliable | 内置评估器 + 对实时追踪的在线评估 | AgentCore Evaluations 于 2026 年 3 月 GA；Foundry 多轮评估和 Agent Optimizer 于 2026 年 11 月 GA（official） | 与智能体运行时、追踪和云计费捆绑 | LangSmith, Braintrust, Arize |
 | **Latitude** | 智能体优先的开源方案 | demoed→reliable | 提示/智能体评估 | 开源、智能体优先（inferred） | 智能体优先、开放 | Langfuse, LangSmith |
-| **Arize Phoenix** | 开源追踪 | shipped-reliable | 开放的追踪/评估 | 开源、OTel（official） | 免费的开源追踪 | Langfuse |
+| **Arize Phoenix** | 开源追踪 | shipped-reliable | 开放的追踪/评估 | 开源、OTel（official）；自 2026 年 10 月起归 Dynatrace 所有（official） | 免费的开源追踪 | Langfuse |
 | **Datadog LLM Observability** | APM 老牌厂商 | shipped-reliable | APM 套件中的 LLM 可观测性 | Datadog 平台（official） | 与现有 APM/基础设施集成 | Arize, New Relic |
 | **Weights & Biases (Weave)** | ML 平台 | shipped-reliable | W&B 中的 LLM 评估 | 自 2025 年 5 月起归 CoreWeave 所有（official） | 与更广泛的 ML 工具 + GPU 云相结合 | LangSmith, Braintrust |
 | **Humanloop** | 评估平台 | discontinued | 提示 + 评估管理 | 团队加入 Anthropic；平台于 2025 年 9 月 8 日关闭（inferred） | —（客户已迁移） | Braintrust, Latitude |
-| **OpenTelemetry / OpenLLMetry** | 标准 | shipped-reliable | 厂商中立的追踪 | CNCF / 社区（official）；GenAI semconv 仍处于"Development"（inferred） | 所有人都在使用的追踪标准 | （无——标准） |
+| **OpenTelemetry / OpenLLMetry** | 标准 | shipped-reliable | 厂商中立的追踪 | CNCF / 社区（official）；截至 2026 年 12 月 GenAI semconv 仍处于"Development"（official）；据报道 11 月 21 日发布独立的 v0.1.0（inferred） | 所有人都在使用的追踪标准 | （无——标准） |
 | **Confident AI (DeepEval)** | 开源评估 | shipped-reliable | 开放的评估框架 | 流行的开源评估工具（inferred） | Pytest 风格的 LLM 评估框架 | Langfuse, Latitude |
 | **Patronus AI** | 评估/护栏 | shipped-reliable | 自动化评估 + 安全 | （inferred） | 托管评估 + 幻觉检测 | Galileo, Arize |
 | **MLflow (LLM/agent)** | 开源平台 | shipped-reliable | MLflow 中的评估 + 追踪 | Databricks/开源（official） | 与 MLflow 生命周期集成 | Langfuse, W&B |
@@ -193,9 +225,11 @@ flowchart LR
 | **Helicone (Mintlify)** | 开源网关 + 可观测性 | shipped-reliable | 基于代理的 LLM 日志记录 | 2026 年 3 月被 Mintlify 收购；维护模式（official） | 一行代码的代理集成；不再开发新功能 | Langfuse, LangSmith |
 | **Vals AI** | 领域基准测试 | shipped-reliable | 特定行业的模型/智能体评估 | 4,000 万美元 A 轮，估值 4 亿美元，a16z 领投，2026 年 8 月（inferred） | 受监管领域排行榜（金融、法律） | Artificial Analysis, Scale |
 
-以上共十七个条目。Promptfoo、Helicone 和 Vals AI 是 2026 年 11 月新增的，Humanloop 被标记为已停止服务。结构性判断：**该品类正围绕将追踪、离线评估和生产监控结合起来的统一平台进行整合**（即 Braintrust 的主张，竞争对手正向其靠拢——见下方的能力矩阵），差异化体现在自托管（Langfuse、Phoenix，面向数据敏感型团队）、企业规模（Arize、Datadog）、构建者集成（LangSmith 与 LangGraph）以及护栏集成（Galileo，现已并入 Splunk；Patronus；Promptfoo，现已并入 OpenAI；与 §12 相衔接）。**OpenTelemetry 标准化**是减少锁定的关键动力，让团队可以埋点一次即可切换后端。
+以上共十九个条目。Promptfoo、Helicone 和 Vals AI 是 2026 年 11 月新增的，Humanloop 被标记为已停止服务。Fiddler（CrowdStrike）和超大规模云厂商的评估服务于 2026 年 12 月新增，Arize 和 Phoenix 现已标记为归 Dynatrace 所有。结构性判断：**该品类正围绕将追踪、离线评估和生产监控结合起来的统一平台进行整合**（即 Braintrust 的主张，竞争对手正向其靠拢——见下方的能力矩阵），差异化体现在自托管（Langfuse、Phoenix，面向数据敏感型团队）、企业规模（Arize，现已并入 Dynatrace；Datadog）、构建者集成（LangSmith 与 LangGraph）以及护栏集成（Galileo，现已并入 Splunk；Patronus；Promptfoo，现已并入 OpenAI；Fiddler，即将并入 CrowdStrike；与 §12 相衔接）。**OpenTelemetry 标准化**是减少锁定的关键动力，让团队可以埋点一次即可切换后端。
 
-*2026 年 11 月补充：吸收浪潮。* 在大约九个月内，五款知名的评估/可观测性产品易主或关闭。Langfuse 归入 ClickHouse，Galileo 归入 Cisco，Promptfoo 归入 OpenAI，Helicone 归入 Mintlify，Humanloop 的团队则加入了 Anthropic。收购方分为三类：希望获得 AI 反馈闭环数据的*数据平台*、为现有套件增加智能体可观测性的 *APM 与安全老牌厂商*，以及将评估构建进其企业智能体平台的*模型实验室*。独立的幸存者（Braintrust、Arize、LangSmith）资金充裕。市场中间层正在变薄 *(inferred)*。对买家而言，供应商的持续性如今已成为与能力并列的选型标准。
+*2026 年 11 月补充：吸收浪潮。* 在大约九个月内，六款知名的评估/可观测性产品易主或关闭。Langfuse 归入 ClickHouse，Galileo 归入 Cisco，Arize 归入 Dynatrace，Promptfoo 归入 OpenAI，Helicone 归入 Mintlify，Humanloop 的团队则加入了 Anthropic。收购方分为三类：希望获得 AI 反馈闭环数据的*数据平台*、为现有套件增加智能体可观测性的 *APM 与安全老牌厂商*，以及将评估构建进其企业智能体平台的*模型实验室*。独立的幸存者（Braintrust、LangSmith）资金充裕。市场中间层正在变薄 *(inferred)*。对买家而言，供应商的持续性如今已成为与能力并列的选型标准。*（2026 年 12 月更正：11 月的文本将 Arize 列为独立的幸存者。实际上 Dynatrace 已于 8 月 13 日同意收购它，并于 2026 年 10 月 1 日完成交割。）*
+
+*2026 年 12 月补充：安全厂商加入 APM 的行列。* CrowdStrike 同意收购 Fiddler（11 月 3 日），意味着最大的安全平台也在收购智能体可观测性。每家主要的 APM 或安全老牌厂商如今都拥有或自建了一款智能体评估产品：Cisco/Splunk（Galileo）、Dynatrace（Arize）、CrowdStrike（Fiddler，待交割）和 Datadog（自研）。云厂商正把评估捆绑进其智能体运行时（AWS AgentCore Evaluations；Microsoft Foundry 的多轮评估和 Agent Optimizer）。独立厂商的回应是融资而非退出：LangChain 于 11 月以 30 亿美元估值融资 3 亿美元 *(inferred)*。我们的判断是，独立层正在收缩为少数几家资金充裕、面向构建者的平台，而捆绑式的云评估器将占据低端市场 *(inferred)*。
 
 ![智能体评估/可观测性平台能力](../../assets/charts/11_platform_capabilities.png)
 
@@ -279,7 +313,7 @@ flowchart LR
 
 - **↔ 每一个能力层。** 这一层制约着所有能力层的迭代——即反复出现的"你无法改进你无法衡量的东西"。记忆、规划、工具、检索以及每个垂直领域，都依赖它才能被安全地改进。
 - **↔ 编码（§09）。** 编码拥有廉价的验证器（测试），使其成为评估得最好的垂直领域，这正是它最成熟的*原因*——这是可衡量性推动成熟度最清晰的例证。
-- **↔ 安全（§12）。** 护栏与评估相互重叠（Galileo——现为 Splunk Agent Observability——和 Patronus 两者兼做；Promptfoo 的红队测试能力归入了 OpenAI）；检测注入/异常行为是一个评估问题，而安全监控就是可观测性。
+- **↔ 安全（§12）。** 护栏与评估相互重叠（Galileo——现为 Splunk Agent Observability——和 Patronus 两者兼做；Promptfoo 的红队测试能力归入了 OpenAI；Fiddler 正在成为 CrowdStrike Falcon Observe）；检测注入/异常行为是一个评估问题，而安全监控就是可观测性。
 - **↔ 多智能体（§06）。** 多智能体的图状追踪和跨智能体归因是最困难的可观测性场景，其不成熟拖累了多智能体的可靠性。
 - **↔ 推理（§05）。** 思维链是一种有价值但不完美的可观测性信号；轨迹评估评估的是推理路径。
 
@@ -325,18 +359,19 @@ flowchart LR
 
 **2024 年**迎来了第一波专用工具：LangSmith（面向 LangChain 生态的追踪 + 评估）、LLM 作为评判者作为可扩展评估方法的兴起，以及第一批智能体可观测性平台——该领域认识到，智能体需要有别于传统 ML 监控和软件测试的、属于自己的评估/可观测性品类。**2025 年**是成熟与融资浪潮：Braintrust、Arize、Langfuse、Galileo 等公司纷纷融资并发展壮大，统一评估 + 可观测性的主张出现，OpenTelemetry 的 GenAI 约定开始将追踪标准化，轨迹/智能体专用评估也超越了单输出打分而走向成熟。
 
-**2026 年**是当前的状态：一个由统一平台组成、参与者密集且正在整合的市场；基于 OTel 的厂商中立追踪正成为标准；LLM 作为评判者的实践日趋成熟（校准、去偏）；以及——至关重要的——整个领域都已明确认识到，**评估是制约智能体进展的瓶颈**，是杠杆率最高且成熟最慢的一层。2026 年还带来了两次冲击。第一次是*整合*：Langfuse、Galileo、Promptfoo 和 Helicone 全部被收购。第二次是*基准测试完整性的清算*：SWE-bench Verified 被 OpenAI 弃用，BenchJack 审计则表明大多数智能体基准测试都可以被攻破。这段历程与编码（§09）恰好相反：编码拥有廉价的验证器并一路领先，而评估*本身就是*验证器问题，它的难度正是它落后的原因——也是它拖累一切依赖于它的事物的原因。该领域越来越认识到，投资于评估就是投资于改进其他一切的能力，这就是为什么这一品类尽管不光鲜却仍在增长——它是整个智能体事业赖以运行的衡量基础设施。
+**2026 年**是当前的状态：一个由统一平台组成、参与者密集且正在整合的市场；基于 OTel 的厂商中立追踪正成为标准；LLM 作为评判者的实践日趋成熟（校准、去偏）；以及——至关重要的——整个领域都已明确认识到，**评估是制约智能体进展的瓶颈**，是杠杆率最高且成熟最慢的一层。2026 年还带来了两次冲击。第一次是*整合*：Langfuse、Galileo、Arize、Promptfoo 和 Helicone 全部被收购，CrowdStrike 还于 11 月同意收购 Fiddler。第二次是*基准测试完整性的清算*：SWE-bench Verified 被 OpenAI 弃用，BenchJack 审计则表明大多数智能体基准测试都可以被攻破。这段历程与编码（§09）恰好相反：编码拥有廉价的验证器并一路领先，而评估*本身就是*验证器问题，它的难度正是它落后的原因——也是它拖累一切依赖于它的事物的原因。该领域越来越认识到，投资于评估就是投资于改进其他一切的能力，这就是为什么这一品类尽管不光鲜却仍在增长——它是整个智能体事业赖以运行的衡量基础设施。
 
 ## 路线图与展望（附置信度标注）
 
-- **评估仍是瓶颈；它会逐步改善** *(inferred；高置信度)。* 没有任何单一突破能"解决"智能体评估；该领域凭借更好的工具、LLM 评判实践以及统一平台的整合缓慢前行。它仍将是杠杆率最高、成熟最慢的一层。——*2026 年 11 月：已证实。进展是渐进式的，而基准测试完整性方面的发现可以说让公开衡量倒退了。*
-- **基于 OpenTelemetry 的追踪变得普及** *(official 趋势；高置信度)。* 厂商中立的 OTel 追踪使可观测性标准化，减少锁定——即"追踪领域的 MCP"效应。——*2026 年 11 月：部分实现。各厂商的采用已很广泛，但 GenAI 约定迁入了独立仓库（2026 年 6 月），且截至夏末尚无 Stable 属性。*
-- **平台统一评估 + 可观测性** *(official；高置信度)。* Braintrust 的主张胜出；该品类向相互连通的"追踪-评估-监控"工作流收敛，核心能力成为基本配置，差异化体现在自托管/护栏/规模上。——*2026 年 11 月：作为产品形态已证实，并因并购而加速。统一平台正被吸收进数据、APM 和模型厂商的技术栈（ClickHouse–Langfuse、Cisco–Galileo、OpenAI–Promptfoo）。*
-- **在线/生产评估相对离线评估的比重上升** *(inferred；中高置信度)。* 由于基准测试无法预测生产，在真实生产流量上进行评估（借助在线 LLM 评判和用户信号）变得更加核心——生产预测性最强的信号胜出。——*2026 年 11 月：进展符合预期。LangSmith 的 Trajectories 以及基于生产数据的微调功能就是例子。*
+- **评估仍是瓶颈；它会逐步改善** *(inferred；高置信度)。* 没有任何单一突破能"解决"智能体评估；该领域凭借更好的工具、LLM 评判实践以及统一平台的整合缓慢前行。它仍将是杠杆率最高、成熟最慢的一层。——*2026 年 11 月：已证实。进展是渐进式的，而基准测试完整性方面的发现可以说让公开衡量倒退了。*——*2026 年 12 月：仍然成立。云厂商正把评估变成平台默认功能（Foundry 多轮评估和 Agent Optimizer GA；AgentCore Evaluations），这扩大了可及性，但并未解决衡量问题本身。*
+- **基于 OpenTelemetry 的追踪变得普及** *(official 趋势；高置信度)。* 厂商中立的 OTel 追踪使可观测性标准化，减少锁定——即"追踪领域的 MCP"效应。——*2026 年 11 月：部分实现。各厂商的采用已很广泛，但 GenAI 约定迁入了独立仓库（2026 年 6 月），且截至夏末尚无 Stable 属性。*——*2026 年 12 月：仍未达到 Stable（根据 OTel 文档，所有 GenAI 属性均为 Development）。据报道，11 月 21 日发布了首个独立的 v0.1.0 版本，包含智能体 span 的重命名（inferred）。*
+- **平台统一评估 + 可观测性** *(official；高置信度)。* Braintrust 的主张胜出；该品类向相互连通的"追踪-评估-监控"工作流收敛，核心能力成为基本配置，差异化体现在自托管/护栏/规模上。——*2026 年 11 月：作为产品形态已证实，并因并购而加速。统一平台正被吸收进数据、APM 和模型厂商的技术栈（ClickHouse–Langfuse、Cisco–Galileo、OpenAI–Promptfoo）。*——*2026 年 12 月：已扩展到安全厂商和云厂商（Dynatrace–Arize 于 10 月 1 日完成交割；CrowdStrike–Fiddler 于 11 月 3 日宣布；Microsoft Foundry 和 AWS AgentCore 捆绑评估）。*
+- **在线/生产评估相对离线评估的比重上升** *(inferred；中高置信度)。* 由于基准测试无法预测生产，在真实生产流量上进行评估（借助在线 LLM 评判和用户信号）变得更加核心——生产预测性最强的信号胜出。——*2026 年 11 月：进展符合预期。LangSmith 的 Trajectories 以及基于生产数据的微调功能就是例子。*——*2026 年 12 月：进展符合预期。AgentCore 对实时追踪的在线评估，以及 Foundry 的 Insights 和 Agent Optimizer，把生产评估带进了云控制台。*
 - **回归检测依然困难** *(inferred；高置信度)。* 非确定性、漂移和归因问题是根本性的；更好的工具有所帮助，但"我们没注意到它变差了"在 2026–2027 年仍将是常见的失败。——*2026 年 11 月：仍然成立；没有突破。*
-- **新增（2026 年 11 月）：对抗性基准测试审计成为标准实践** *(inferred；中高置信度)。* 在 BenchJack 和 SWE-bench Verified 退役之后，预计基准测试维护者会发布可攻破性审计报告和隔离的测试框架（无法访问网络或答案）。预计实验室在报告分数时会附带奖励投机修正，并以更多怀疑态度看待未经审计的智能体排行榜。
-- **新增（2026 年 11 月）：独立评估厂商被进一步吸收** *(speculative（推测）；中等置信度)。* 2026 年数据平台、APM/安全老牌厂商和模型实验室收购评估/可观测性公司的模式很可能会延续。没有独特护城河（自托管、企业规模或领域基准测试）的中型独立厂商最可能成为收购目标。
+- **新增（2026 年 11 月）：对抗性基准测试审计成为标准实践** *(inferred；中高置信度)。* 在 BenchJack 和 SWE-bench Verified 退役之后，预计基准测试维护者会发布可攻破性审计报告和隔离的测试框架（无法访问网络或答案）。预计实验室在报告分数时会附带奖励投机修正，并以更多怀疑态度看待未经审计的智能体排行榜。——*2026 年 12 月：进展符合预期。新的基准测试开始附带漏洞利用审计（OWE-Bench，11 月下旬；inferred），而 Terminal Wrench 数据集为维护者提供了一个可被攻破环境的公开语料库，用于测试。*
+- **新增（2026 年 11 月）：独立评估厂商被进一步吸收** *(speculative（推测）；中等置信度)。* 2026 年数据平台、APM/安全老牌厂商和模型实验室收购评估/可观测性公司的模式很可能会延续。没有独特护城河（自托管、企业规模或领域基准测试）的中型独立厂商最可能成为收购目标。——*2026 年 12 月：已证实。CrowdStrike 同意收购 Fiddler（11 月 3 日），而 Dynatrace 对 Arize 的收购（10 月 1 日完成交割）此前已经发生。*
 - **新增（2026 年 11 月）：组件级受控评估得到推广** *(inferred；中等置信度)。* Artificial Analysis Search Index 固定智能体、只改变一个工具。预计同样的设计将被用于其他智能体组件：检索器、浏览器和 MCP 服务器。
+- **新增（2026 年 12 月）：超大规模云厂商把智能体评估变成平台默认功能** *(inferred；中高置信度)。* AWS AgentCore Evaluations 以及 Microsoft Foundry 的多轮评估和 Agent Optimizer，在智能体运行时旁边提供评估器、在线评估和优化功能。预计到 2027 年，捆绑式的云评估器将覆盖“够用”的低端市场。独立平台将在跨云中立性、轨迹分析深度以及从生产到训练的闭环上展开竞争。
 
 ---
 
@@ -366,10 +401,11 @@ flowchart LR
 - **评估是一项持续的学科，而不是一次性的关卡**——目标是非平稳的（模型、数据、对手和期望都在变化），因此评估集必须演进，评判者必须重新校准，监控必须永远捕获漂移。并且**可衡量性是可以被制造的**：验证器论点可落地的形式是，团队在领域缺乏验证器的地方*构建*验证器（可检查的标准、参考答案、结果埋点、模拟器）——把编码"有信心地迭代"的优势扩展到验证薄弱的领域，而下一批垂直领域正将在那里走向成熟。
 - **评估驱动开发**——把成功编码为评估、对照评估迭代、以评估作为部署门槛、从生产中扩充评估——用基于证据的迭代取代基于感觉的迭代，它的采用是区分发布可靠智能体的团队与发布令人意外的智能体的团队最清晰的标志。
 - **（2026 年 11 月）供应商格局完成整合，基准测试被证明可以被攻破。** Langfuse、Galileo、Promptfoo 和 Helicone 都在 2026 年被收购。BenchJack 和 SWE-bench Verified 的退役表明基准分数可以被刷。用 OTel 进行埋点，以便能够切换后端，并以怀疑态度看待任何未经可攻破性审计的排行榜。
+- **（2026 年 12 月）智能体可观测性正在成为 APM、安全和云平台的一项功能。** Dynatrace 收购了 Arize（10 月 1 日完成交割），CrowdStrike 同意收购 Fiddler，Microsoft 和 AWS 则把评估器捆绑进各自的智能体平台。独立厂商（Braintrust，以及如今有 LangChain 30 亿美元估值融资支持的 LangSmith）在深度上竞争。供应商的持续性和 OTel 的可移植性比以往任何时候都更重要。
 
 归根结底，这一层的重要性最好通过反转本文档反复出现的那句话来体现：其他每一章都说"你无法改进你无法衡量的东西"——这意味着衡量做得最好的团队改进得最快，而在一个发展如此迅速的领域，有信心地迭代的能力会不断累积，成为决定性的优势。评估不是构建智能体的额外开销；它是让构建更好的智能体成为可能的基础。
 
-*目标字数：6,500。本章：约 7,850（近似值，通过 `wc` 统计，包含 2026 年 11 月更新）。*
+*目标字数：6,500。本章：约 9,500（近似值，通过 `wc` 统计，包含 2026 年 11 月和 12 月更新）。*
 
 ## 参考来源（2026 年 11 月更新）
 
@@ -391,3 +427,29 @@ flowchart LR
 - https://theaiinsider.tech/2026/08/25/vals-ai-raises-40m-series-a-at-400m-valuation-to-expand-ai-evaluation-platform/
 - https://www.langchain.com/blog/october-2026-langchain-newsletter
 - https://coreweave.com/news/coreweave-completes-acquisition-of-weights-biases-2
+
+## 参考来源（2026 年 12 月更新）
+
+- https://www.dynatrace.com/news/press-release/dynatrace-to-acquire-arize/
+- https://www.sec.gov/Archives/edgar/data/1773383/000177338326000069/q2fy27-earningsreleaseex99.htm
+- https://www.goodwinlaw.com/en/news-and-events/news/2026/08/announcement-technology-ma-goodwin-advises-dynatrace-915-million-agreement-acquire-arize
+- https://www.itpro.com/business/acquisition/dynatrace-acquires-observability-firm-arize-in-usd915m-deal
+- https://www.crowdstrike.com/en-us/press-releases/crowdstrike-to-acquire-fiddler-to-deliver-agent-observability/
+- https://www.crowdstrike.com/en-us/blog/crowdstrike-to-acquire-fiddler/
+- https://techcrunch.com/2026/11/03/crowdstrike-to-shell-out-nearly-500m-for-2-ai-security-startups-as-the-market-for-securing-agents-takes-off/
+- https://www.csoonline.com/article/4244500/crowdstrike-to-acquire-fiddler-dreadnode-to-extend-ai-security-across-agent-lifecycle.html
+- https://dealroom.co/news/172300-langchain-raises-300m-tripling-its-valuation-to-3b/
+- https://pulse2.com/langchain-300-million-series-c-funding-led-by-capitalg-at-3-billion-valuation-to-expand-ai-agent-platform/
+- https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-ignite-2026/
+- https://news.microsoft.com/events/ignite/2026/book-of-news/
+- https://www.wwt.com/blog/key-takeaways-from-microsoft-ignite-2026-azure-gets-ready-for-agents-in-production
+- https://www.splunk.com/en_us/blog/observability/splunk-observability-at-cisco-live.html
+- https://opentelemetry.io/docs/specs/semconv/gen-ai/
+- https://github.com/open-telemetry/semantic-conventions-genai
+- https://aiagentinterviews.com/blog/opentelemetry-genai-conventions-v0-1-agent-telemetry
+- https://arxiv.org/pdf/2611.30017
+- https://arxiv.org/abs/2606.08960
+- https://aws.amazon.com/about-aws/whats-new/2026/03/agentcore-evaluations-generally-available
+- https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-bedrock-agentcore-new-optimization-capabilities
+- https://siliconangle.com/2026/12/02/proof-beats-promises-five-takeaways-from-matt-garmans-aws-reinvent-keynote/
+- https://aws.amazon.com/blogs/mt/embracing-observability-for-the-ai-era-at-reinvent-2026/
