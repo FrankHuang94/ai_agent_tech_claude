@@ -2,7 +2,8 @@
 
 *Where agents meet the enterprise. Agentforce, Copilot Studio, ServiceNow, and vertical
 platforms — the packaging layer that turns agent technology into deployable business software.
-Target: 6,500 words. Current as of November 2026 (snapshot of July 22, 2026, updated).*
+Target: 6,500 words. Current as of early December 2026 (builds on the snapshot of July 22,
+2026; updated November and December 2026).*
 
 ---
 
@@ -33,9 +34,12 @@ The scale is real, and it grew through 2026. Salesforce reported Agentforce ARR 
 Q2 FY27 (quarter ended Jul 31, 2026), up >240% YoY, and **~$3.9B** in combined Agentforce + Data 360
 ARR. The Agentforce metric now also counts Slackbot and Headless 360, so it is not like-for-like
 with the ~$800M fiscal-2026 figure or Q1 FY27's $1.2B. Agentforce also processed 3.2B "Agentic
-Work Units" in that quarter *(official)*. Microsoft reported Copilot Studio at ~160,000
+Work Units" in that quarter *(official)*. In Q3 FY27 (reported Dec 2, 2026) Salesforce gave no
+Agentforce ARR figure. It reported 7.2B AWUs instead, on a definition that now includes acquired
+products such as Fin *(official)*. Microsoft reported Copilot Studio at ~160,000
 organizations and 400,000+ custom agents (early 2026). By October 2026 its **Agent 365** registry
-held **50M+ agents**, up >30% QoQ *(official, earnings call)*. ServiceNow twice raised its 2026
+held **50M+ agents**, up >30% QoQ *(official, earnings call)*, a figure Microsoft repeated at
+Ignite in November. ServiceNow twice raised its 2026
 AI-ACV target, from $1B to **$1.7B** *(official)*. On market size, one projection has the
 enterprise AI-agent market growing from ~$7.8B (2025) toward ~$52.6B (2030) at a ~46% CAGR.
 Gartner's much broader "software with agentic capabilities" envelope is reported at roughly
@@ -51,6 +55,86 @@ The market-size trajectory (treat the exact figures as directional single-source
 captures the shift from experimentation to committed spend — and it is why every enterprise-software
 vendor repositioned around "agents" over 2025–2026. The strategic question this section answers is
 *how these platforms differ, who wins where, and the fundamental build-vs-buy and lock-in dynamics*.
+
+---
+
+## What changed since November 2026 (December 2026 update)
+
+Ignite and re:Invent turned the November thesis, that the control plane is the battleground,
+into shipping product. Microsoft and AWS both shipped **per-agent identity, discovery and cost
+governance**, and Microsoft now issues identities to agents that run on *rival* platforms. At the
+same time, disclosure got murkier. Salesforce's Q3 release dropped the Agentforce ARR figure and
+reported Agentic Work Units on a definition that now includes acquired products. Best-of-breed
+CX kept attracting capital (Sierra at $30B). The log also adds three mid-year items the November
+update missed: OpenAI on Bedrock, Salesforce's ~$3.6B purchase of Fin (formerly Intercom), and
+incumbents metering or restricting third-party agents' access to their data. Tags follow §17.
+
+- **Apr 28, 2026 (missed) — OpenAI comes to AWS.** OpenAI models, Codex on AWS and "Bedrock
+  Managed Agents built on OpenAI" launch in limited preview *(official)* —
+  [OpenAI](https://openai.com/index/aws-and-openai-partnership/),
+  [The Register](https://www.theregister.com/2026/04/28/openai_climbs_into_amazons_bedrock/).
+- **Apr–May 2026 (missed) — Incumbents put tolls on outside agents.** ServiceNow's Action Fabric
+  (Knowledge 2026) is the layer that external agents must pass through, and its COO said that
+  usage will be metered and charged. SAP's April API policy reportedly bars third-party agents
+  from chaining API calls outside SAP-endorsed architectures, with Joule exempt *(inferred;
+  reports)* —
+  [PYMNTS](https://www.pymnts.com/artificial-intelligence-2/2026/servicenow-sap-and-workday-make-ai-agents-pay-to-play/),
+  [UC Today](https://www.uctoday.com/productivity-automation/enterprise-software-giants-are-changing-the-rules-on-ai-agent-access/).
+- **Jun 15, 2026 (missed) — Salesforce agrees to buy Fin (formerly Intercom) for ~$3.6B.** The
+  deal had closed by the Q3 report, and one source dates the close to Sep 10 *(official; close
+  date inferred)* —
+  [CNBC](https://www.cnbc.com/2026/06/15/salesforce-ai-customer-service-fin-acquistion.html),
+  [SalesforceBen](https://www.salesforceben.com/salesforce-acquires-fin-formerly-intercom-adding-30k-ai-customers/).
+- **Oct 29, 2026 — Alphabet Q3.** Pichai said agentic features ship first in Gemini Agent for
+  Enterprise, because the governance bar there is highest. Gemini Enterprise spend reportedly more
+  than quadrupled YoY *(official remarks; metric inferred)* —
+  [Google](https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/),
+  [Futurum](https://futurumgroup.com/insights/alphabet-q3-fy-2026-cloud-ai-growth-contrasts-with-search-challenges/).
+- **Nov 17–20, 2026 — Microsoft Ignite: Agent 365.** Microsoft says more than **50M agents** have
+  been registered since May. Defender and Global Secure Access now discover local and shadow agents
+  (Claude Code, GitHub Copilot CLI) and add them to the registry. New business analytics and cost
+  management arrive, and spend limits are in preview *(official)* —
+  [Microsoft](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753).
+  Nadella pitched Copilot as "the operating system for work" and put Word, Excel and PowerPoint
+  inside it *(official, via coverage)* —
+  [Constellation Research](https://www.constellationr.com/insights/news/ignite-2026-microsoft-makes-case-be-your-work-operating-system-intelligence-layer),
+  [The Next Web](https://thenextweb.com/news/microsoft-office-in-copilot-nadella-ignite-agi-pilled).
+- **Nov 17–20 — Entra Agent ID crosses vendors.** The Book of News adds an Agent ID preview for
+  discovered local agents. Recaps report that connected agents on Agentforce, Vertex AI,
+  Databricks, Snowflake and AgentCore will receive Entra Agent IDs automatically, rolling out
+  through December *(official for local agents; cross-vendor rollout inferred)* —
+  [Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/),
+  [identity recap](https://www.cloud-architekt.net/microsoft-ignite-2026-identity-recap/).
+- **Nov 17–20 — Copilot Studio and Foundry.** Copilot Managed Runtime is GA. Windows 365 for
+  Agents is GA as a computer-use tool in Copilot Studio, and Foundry Agent Optimizer and multi-turn
+  evaluation are listed as GA. Only 76 of 215 announced features were GA at the show *(official
+  via recaps; count inferred)* —
+  [Office Watch](https://office-watch.com/2026/microsoft-ignite-2026-ready-today/). Billing keeps
+  moving from seats toward metered Copilot Credits, with Copilot Cowork metered *(inferred)* —
+  [INSIDE](https://www.inside.com.tw/article/42994-microsoft-agent-365-50-million-business-analytics).
+- **Nov 23, 2026 — Sierra raises $1.75B at a $30B valuation** (Greenoaks, Lightspeed) and reports
+  ARR above $400M *(official; ARR company-reported)* —
+  [TechCrunch](https://techcrunch.com/2026/11/23/sierra-doubles-valuation-to-30b-within-six-months-as-demand-for-ai-in-cx-takes-off/).
+  The same week, Workday completed its acquisition of C1, an identity platform for people and AI
+  agents *(inferred)* —
+  [Enterprise Times](https://www.enterprisetimes.co.uk/2026/11/30/news-from-the-week-beginning-23rd-november-2026/).
+- **Dec 1, 2026 — re:Invent: AgentCore adds cost visibility per agent and fleet** (preview), and
+  built-in evaluators get 10× cheaper (custom evaluators 3×) *(official)* —
+  [AWS](https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/).
+  Garman's keynote called agents AWS's new "superusers". It introduced **AWS IAM for Agents**
+  (per-agent identity, preview), **AWS Greenlight** (natural-language agent policies enforced with
+  automated reasoning, preview) and **Ergo**, an open-weights agentic model. AWS says tens of
+  thousands of customers use AgentCore *(official, via keynote coverage; details inferred)* —
+  [SiliconANGLE](https://siliconangle.com/2026/12/02/proof-beats-promises-five-takeaways-from-matt-garmans-aws-reinvent-keynote/),
+  [DevOps.com](https://devops.com/aws-reinvent-2026-at-midweek-agents-you-can-trust-afford-and-secure).
+- **Dec 2, 2026 — Salesforce Q3 FY27.** Revenue was $11.6B (+13% Y/Y). The release reports **7.2B
+  Agentic Work Units** for the quarter (15.2B cumulative), but AWUs now count activity from
+  fiscal-2027 acquisitions, so they are not comparable with Q2's 3.2B. It gives **no Agentforce
+  ARR**. Benioff cited AI bookings up 180% Y/Y, and the shares fell ~10% on guidance *(official
+  release; call metrics via coverage)* —
+  [Business Wire](https://www.businesswire.com/news/home/20261202602810/en/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results),
+  [FourWeekMBA](https://fourweekmba.com/ai-salesforce-skips-agentforce-arr-work-units-hit-7-2b-in-q3/),
+  [CNBC](https://cnbc.com/2026/12/02/salesforce-crm-q3-earnings-report-2027.html).
 
 ---
 
@@ -216,7 +300,10 @@ present themselves as cross-platform *control planes*. Agentforce orchestrates t
 agents from AWS, Azure and Google. ServiceNow's AI Control Tower governs AI "deployed across any
 system," and Agent 365 registers agents built anywhere. They have also opened up their models:
 Claude and Bedrock models run inside Agentforce, and Workday's Sana runs inside Copilot, Gemini
-Enterprise and Claude *(official)*.
+Enterprise and Claude *(official)*. *Dec 2026:* the blur now reaches identity. Microsoft is
+issuing Entra Agent IDs to agents that run on Agentforce, AgentCore and Vertex AI *(inferred)*.
+Meanwhile ServiceNow meters, and SAP restricts, outside agents' access to their data
+*(inferred)*. The pattern is open governance with tolls on the data.
 
 The positioning chart maps the platforms on openness vs. breadth, sized by adoption:
 
@@ -244,8 +331,11 @@ A closer look at the leading enterprise platforms and their distinct positions:
   360 ARR is ~$3.9B. Consumption-based pricing (Flex Credits) reflects the "agents do work, pay per
   work" model. Dreamforce 2026 (Sep) added long-horizon agents, the Koa CRM reasoning model
   (pilot), and Claude and Bedrock models as reasoning options, along with third-party agent
-  orchestration *(official/inferred)*. Its bet: the CRM is where customer-facing agents belong,
-  and Salesforce owns the CRM.
+  orchestration *(official/inferred)*. Salesforce also bought the CX-agent vendor Fin (formerly
+  Intercom) for ~$3.6B, a deal announced in June and closed by Q3. Its Q3 FY27 report (Dec 2026)
+  dropped the Agentforce ARR figure in favor of 7.2B Agentic Work Units on a broadened definition
+  *(official)*. Its bet: the CRM is where customer-facing agents belong, and Salesforce owns the
+  CRM.
 - **Microsoft Copilot Studio.** The broadest-reach platform by adoption (~160,000 orgs, 400,000+
   agents), riding Microsoft 365's ubiquity and the Power Platform's low-code base. Strongest for
   employee-facing productivity and internal-process agents integrated with the Microsoft Graph
@@ -253,12 +343,17 @@ A closer look at the leading enterprise platforms and their distinct positions:
   **Agent 365** (GA; ~$15/user/mo standalone, or inside the $99 **M365 E7** suite) provides the
   registry, governance and observability control plane for agents built in Copilot Studio,
   Foundry or third-party frameworks. Its registry passed 50M agents by October 2026 *(official)*.
+  At Ignite (Nov 2026) Agent 365 began discovering local and shadow agents such as Claude Code, and
+  added cost management. Entra Agent ID is being extended to agents on rival platforms
+  *(official/inferred)*.
   Its bet: agents live where employees already work (Microsoft 365), and Microsoft owns that.
 - **ServiceNow AI Agents.** The workflow/IT-and-employee-service leader, embedding agents into
   ServiceNow's workflow data fabric and ITSM/HR/customer workflows, with an AI Control Tower for
   governance (April 2026 restructuring embedded AI across tiers by default). Control Tower was
   expanded at Knowledge 2026 (May) to govern AI on *any* system, and gained an AI Passport and a
   Control Tower Alliance in October. The 2026 AI-ACV target was raised to $1.7B *(official)*.
+  Its Action Fabric, the gateway for external agents, is set to be metered and charged
+  *(inferred)*.
   Strongest for IT/HR/employee-service automation where ServiceNow owns the workflow. Its bet:
   agents belong in the workflow layer, and ServiceNow owns enterprise workflow.
 - **SAP Joule.** The SAP-native agent layer (Joule Assistants orchestrating agents across finance,
@@ -266,30 +361,38 @@ A closer look at the leading enterprise platforms and their distinct positions:
   moved to AI-Unit consumption billing in Q3 2026. A 2026 DSAG survey found only ~3% of SAP
   customers using SAP Business AI productively, and 77% of AI users relying on non-SAP tools such
   as Copilot. That is a pointed reminder that owning the data does not guarantee owning the agent
-  *(inferred)*. Its bet: agents belong against the ERP/business-process data SAP owns.
+  *(inferred)*. SAP's April 2026 API policy reportedly bars third-party agents from chaining SAP
+  API calls outside endorsed architectures, with Joule exempt *(inferred)*. Its bet: agents belong
+  against the ERP/business-process data SAP owns.
 - **Google Gemini Enterprise (formerly Agentspace) + Gemini Enterprise Agent Platform.** The
   open/cross-platform bet: enterprise agents and search across an enterprise's heterogeneous data
   sources, model-flexible and A2A-native. In April 2026 Google folded Vertex AI's agent tooling
   into the Gemini Enterprise Agent Platform. Google reported 8M+ paid Gemini Enterprise seats in
-  February 2026 *(official)*. Its bet: enterprises want a neutral agent layer across all their
+  February 2026 *(official)*. On the Q3 call (Oct 2026) Pichai said agentic features launch first in
+  Gemini Agent for Enterprise *(official)*. Its bet: enterprises want a neutral agent layer across all their
   systems, not one tied to a single app vendor.
 - **AWS Bedrock AgentCore.** The model-agnostic agent runtime/infrastructure bet: provide the
   managed runtime, memory, identity, and tools for enterprises to build and run agents on AWS with
   any model. 2026 additions include a GA harness, persistent runtime instances, managed web search
   and TypeScript evaluations. The older Bedrock Agents product is being wound down to "Classic"
-  *(official/inferred)*. More infrastructure than packaged application; competes for the "build
-  on our cloud" agent workloads.
+  *(official/inferred)*. re:Invent (Dec 2026) added per-agent and per-fleet cost visibility,
+  10× cheaper built-in evaluations, AWS IAM for Agents and the Greenlight policy service (both
+  preview). Since April, OpenAI models and "Bedrock Managed Agents built on OpenAI" have been in
+  limited preview *(official/inferred)*. More infrastructure than packaged application; competes
+  for the "build on our cloud" agent workloads.
 - **OpenAI Frontier** *(new in this update)*. OpenAI launched Frontier in February 2026, a
   model-vendor platform for enterprises to build, deploy and manage agents. It was in limited
   availability with undisclosed pricing; named early users in coverage include State Farm, Uber
-  and Oracle *(official launch; customer list inferred)*. Its bet: the frontier-model vendor can
-  own the agent layer directly, bypassing both app incumbents and clouds.
+  and Oracle *(official launch; customer list inferred)*. As of early December 2026 we found no
+  general-availability or pricing announcement *(inferred)*. Its bet: the frontier-model vendor
+  can own the agent layer directly, bypassing both app incumbents and clouds.
 - **Workday (Illuminate → Sana), Adobe, Atlassian Rovo, and other app-vendors** each build agents
   against their specific data (HR/finance for Workday, creative for Adobe, dev-collaboration for
   Atlassian). This is the "every enterprise app vendor adds agents against its own data" pattern.
   Workday has since rebuilt its front end around the acquired Sana and, as of October 2026,
   distributes Sana *into* rival surfaces: Copilot, Gemini Enterprise, Slack, Teams and Claude
-  *(official)*.
+  *(official)*. In November it closed the acquisition of C1, an identity platform for people and
+  agents *(inferred)*.
 
 The recurring logic: **every enterprise-software incumbent is turning its existing data/workflow moat
 into an agent platform**, betting that agents will live where the relevant data already lives. This
@@ -305,24 +408,25 @@ defending its turf by adding agents.
 
 | Platform | Vendor | Maturity | Anchor / focus | Notable (confidence) | Differentiator | Competitors |
 |---|---|---|---|---|---|---|
-| **Agentforce** | Salesforce | shipped-reliable | CRM / customer-facing | >$1.5B Agentforce ARR (broadened definition), Q2 FY27 (official) | CRM data + customer-service agents; now multi-model (Claude, Bedrock) | Copilot Studio, ServiceNow |
-| **Copilot Studio + Agent 365** | Microsoft | shipped-reliable | M365 / employee-facing | ~160k orgs (early 2026); Agent 365 GA May 2026, 50M+ registered agents (official) | M365 ubiquity + low-code reach + agent control plane | Agentforce, Google |
-| **ServiceNow AI Agents** | ServiceNow | shipped-reliable | Workflow / IT-HR service | AI Control Tower + AI Passport; $1.7B 2026 AI-ACV target (official) | Workflow data fabric + cross-system governance | Copilot Studio, Agentforce |
+| **Agentforce** | Salesforce | shipped-reliable | CRM / customer-facing | >$1.5B Agentforce ARR, Q2 FY27; Q3 FY27 reports 7.2B AWUs and no ARR (official) | CRM data + customer-service agents; now multi-model (Claude, Bedrock) | Copilot Studio, ServiceNow |
+| **Copilot Studio + Agent 365** | Microsoft | shipped-reliable | M365 / employee-facing | ~160k orgs (early 2026); Agent 365 GA May 2026, 50M+ registered agents; local-agent discovery and cross-vendor Entra Agent ID, Ignite Nov 2026 (official/inferred) | M365 ubiquity + low-code reach + agent control plane | Agentforce, Google |
+| **ServiceNow AI Agents** | ServiceNow | shipped-reliable | Workflow / IT-HR service | AI Control Tower + AI Passport; $1.7B 2026 AI-ACV target (official); metered Action Fabric for outside agents (inferred) | Workflow data fabric + cross-system governance | Copilot Studio, Agentforce |
 | **SAP Joule** | SAP | shipped-reliable | ERP / business process | 30+ agents, 2,500+ Joule skills; AI-Unit billing (inferred) | SAP business-data-native agents | Microsoft, Workday |
 | **Google Gemini Enterprise (ex-Agentspace) / Agent Platform** | Google | shipped-reliable | Cross-source / open | 8M+ paid seats (Feb 2026); Vertex AI → Agent Platform, Apr 2026 (official) | Neutral cross-system agent layer | Copilot Studio, AWS |
-| **AWS Bedrock AgentCore** | Amazon | shipped-reliable | Model-agnostic runtime | Harness GA, runtime instances, Jun 2026 (official) | Build-your-own on AWS, any model | Google, Azure |
-| **OpenAI Frontier** *(new)* | OpenAI | demoed-brittle | Model-vendor agent platform | Launched Feb 2026, limited availability (official) | Frontier-model vendor owning the agent layer | Google, AWS, Microsoft |
+| **AWS Bedrock AgentCore** | Amazon | shipped-reliable | Model-agnostic runtime | Harness GA, runtime instances, Jun 2026; per-agent cost visibility, IAM for Agents (preview), Dec 2026 (official) | Build-your-own on AWS, any model | Google, Azure |
+| **OpenAI Frontier** *(new)* | OpenAI | demoed-brittle | Model-vendor agent platform | Launched Feb 2026, limited availability (official); no GA found by Dec 2026 (inferred) | Frontier-model vendor owning the agent layer | Google, AWS, Microsoft |
 | **Workday Illuminate / Sana** | Workday | shipped-reliable | HR / finance | Sana as front door; ships into Copilot, Gemini, Claude, Oct 2026 (official) | HR/finance-data-native | SAP, Microsoft |
 | **IBM watsonx Orchestrate** | IBM | shipped-reliable | Enterprise multi-agent | IBM ACP merged into A2A (Aug 2025); A2A-compatible (official) | Enterprise orchestration + governance | ServiceNow, Microsoft |
 | **UiPath Agentic Automation** | UiPath | shipped-reliable | Back-office / RPA+agents | RPA install base (official) | Agent + deterministic RPA execution | Automation Anywhere, MS |
 | **Kore.ai** | Kore.ai | shipped-reliable | CX / conversational | Enterprise CX agents (inferred) | Vendor-neutral CX agent platform | Agentforce, Sierra |
 | **Atlassian Rovo** | Atlassian | shipped-reliable | Dev/collaboration | Rovo agents (official) | Agents across Atlassian tools | Microsoft, Glean |
 | **Adobe (AEP Agent Orchestrator)** | Adobe | shipped-reliable | Marketing/creative | Adobe agents (official) | Marketing-data-native agents | Salesforce, Microsoft |
-| **Sierra / Decagon** | Startups | shipped-reliable | CX (best-of-breed) | Sierra $15.8B (May 2026); Decagon $4.5B (Jan 2026) (official) | Vendor-neutral premium CX agents | Agentforce, Kore.ai |
+| **Sierra / Decagon** | Startups | shipped-reliable | CX (best-of-breed) | Sierra $30B, >$400M ARR (Nov 2026); Decagon $4.5B (Jan 2026) (official) | Vendor-neutral premium CX agents | Agentforce, Kore.ai |
+| **Fin (formerly Intercom)** *(new, Dec 2026)* | Salesforce (acquired) | shipped-reliable | CX agent | ~$3.6B acquisition, announced Jun 2026, closed by Q3 FY27 (official) | Standalone CX agent run alongside Agentforce | Sierra, Decagon |
 | **Dust / Glean-agents** (Sana acquired by Workday) | Startups | shipped-reliable | Cross-app employee agents | Glean ~$300M ARR, May 2026 (inferred) | Neutral employee agent platforms | Copilot Studio, Gemini Enterprise |
 | **Cohere North / vertical platforms** | Various | demoed→reliable | Vertical/regulated | (inferred) | Domain/regulated agent platforms | incumbents |
 
-That is sixteen entries — well past ten. The structural read: **the layer is dominated by the
+That is seventeen entries — well past ten. The structural read: **the layer is dominated by the
 enterprise-software incumbents extending their moats, with a band of best-of-breed startups (Sierra,
 Decagon for CX; Dust and Glean for cross-app employee agents, with Sana now absorbed by Workday)
 betting that neutrality and quality
@@ -359,6 +463,10 @@ can be cheaper — the classic "buy to start, build at scale" SaaS dynamic. So t
 often *changes over time*: buy to prove value fast, then evaluate building for the high-volume,
 differentiated workloads where the platform tax and lock-in bite. The enterprises getting this right
 treat it as a portfolio decision (buy some, build some) that evolves, not a one-time either/or.
+*Dec 2026 caveat:* building custom no longer escapes the incumbents' meter when the agent needs
+their data. ServiceNow plans to charge for outside agents' traffic through Action Fabric, and SAP
+restricts third-party agents' API chaining *(inferred)*. A custom agent that reads ServiceNow or SAP
+data may still pay a platform toll.
 
 ---
 
@@ -412,11 +520,16 @@ incumbent-vs-best-of-breed dynamic sharply:
   platform, vendor-neutral and integrating with whatever CRM/systems the enterprise runs. Their pitch
   is superior agent quality and CX-specific depth, not incumbent convenience. Investors backed the
   pitch heavily in 2026. Decagon raised $250M at $4.5B in January, and Sierra raised $950M at
-  $15.8B in May. Sierra reportedly reached $150M ARR by early 2026 *(inferred)*, still an order of
-  magnitude below Agentforce's ARR.
+  $15.8B in May and then $1.75B at $30B in November. Sierra reportedly reached $150M ARR by early
+  2026 *(inferred)* and says it passed $400M by November *(company-reported)*. That is roughly a
+  quarter of Agentforce's last disclosed ARR (>$1.5B), no longer an order of magnitude below it.
 - **The conversational-AI incumbents (Kore.ai, and the contact-center vendors — Genesys, NICE,
   Five9, and others adding agents).** The existing contact-center and conversational-AI vendors
   extend their platforms with agents, betting their contact-center integration and CX heritage win.
+  This tier is consolidating. Dialpad and Ada agreed to merge in November 2026, and NICE is
+  cutting ~5% of staff *(inferred)*.
+- **The incumbent buys best-of-breed.** Salesforce's ~$3.6B acquisition of Fin, formerly Intercom,
+  shows a third route: buy a standalone CX agent and run it alongside Agentforce *(official)*.
 
 The CX battle illustrates the layer's central question: **does incumbent data integration
 (Agentforce) beat best-of-breed quality (Sierra/Decagon) beat CX-specialist heritage (contact-center
@@ -658,7 +771,9 @@ simultaneously adding agents, which is why the layer is so crowded and contested
 added three new features. The vendors moved from pure revenue to *usage* disclosures (Agentic Work
 Units, registered agents, consumption multiples), and they keep redefining those metrics. A
 control-plane race opened (Agent 365, AI Control Tower, Gemini Enterprise Agent Platform).
-Frontier-model vendors entered directly, with OpenAI Frontier.
+Frontier-model vendors entered directly, with OpenAI Frontier. By December 2026 the control-plane
+race had become an *identity* race. Entra Agent ID and AWS IAM for Agents give each agent its own
+identity. Salesforce, meanwhile, left Agentforce ARR out of its Q3 release.
 
 ## Agent marketplaces and the ecosystem play
 
@@ -696,7 +811,10 @@ registry (50M+ agents), ServiceNow's AI Passport for third-party agent scopes, a
 third-party agent orchestration *(official)*. App vendors are also distributing their agents
 *through* rivals' surfaces: Workday ships Sana into Copilot, Gemini Enterprise, Slack and Claude.
 That suggests the durable lock-in point may be the governance registry more than the storefront
-*(inferred)*.
+*(inferred)*. *Dec 2026:* Ignite extended the registry to agents Microsoft did not build. Defender
+now discovers local agents such as Claude Code, and recaps report that agents on Agentforce,
+AgentCore and Vertex AI get Entra Agent IDs *(official/inferred)*. AWS answered with IAM for Agents
+and Greenlight *(preview)*.
 
 ## Roadmap and outlook (confidence-tagged)
 
@@ -705,21 +823,28 @@ That suggests the durable lock-in point may be the governance registry more than
   live where the data lives, favoring incumbents. — *Nov 2026: confirmed on revenue. Agentforce
   ARR is >$1.5B, ServiceNow's AI-ACV target is $1.7B, and the Agent 365 registry holds 50M+
   agents. One caveat: SAP's DSAG survey shows owning the data does not guarantee agent adoption.*
+  — *Dec 2026: revenue evidence got weaker, because Salesforce dropped Agentforce ARR from its Q3
+  release. Incumbents are now also buying best-of-breed, as with Salesforce and Fin.*
 - **Consumption/outcome pricing matures** *(inferred; medium-high confidence).* "Pay for work done"
   pricing (Flex Credits and successors) spreads, shifting agent economics toward outcome-based models
   — and driving the build-at-scale calculus. — *Nov 2026: confirmed. SAP moved Joule to AI-Unit
   billing and Salesforce now reports Agentic Work Units. Microsoft, however, layered a per-user
   control-plane fee (Agent 365, E7) on top, so hybrid seat-plus-consumption is the actual pattern.*
+  — *Dec 2026: extended. Copilot Credits now meter more of Copilot, and AgentCore added per-agent
+  cost visibility. ServiceNow plans to meter outside agents' access (inferred).*
 - **Standards support becomes an enterprise requirement** *(inferred; high confidence).* Enterprises
   demand MCP/A2A support to hedge lock-in, so even proprietary platforms add interoperability — the
   standards are the enterprise's portability insurance. — *Nov 2026: confirmed and extended to
   models. Agentforce added Claude and Bedrock models plus third-party agent orchestration, and
-  Workday ships Sana into rival surfaces.*
+  Workday ships Sana into rival surfaces.* — *Dec 2026: mixed. Entra Agent ID now spans rival
+  platforms, but SAP's API policy restricting third-party agents is a counter-trend (inferred).*
 - **Best-of-breed startups hold the neutral/cross-system and premium niches** *(inferred; medium
   confidence).* Sierra/Decagon (CX), Glean/Dust (cross-app employee agents) sustain on neutrality and
   quality against incumbent integration, especially for cross-system and best-in-class needs. —
   *Nov 2026: holding, and richly valued (Sierra $15.8B, Decagon $4.5B). Sana's absorption into
-  Workday shows the consolidation path for those that don't scale independently.*
+  Workday shows the consolidation path for those that don't scale independently.* — *Dec 2026:
+  both paths confirmed. Sierra reached $30B with >$400M ARR, while Fin (formerly Intercom) was
+  absorbed by Salesforce.*
 - **Semi-autonomous is the enterprise reality through 2026–2027** *(inferred; high confidence).*
   Reliability and security limits (§05, §08, §12) keep enterprise agents human-overseen for
   consequential work; platforms compete on making semi-autonomous operation productive and governed.
@@ -730,12 +855,17 @@ That suggests the durable lock-in point may be the governance registry more than
   *(inferred; medium-high confidence).* Registry, identity, observability and kill-switch layers
   that govern *any* vendor's agents are now core SKUs (Agent 365, AI Control Tower/AI Passport,
   Gemini Enterprise Agent Platform). Expect Ignite (Nov 17–20) and re:Invent (early Dec) to
-  extend them. Expect consolidation pressure on standalone agent-governance startups.
+  extend them. Expect consolidation pressure on standalone agent-governance startups. — *Dec 2026:
+  confirmed. Ignite brought local-agent discovery, cost management and cross-vendor Entra Agent
+  IDs. re:Invent brought IAM for Agents, Greenlight and AgentCore cost visibility. Workday's
+  purchase of C1 fits the consolidation call (inferred).*
 - **New (Nov 2026): model vendors compete directly for the enterprise agent layer**
   *(speculative; medium confidence).* OpenAI Frontier's move from limited availability to broad
   availability, and its pricing, are the signals to watch in H1 2027. The question is whether
   incumbents respond by deepening multi-model neutrality, as Agentforce did with Claude and
-  Bedrock.
+  Bedrock. — *Dec 2026: no Frontier GA or pricing yet. OpenAI's enterprise reach is also running
+  through clouds, via Bedrock Managed Agents built on OpenAI (limited preview since April)
+  (inferred).*
 
 ---
 
@@ -808,15 +938,17 @@ connector advantage that anchors the incumbents becomes a standard everyone has.
 - Enterprise agent platforms are the **packaging/distribution layer** (maturity 6.0, contestedness
   7.0) that turns agent tech (§02–§13) into deployable, governed business software — and enterprise
   agentic AI moved from **pilots to production commitments**: Agentforce >$1.5B ARR (Aug 2026,
-  broadened definition), Copilot Studio ~160k orgs/400k agents, an Agent 365 registry of 50M+
-  agents, and a ~$8B→$53B market at ~46% CAGR.
+  broadened definition; not updated in Q3), Copilot Studio ~160k orgs/400k agents, an Agent 365
+  registry of 50M+ agents, and a ~$8B→$53B market at ~46% CAGR.
 - The value is **pre-integrated data/workflows + low-code building + built-in governance + fast
   time-to-production**; the catch is **ecosystem lock-in** — the integration that creates value
   creates dependence.
 - The architectural split is **ecosystem-anchored** (Agentforce/CRM, Copilot Studio/M365,
   ServiceNow/workflow, SAP Joule/ERP — ride the incumbent's data moat, highest adoption) vs.
   **open/cross-platform** (Google Gemini Enterprise, AWS AgentCore, OpenAI Frontier — neutral layer
-  across systems). By late 2026 both camps are converging on cross-vendor **agent control planes**.
+  across systems). By late 2026 both camps are converging on cross-vendor **agent control planes**,
+  and by December those planes are anchored in **per-agent identity** (Entra Agent ID, AWS IAM for
+  Agents).
 - **Every enterprise-software incumbent is turning its data/workflow moat into an agent platform** —
   the layer is the agentic re-fight of every enterprise-software category at once.
 - **Build vs. buy** is the central decision: buy for speed/fit/governance, build for control/
@@ -840,7 +972,7 @@ connector advantage that anchors the incumbents becomes a standard everyone has.
   security/reliability/identity bottlenecks. **Agent marketplaces** are the ecosystem play deepening
   the moat.
 
-*Word count target: 6,500. This section: ~8,600 after the November 2026 update, including the update log and sources list (verified via `wc`).*
+*Word count target: 6,500. This section: ~10,300 after the December 2026 update, including the update logs and sources lists (verified via `wc`).*
 
 ## Sources (November 2026 update)
 
@@ -874,3 +1006,31 @@ connector advantage that anchors the incumbents becomes a standard everyone has.
 - Bloomberg, Decagon $4.5B — https://www.bloomberg.com/news/articles/2026-01-28/ai-customer-support-startup-decagon-valued-at-4-5-billion
 - Crypto Briefing, Glean $300M ARR — https://cryptobriefing.com/glean-300m-arr-enterprise-ai-growth/
 - Hostinger, agentic AI statistics (Gartner spending figures, secondary) — https://www.hostinger.com/tutorials/?p=151992
+
+## Sources (December 2026 update)
+
+- OpenAI, AWS and OpenAI partnership (models, Codex, Bedrock Managed Agents) — https://openai.com/index/aws-and-openai-partnership/
+- The Register, OpenAI climbs into Amazon's Bedrock — https://www.theregister.com/2026/04/28/openai_climbs_into_amazons_bedrock/
+- PYMNTS, ServiceNow, SAP and Workday make AI agents pay to play — https://www.pymnts.com/artificial-intelligence-2/2026/servicenow-sap-and-workday-make-ai-agents-pay-to-play/
+- UC Today, enterprise software giants change the rules on AI agent access — https://www.uctoday.com/productivity-automation/enterprise-software-giants-are-changing-the-rules-on-ai-agent-access/
+- CNBC, Salesforce to buy Fin for $3.6B — https://www.cnbc.com/2026/06/15/salesforce-ai-customer-service-fin-acquistion.html
+- SalesforceBen, Salesforce acquires Fin (formerly Intercom) — https://www.salesforceben.com/salesforce-acquires-fin-formerly-intercom-adding-30k-ai-customers/
+- Google, Q3 2026 earnings call CEO remarks — https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/
+- Futurum, Alphabet Q3 FY2026 — https://futurumgroup.com/insights/alphabet-q3-fy-2026-cloud-ai-growth-contrasts-with-search-challenges/
+- Microsoft Tech Community, what's new in Agent 365 (Ignite 2026) — https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753
+- Microsoft Ignite 2026 Book of News — https://news.microsoft.com/events/ignite/2026/book-of-news/
+- Constellation Research, Ignite 2026 — https://www.constellationr.com/insights/news/ignite-2026-microsoft-makes-case-be-your-work-operating-system-intelligence-layer
+- The Next Web, Office inside Copilot at Ignite — https://thenextweb.com/news/microsoft-office-in-copilot-nadella-ignite-agi-pilled
+- Thomas Naunheim, Ignite 2026 identity recap — https://www.cloud-architekt.net/microsoft-ignite-2026-identity-recap/
+- Office Watch, Ignite 2026 features ready today — https://office-watch.com/2026/microsoft-ignite-2026-ready-today/
+- INSIDE, Agent 365 50M agents and usage-based Copilot billing — https://www.inside.com.tw/article/42994-microsoft-agent-365-50-million-business-analytics
+- TechCrunch, Sierra $30B valuation — https://techcrunch.com/2026/11/23/sierra-doubles-valuation-to-30b-within-six-months-as-demand-for-ai-in-cx-takes-off/
+- Enterprise Times, week of Nov 23, 2026 (Workday completes C1 acquisition) — https://www.enterprisetimes.co.uk/2026/11/30/news-from-the-week-beginning-23rd-november-2026/
+- AWS What's New, AgentCore agent and fleet cost visibility — https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/
+- SiliconANGLE, takeaways from Garman's re:Invent 2026 keynote — https://siliconangle.com/2026/12/02/proof-beats-promises-five-takeaways-from-matt-garmans-aws-reinvent-keynote/
+- DevOps.com, re:Invent 2026 at midweek — https://devops.com/aws-reinvent-2026-at-midweek-agents-you-can-trust-afford-and-secure
+- Investing.com, AWS at re:Invent 2026 (keynote transcript) — https://www.investing.com/news/transcripts/aws-at-reinvent-2026-betting-on-the-agentic-cloud-93CH-5059875
+- Business Wire, Salesforce Q3 FY27 results — https://www.businesswire.com/news/home/20261202602810/en/Salesforce-Delivers-Record-Third-Quarter-Fiscal-2027-Results
+- FourWeekMBA, Salesforce skips Agentforce ARR — https://fourweekmba.com/ai-salesforce-skips-agentforce-arr-work-units-hit-7-2b-in-q3/
+- CNBC, Salesforce Q3 FY27 stock reaction — https://cnbc.com/2026/12/02/salesforce-crm-q3-earnings-report-2027.html
+- Voice AI Space, week 46 digest (Dialpad–Ada merger, NICE cuts) — https://www.voiceaispace.com/news/voice-ai-news-2026-11-15-w46

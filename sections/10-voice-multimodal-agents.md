@@ -1,8 +1,8 @@
 # 10 — Voice and Multimodal Agents
 
 *Agents you talk to. Real-time voice architecture, multimodal I/O, and the brutal latency
-constraint that governs everything. Target: 6,000 words. Current as of November 2026 (snapshot
-of July 22, 2026, updated).*
+constraint that governs everything. Target: 6,000 words. Current as of early December 2026
+(builds on the snapshot of July 22, 2026; updated November and December 2026).*
 
 ---
 
@@ -31,6 +31,80 @@ moment the user stops speaking to the moment the agent starts speaking — must 
 detecting that the user finished, understanding what they said, thinking of a response, and
 starting to speak it. Every architectural decision in voice agents is downstream of fitting
 inside that budget, and the layer's whole engineering story is the fight against the clock.
+
+---
+
+## What changed since November 2026 (December 2026 update)
+
+November brought iteration, not new physics. Full-duplex S2S got its first point release
+(GPT-Live-1.1). Microsoft entered the S2S model race with a model listed at **one cent per audio
+minute**. Amazon's Nova 2.5 Sonic, released in October and missed by the November update, brought
+better reasoning and tool calling to AWS. Microsoft also bundled voice-agent orchestration into
+Foundry, which squeezes the orchestration tier from above. Capital kept concentrating at the
+application and full-stack ends: Sierra doubled to $30B, and ElevenLabs was reported in talks at
+~$33B. Smaller players consolidated or shut down. Tags follow §17.
+
+- **Oct 5, 2026 — Amazon Nova 2.5 Sonic reaches GA on Bedrock** (missed in November). AWS says it
+  improves reasoning, instruction following and tool calling over Nova 2 Sonic. It has a 256K
+  context window, supports voice and text in one session, and runs in four regions *(official)* —
+  [AWS model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.md).
+  In one customer evaluation cited by AWS, tool-call accuracy rose from 73% to >90% *(inferred;
+  single customer)* —
+  [AWS Builder Center](https://builder.aws.com/content/3KJAQYY0FWlxLkdJxeA6wp7VOaD/getting-started-with-nova-sonic).
+- **Sep–Oct 2026 — Research targets the duplex logging and tools gap.** Preprints describe an
+  open full-duplex S2S model with tool calling (NemotronLabs VoiceChat) and streaming user
+  transcription inside full-duplex models. A survey proposes evaluation from component quality up
+  to grounded outcomes *(research-only; preprints)* —
+  [arXiv 2609.21967](https://arxiv.org/pdf/2609.21967),
+  [arXiv 2609.15759](https://arxiv.org/pdf/2609.15759),
+  [arXiv 2609.30798](https://arxiv.org/pdf/2609.30798).
+- **Nov 6, 2026 — Phonic raises a $27.5M Series A** for S2S models for voice agents. Guava raises
+  a $12.5M seed round for voice calls in regulated industries *(inferred; funding roundups)* —
+  [CX Network](https://www.cxnetwork.com/cx-experience/news/every-cx-start-up-funding-deal-you-need-to-know-november-6),
+  [FinTech Global](https://fintech.global/2026/11/06/guava-secures-12-5m-for-high-stakes-voice-ai-calls/).
+- **Nov 10–16, 2026 — Consolidation week.** ElevenLabs ships Scribe v3 and Scribe v3 Live
+  (streaming STT), moving into Deepgram's and AssemblyAI's segment, and agrees to acquire Kotoba.
+  Kotoba is the Japanese voice lab whose model Salesforce uses in Agentforce Voice. Dialpad and Ada
+  agree to merge, and Baseten previews a Voice Agent Stack. The company behind the on-device
+  Moonshine voice framework enters liquidation *(inferred; weekly digests)* —
+  [Voice AI Space W46](https://www.voiceaispace.com/news/voice-ai-news-2026-11-15-w46),
+  [W47](https://www.voiceaispace.com/news/voice-ai-news-2026-11-22-w47).
+- **Nov 17, 2026 — Microsoft AI announces MAI Realtime 1** at Ignite. It is an S2S model listed at
+  **$0.01 per audio minute**, with reasoning tokens billed separately at $1/$5 per million in/out.
+  It is compatible with the OpenAI Realtime API and is in limited-access preview in Foundry.
+  Microsoft claims it beats GPT voice models *(official pricing via coverage; quality claim
+  vendor-reported)* —
+  [Scalevise](https://scalevise.com/resources/microsoft-mai-realtime-1-pricing-preview-gpt-realtime-claims/),
+  [Voice AI Space](https://www.voiceaispace.com/articles/microsoft-mai-realtime-1-speech-to-speech-model).
+- **Nov 18, 2026 — Voice agents reach GA in Microsoft Foundry Agent Service**, with real-time
+  conversation handling and native telephony connections *(official; via Book of News and
+  recaps)* — [Microsoft Book of News](https://news.microsoft.com/events/ignite/2026/book-of-news/),
+  [Voice AI Space W47](https://www.voiceaispace.com/news/voice-ai-news-2026-11-22-w47).
+- **Nov 19, 2026 — GPT-Live-1.1 reaches the API** (`/v1/live/sessions` only). It has powered
+  ChatGPT Voice since mid-October. OpenAI cites more natural accents and better handling of
+  language switching and of mixed letters and numbers, but gives no figures. A new **standby mode**
+  bills idle sessions at ~$0.02/min *(inferred; multi-outlet)* —
+  [MarkTechPost](https://www.marktechpost.com/2026/11/21/openai-gpt-live-1-1-api-standby-mode/),
+  [AI TL;DR](https://ai-tldr.dev/releases/openai-gpt-live-1-1-api/). One guide says the original
+  `gpt-realtime` shuts down on Jan 20, 2027 *(inferred; single source)* —
+  [Forasoft](https://www.forasoft.com/blog/article/openai-realtime-api-voice-agent-production-guide-2026).
+- **Nov 23–26, 2026 — Alibaba releases qwen-audio-3.1-live**, a full-duplex model that keeps
+  talking while a backend model works. DeepL's Aure v2 voice translation claims 50% lower delay
+  *(inferred; newsletter)* —
+  [Voice AI Space W48](https://www.voiceaispace.com/news/voice-ai-news-2026-11-29-w48).
+- **Nov 23, 2026 — Sierra raises a $1.75B Series F at $30B**, double its May valuation. Greenoaks
+  and Lightspeed led, and Sierra says its ARR has passed $400M *(official; ARR company-reported)* —
+  [TechCrunch](https://techcrunch.com/2026/11/23/sierra-doubles-valuation-to-30b-within-six-months-as-demand-for-ai-in-cx-takes-off/).
+- **Nov 25, 2026 — ElevenLabs is reported in early talks to raise at ~$33B**, on ~$700M of
+  annualized revenue, with the process possibly starting in Q1 2027 *(inferred; Bloomberg via
+  coverage)* —
+  [SiliconANGLE](https://siliconangle.com/2026/11/25/voice-ai-startup-elevenlabs-reportedly-seeking-new-funding-at-33b-valuation/),
+  [Tech Funding News](https://techfundingnews.com/report-elevenlabs-in-early-talks-to-raise-at-33b-valuation-as-annualised-revenue-hits-700m/).
+
+**Net read:** five large vendors now offer hosted S2S (OpenAI, Google, Amazon, xAI and, in limited
+preview, Microsoft), and open full-duplex entrants are arriving. Model-layer list prices hit $0.01/min. Value is
+accruing to CX applications (Sierra) and to full-stack voice vendors (ElevenLabs), and less to
+standalone orchestration.
 
 ---
 
@@ -127,8 +201,9 @@ angrily).
 
 **Speech-to-speech** uses a single model that takes audio in and produces audio out directly,
 with no intermediate text. OpenAI's Realtime API popularized this. The current generation is
-GPT-Realtime-2.x plus the full-duplex GPT-Live-1 (Sep 2026), alongside Google's Gemini 3.8 Live,
-Amazon Nova 2 Sonic and xAI Grok Voice 3.0. Its strengths are *lower
+GPT-Realtime-2.x plus the full-duplex GPT-Live-1.1 (Nov 2026), alongside Google's Gemini 3.8 Live,
+Amazon Nova 2.5 Sonic (Oct 2026), xAI Grok Voice 3.0 and Microsoft's MAI Realtime 1 (preview, Nov
+2026). Its strengths are *lower
 latency* (no STT-finalize wait, no TTS startup delay — one model instead of three sequential
 ones) and *richer prosody* (the model *hears* emotion and *produces* emotion, because it never
 discards the audio's paralinguistic information). Its weaknesses are *less control and
@@ -221,7 +296,9 @@ cluster around the 700–850ms band that is "good enough" for most use cases, wi
 pushing toward the sub-500ms "excellent" frontier. (*Nov 2026 note:* the chart reflects mid-2026
 configurations. OpenAI reports ≥25% lower p95 latency for gpt-realtime-2.1, and full-duplex models
 such as GPT-Live-1 change what "round-trip" means, since they listen while speaking. We have not
-re-benchmarked, so the S2S bar is probably conservative *(inferred)*.)
+re-benchmarked, so the S2S bar is probably conservative *(inferred)*. *Dec 2026:* still not
+re-benchmarked. GPT-Live-1.1, Nova 2.5 Sonic and MAI Realtime 1 are not reflected, and none of their
+vendors published comparable latency figures.)
 
 ---
 
@@ -237,7 +314,9 @@ This is hard (it requires full-duplex audio and fast detection) and it is a majo
 between platforms. Late 2026 brought **natively full-duplex models**, which listen and speak at
 the same time instead of emulating barge-in on top of turn-based models. GPT-Live-1 is
 API-available, and Block's Dessa is research-access only. Natively full-duplex models are the
-most direct attack yet on this problem *(official; quality claims vendor-reported)*.
+most direct attack yet on this problem *(official; quality claims vendor-reported)*. By December
+2026 the duplex line was iterating: GPT-Live-1.1 reached the API on Nov 19, and Alibaba shipped
+the full-duplex qwen-audio-3.1-live *(inferred)*.
 
 Related conversational-dynamics challenges:
 
@@ -306,8 +385,8 @@ industries). It is dense and well-funded.
 
 | Player | Category | Maturity | Role | Notable (confidence) | Differentiator | Competitors |
 |---|---|---|---|---|---|---|
-| **OpenAI Realtime API / GPT-Live** | Model (S2S) | shipped-reliable | Speech-to-speech model | GPT-Realtime-2.1; full-duplex GPT-Live-1 at $0.05/min voice layer, Sep 2026 (official) | Reasoning-capable native S2S; full-duplex | Google, xAI, cascade stacks |
-| **ElevenLabs** | TTS + platform | shipped-reliable | Voice quality + agent stack | $22B tender valuation, Sep 2026 (official) | Best-in-class voices; multilingual; bundled agents | Cartesia, PlayHT |
+| **OpenAI Realtime API / GPT-Live** | Model (S2S) | shipped-reliable | Speech-to-speech model | GPT-Realtime-2.1; full-duplex GPT-Live-1 at $0.05/min voice layer, Sep 2026 (official); GPT-Live-1.1 with standby billing, Nov 2026 (inferred) | Reasoning-capable native S2S; full-duplex | Google, xAI, Microsoft, cascade stacks |
+| **ElevenLabs** | TTS + platform | shipped-reliable | Voice quality + agent stack | $22B tender valuation, Sep 2026 (official); talks at ~$33B and Scribe v3 STT, Nov 2026 (inferred) | Best-in-class voices; multilingual; bundled agents; now STT too | Cartesia, PlayHT, Deepgram |
 | **Deepgram** | STT (+ TTS) | shipped-reliable | Streaming STT | Nova/Flux STT; $130M Series C at $1.3B, Jan 2026 (official) | Fast, accurate streaming STT | AssemblyAI, Whisper |
 | **Cartesia** | TTS | shipped-reliable | Low-latency TTS | Sonic Turbo TTS (inferred) | Ultra-low first-audio latency | ElevenLabs, PlayHT |
 | **Vapi** | Orchestration | shipped-reliable | Voice-agent platform | $50M Series B; 1B calls, May 2026 (official) | Modular, swap any component | Retell, Bland |
@@ -319,12 +398,14 @@ industries). It is dense and well-funded.
 | **AssemblyAI** | STT | shipped-reliable | Speech understanding | STT + audio intelligence (inferred) | STT with rich audio analysis | Deepgram, Whisper |
 | **PlayHT / Rime / others** | TTS | shipped-reliable | Voice synthesis | Voice variety (inferred) | Niche/vertical voices | Cartesia, ElevenLabs |
 | **Synthflow / Bland-like no-code** | No-code platform | shipped-reliable | Visual voice-agent builder | No-code (inferred) | Non-developer voice agents | Retell, Vapi |
-| **Amazon Nova 2 Sonic** | Model (S2S) | shipped-reliable | Speech-to-speech | Nova 2 Sonic, Dec 2025; May 2026 refresh (official) | AWS-integrated voice | OpenAI Realtime, Google |
-| **Sierra** | Vertical platform | shipped-reliable | CX voice/chat agents | $950M Series E at $15.8B, May 2026 (official) | Enterprise customer-experience agents | Decagon, vendor CX |
+| **Amazon Nova 2.5 Sonic** | Model (S2S) | shipped-reliable | Speech-to-speech | Nova 2 Sonic, Dec 2025; Nova 2.5 Sonic GA, Oct 2026 (official) | AWS-integrated voice; improved reasoning and tool calling | OpenAI Realtime, Google |
+| **Sierra** | Vertical platform | shipped-reliable | CX voice/chat agents | $1.75B Series F at $30B, Nov 2026; >$400M ARR (official; ARR company-reported) | Enterprise customer-experience agents | Decagon, vendor CX |
 | **xAI Grok Voice** *(new)* | Model (S2S) | shipped-reliable | Speech-to-speech API | Grok Voice 3.0, Oct 2026, ~$0.08/min (inferred) | Vendor-claimed top S2S benchmark score | OpenAI, Google |
 | **Block Dessa** *(new)* | Model (full-duplex S2S) | research-only | Text-free conversational model | Unveiled Oct 2026; research access only (official) | Trained purely on audio; runs locally | GPT-Live, Sesame |
+| **Microsoft MAI Realtime 1** *(new, Dec 2026)* | Model (S2S) | demoed-brittle | Speech-to-speech model | $0.01/audio-min plus reasoning tokens; limited preview in Foundry, Nov 2026 (official) | Lowest listed S2S price; OpenAI Realtime-API-compatible | OpenAI, Google, Amazon |
+| **Alibaba qwen-audio live** *(new, Dec 2026)* | Model (full-duplex S2S) | demoed-brittle | Full-duplex voice model | qwen-audio-3.1-live, Nov 2026 (inferred) | Keeps talking while a backend model works | GPT-Live, Gemini Live |
 
-That is seventeen entries — well past ten — spanning models, components, orchestration, and vertical
+That is nineteen entries — well past ten — spanning models, components, orchestration, and vertical
 applications. The structural read: **the market is a stack** — foundation models (S2S and
 multimodal) at the base, best-of-breed STT/TTS components in the middle, orchestration platforms
 (Vapi, Retell, Bland, LiveKit, Pipecat) that compose them into runnable agents, and vertical
@@ -336,6 +417,9 @@ Live) trades some of that for simplicity and lower latency. By November 2026 the
 platforms are treating the new S2S models as *components* too. Retell and Pipecat both shipped
 GPT-Live integrations within weeks of its launch *(official)*. "Composed stack vs. single-vendor
 S2S" is therefore turning into "orchestration around whichever model is best this quarter."
+*Dec 2026:* the orchestration tier is now squeezed from above as well. Microsoft made voice agents
+GA inside Foundry Agent Service with native telephony *(official)*. Baseten previewed its own
+voice-agent stack, and ElevenLabs keeps adding layers, now including streaming STT *(inferred)*.
 
 ---
 
@@ -383,6 +467,9 @@ Voice agents have a distinctive cost structure that shapes where they're deploye
   lists at $0.05/min, plus the backend model, and Gemini 3.8 Live lists at roughly $0.023/min of
   combined audio in and out *(official list prices)*. Model cost is shrinking as a share of the
   bundle, so margin and differentiation shift toward telephony, orchestration and reliability.
+  *Dec 2026:* Microsoft's MAI Realtime 1 lists at $0.01/audio-min plus reasoning tokens
+  *(official, preview)*. GPT-Live-1.1 adds a cheaper standby rate (~$0.02/min) for idle sessions
+  *(inferred)*.
 - **The cost/quality/latency trilemma.** Cheaper components (smaller LLMs, cheaper TTS) reduce
   cost but risk quality and latency; the best components cost more. The recommended production
   stacks (fast small LLM like GPT-5 mini or Gemini Flash + efficient STT/TTS) are chosen to hit
@@ -396,7 +483,9 @@ Voice agents have a distinctive cost structure that shapes where they're deploye
   text agent that can afford to think. *Nov 2026:* the constraint is relaxing but has not gone
   away. GPT-Realtime-2 exposes adjustable reasoning effort inside the S2S model. Gemini 3.8 Live
   Extended Thinking and its async tool calls let the model keep talking while slower work runs.
-  Both effectively move the "slow back" *inside* the voice model's turn *(official)*.
+  Both effectively move the "slow back" *inside* the voice model's turn *(official)*. Amazon's
+  Nova 2.5 Sonic (Oct 2026) follows the same path, with better reasoning and tool calling inside
+  the S2S model *(official)*.
 - **ROI concentrates in high-volume, labor-replacing use cases.** Voice agents make the most
   economic sense replacing or augmenting high-volume human phone work (support triage, appointment
   scheduling, outbound qualification) where the per-minute cost is far below the human
@@ -414,8 +503,12 @@ enterprise platforms (§14):
   brands, with the enterprise governance, integration, and reliability that regulated CX requires.
   They raised large rounds on the thesis that AI agents will handle a large fraction of customer
   interactions. Decagon raised $250M at a $4.5B valuation in January 2026. Sierra raised $950M at a
-  $15.8B valuation in May 2026 *(official)*. Incumbents are
-  pushing in as well: Agentforce Voice added six languages at Dreamforce 2026 *(inferred)*.
+  $15.8B valuation in May 2026, then $1.75B at **$30B** in November 2026, saying ARR had passed
+  $400M *(official; ARR company-reported)*. Incumbents are
+  pushing in as well: Agentforce Voice added six languages at Dreamforce 2026 *(inferred)*, and
+  Salesforce bought the CX-agent vendor Fin, formerly Intercom, for ~$3.6B (see §14). The
+  contact-center tier is consolidating too, with Dialpad and Ada agreeing to merge in November
+  *(inferred)*.
 - **Vertical specialization** matters because CX has domain requirements: healthcare voice agents
   need HIPAA compliance (Retell's out-of-the-box HIPAA is a selling point), financial services
   need their compliance regime, and each vertical has its own scripts, integrations, and
@@ -510,7 +603,9 @@ hated IVR to genuine conversation — is one of the more visible agent-driven tr
 everyday life, and it is still early in its commercial expansion. The second half of 2026 added
 a new chapter. Full-duplex S2S arrived in a public API (GPT-Live-1, September). Reasoning-capable
 voice models became standard (GPT-Realtime-2.x, Gemini 3.8 Live). Valuations re-rated sharply,
-with ElevenLabs at $22B and Deepgram and LiveKit each at $1B+.
+with ElevenLabs at $22B and Deepgram and LiveKit each at $1B+. By December, Microsoft had
+listed an S2S model at one cent a minute. Sierra was valued at $30B, and ElevenLabs was reportedly
+seeking ~$33B.
 
 ## Voice/multimodal and the other layers
 
@@ -575,7 +670,10 @@ earlier than cloud voice but a meaningful direction, especially for consumer har
 privacy-sensitive verticals. One straw in the wind: Block says its full-duplex Dessa model (Oct
 2026) runs locally and faster than real time. That would put a frontier-style conversational
 model on the edge, but it is unverified, since there is no public access and no benchmarks yet
-*(official claim; unverified)*.
+*(official claim; unverified)*. The commercial side is harder. In November 2026 the company
+behind the on-device Moonshine voice framework entered liquidation after about $12M raised
+*(inferred)*. On-device voice is a sound technical direction, but it has been a hard standalone
+business.
 
 ## Real-time video and embodied agents
 
@@ -639,7 +737,9 @@ the forcing function for latency and real-time responsiveness.
   confidence).* Native S2S models keep improving on latency and prosody; cascade persists where
   control/inspectability/component-choice matter, with hybrids bridging the two. — *Nov 2026:
   confirmed and accelerating. Five new S2S releases landed in Jul–Oct: gpt-realtime-2.1,
-  GPT-Live-1, Gemini 3.8 Live, Grok Voice 3.0 and Dessa (preview).*
+  GPT-Live-1, Gemini 3.8 Live, Grok Voice 3.0 and Dessa (preview).* — *Dec 2026: continuing.
+  Nova 2.5 Sonic (Oct), MAI Realtime 1 (preview), GPT-Live-1.1 and Alibaba's qwen-audio-3.1-live
+  extend the field to five hosted vendors plus open entrants.*
 - **The frontier moves from latency to conversational dynamics** *(inferred; high confidence).*
   Latency is largely solved for good implementations; interruption handling, turn-taking, emotion,
   and naturalness are where competition now concentrates. — *Nov 2026: confirmed. Full-duplex
@@ -653,19 +753,27 @@ the forcing function for latency and real-time responsiveness.
   hold their ground against single-vendor S2S, especially where control and cost matter. — *Nov
   2026: holding so far. Vapi reported 1B calls and a $50M Series B, LiveKit reached a $1B
   valuation, and orchestrators absorb new S2S models as components. Falling model-layer prices are
-  the test to watch.*
+  the test to watch.* — *Dec 2026: under more pressure. Microsoft made voice agents GA inside
+  Foundry Agent Service with native telephony (official), and Baseten previewed a voice-agent
+  stack. Hyperscalers and inference platforms now bundle orchestration too.*
 - **Voice agents scale in customer-facing verticals** *(inferred; high confidence).* CX, support,
   scheduling, and outbound applications (Sierra, Decagon, Bland) grow as latency and naturalness
   cross the "acceptable" threshold — voice becomes a mainstream agent interface for these use
   cases. — *Nov 2026: confirmed by capital flows. Sierra is at $15.8B, Decagon at $4.5B and
-  ElevenLabs at $22B; disclosed revenue figures are still sparse.*
+  ElevenLabs at $22B; disclosed revenue figures are still sparse.* — *Dec 2026: revenue figures
+  are now emerging. Sierra reports >$400M ARR at a $30B valuation (company-reported), and
+  ElevenLabs is reported at ~$700M annualized revenue (inferred).*
 - **New (Nov 2026): full-duplex becomes table stakes for premium voice agents by late 2027**
   *(speculative; medium confidence).* Expect orchestration platforms to expose duplex sessions and
   evaluation suites to add overlap/backchannel metrics. The open questions are moderation and
-  logging on duplex streams.
+  logging on duplex streams. — *Dec 2026: early signs. GPT-Live-1.1 and a full-duplex Qwen model
+  shipped, and preprints now address tool calls and streaming transcription inside full-duplex
+  models, which is the logging gap (inferred).*
 - **New (Nov 2026): model-layer price compression shifts voice margins to orchestration,
   telephony and reliability** *(inferred; medium-high confidence).* List prices of
-  ~$0.02–0.08/min for S2S voice layers sit well below the $0.05–0.15/min full-stack range.
+  ~$0.02–0.08/min for S2S voice layers sit well below the $0.05–0.15/min full-stack range. —
+  *Dec 2026: confirmed and extended. MAI Realtime 1 lists at $0.01/audio-min plus reasoning
+  tokens (preview).*
 
 ---
 
@@ -732,7 +840,8 @@ better models.
 - **Latency is largely solved for good implementations; conversational dynamics** (interruption/
   barge-in, turn-taking timing, emotion/prosody) are the new frontier of naturalness. In late 2026
   that frontier became **full-duplex, reasoning-capable S2S** (GPT-Live-1, Gemini 3.8 Live), with
-  model-layer prices falling toward a few cents per minute.
+  model-layer prices falling toward a few cents per minute, and to $0.01/min for Microsoft's MAI
+  Realtime 1 (preview) by December.
 - Multimodal beyond voice: **vision input is mature and powers key verticals** (computer-use,
   documents), video is earlier; the trend is toward **native multimodal models** over stitched
   pipelines, and **perception is often the weaker link than reasoning**.
@@ -750,7 +859,7 @@ better models.
   **accessibility/inclusion** responsibilities where capability is currently ahead of the
   safeguards and equitable coverage.
 
-*Word count target: 6,000. This section: ~7,700 after the November 2026 update, including the update log and sources list (verified via `wc`).*
+*Word count target: 6,000. This section: ~9,100 after the December 2026 update, including the update logs and sources lists (verified via `wc`).*
 
 ## Sources (November 2026 update)
 
@@ -780,3 +889,26 @@ better models.
 - Cyntexa, Dreamforce 2026 highlights (Agentforce Voice languages) — https://cyntexa.com/blog/dreamforce-2026-highlights/
 - Bloomberg, Decagon $4.5B — https://www.bloomberg.com/news/articles/2026-01-28/ai-customer-support-startup-decagon-valued-at-4-5-billion
 - SiliconANGLE, Sierra Series E — https://siliconangle.com/?p=746652
+
+## Sources (December 2026 update)
+
+- AWS, Amazon Nova 2.5 Sonic model card — https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.md
+- AWS Builder Center, getting started with Nova Sonic (tool-call accuracy example) — https://builder.aws.com/content/3KJAQYY0FWlxLkdJxeA6wp7VOaD/getting-started-with-nova-sonic
+- arXiv, NemotronLabs VoiceChat (open full-duplex S2S with tool calling) — https://arxiv.org/pdf/2609.21967
+- arXiv, streaming user transcription in full-duplex S2S models — https://arxiv.org/pdf/2609.15759
+- arXiv, evaluating real-time voice agents (survey) — https://arxiv.org/pdf/2609.30798
+- CX Network, CX start-up funding (Phonic Series A) — https://www.cxnetwork.com/cx-experience/news/every-cx-start-up-funding-deal-you-need-to-know-november-6
+- FinTech Global, Guava $12.5M seed — https://fintech.global/2026/11/06/guava-secures-12-5m-for-high-stakes-voice-ai-calls/
+- Voice AI Space, week 46 digest (Scribe v3, Dialpad–Ada) — https://www.voiceaispace.com/news/voice-ai-news-2026-11-15-w46
+- Voice AI Space, week 47 digest (Foundry voice agents GA, ElevenLabs–Kotoba, Baseten, Moonshine) — https://www.voiceaispace.com/news/voice-ai-news-2026-11-22-w47
+- Voice AI Space, week 48 digest (qwen-audio-3.1-live, DeepL Aure v2) — https://www.voiceaispace.com/news/voice-ai-news-2026-11-29-w48
+- Scalevise, MAI Realtime 1 pricing and preview — https://scalevise.com/resources/microsoft-mai-realtime-1-pricing-preview-gpt-realtime-claims/
+- Voice AI Space, Microsoft MAI Realtime 1 — https://www.voiceaispace.com/articles/microsoft-mai-realtime-1-speech-to-speech-model
+- Microsoft Ignite 2026 Book of News — https://news.microsoft.com/events/ignite/2026/book-of-news/
+- MarkTechPost, GPT-Live-1.1 API and standby mode — https://www.marktechpost.com/2026/11/21/openai-gpt-live-1-1-api-standby-mode/
+- AI TL;DR, GPT-Live-1.1 release — https://ai-tldr.dev/releases/openai-gpt-live-1-1-api/
+- Forasoft, OpenAI Realtime API production guide (gpt-realtime shutdown date) — https://www.forasoft.com/blog/article/openai-realtime-api-voice-agent-production-guide-2026
+- TechCrunch, Sierra $30B valuation — https://techcrunch.com/2026/11/23/sierra-doubles-valuation-to-30b-within-six-months-as-demand-for-ai-in-cx-takes-off/
+- SiliconANGLE, ElevenLabs reportedly seeking $33B valuation — https://siliconangle.com/2026/11/25/voice-ai-startup-elevenlabs-reportedly-seeking-new-funding-at-33b-valuation/
+- Tech Funding News, ElevenLabs $33B talks and ~$700M annualized revenue — https://techfundingnews.com/report-elevenlabs-in-early-talks-to-raise-at-33b-valuation-as-annualised-revenue-hits-700m/
+- CNBC, Salesforce to buy Fin for $3.6B — https://www.cnbc.com/2026/06/15/salesforce-ai-customer-service-fin-acquistion.html
