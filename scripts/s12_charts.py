@@ -52,6 +52,6 @@ ax.text(0, 1.02, "Disclosures climb as agents gain the ability to act; acquirers
 lines1, labels1 = ax.get_legend_handles_labels()
 lines2, labels2 = ax2.get_legend_handles_labels()
 ax.legend(lines1 + lines2, labels1 + labels2, loc="upper left", fontsize=9)
-fig.text(0.01, 0.005, "Source: illustrative of OWASP/CVE trends and public acquisitions 2023–Nov 2026 (inferred; approximate). 2026-H2 adds Okta/Permiso, Cyera/Oasis, Anthropic/Opaque, CrowdStrike/Fiddler+Dreadnode.",
+fig.text(0.01, 0.005, "Source: illustrative of OWASP/CVE trends and public acquisitions 2023–Dec 2026 (inferred; approx.). 2026-H2 adds Okta/Permiso, Cyera/Oasis, Anthropic/Opaque, CrowdStrike/Fiddler+Dreadnode, Vanta/Pillar.",
          fontsize=8, color=MUTED)
 save(fig, os.path.join(OUT, "12_incident_trend.png"))

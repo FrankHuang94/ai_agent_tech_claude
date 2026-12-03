@@ -2,7 +2,7 @@
 
 > **说明：** 本文为英文原文 [`sections/13-agent-identity-authentication.md`](../../sections/13-agent-identity-authentication.md) 的简体中文参考译文，仅供参考；如有出入，以英文原文为准。
 
-*智能体如何在不掌握你密码的情况下代表你行事。面向智能体的 OAuth、委托凭证、智能体支付，以及权限范围界定标准。目标篇幅：5,500 词。快照日期为 2026 年 7 月 22 日；已更新至 2026 年 11 月初的进展。*
+*智能体如何在不掌握你密码的情况下代表你行事。面向智能体的 OAuth、委托凭证、智能体支付，以及权限范围界定标准。目标篇幅：5,500 词。快照日期为 2026 年 7 月 22 日；内容更新至 2026 年 12 月初（含 2026 年 11 月与 12 月更新）。*
 
 ---
 
@@ -13,6 +13,26 @@
 这一层之所以滞后，原因颇具启发性。能力层（推理、编码、计算机使用）可以由单个实验室通过改进模型来推动。相比之下，身份本质上是一个*协调*问题——只有当智能体、身份提供方、被访问的资源，以及通常还有若干中间方，都就权限如何表示、委托和验证达成一致时，它才能运作。这需要独立各方之间的标准、采用与信任，而这天然是缓慢的——这也正是标准（§15）充满争议的原因。你无法单方面发明智能体身份；你必须让整个生态系统就此达成一致，而生态系统达成一致的速度很慢。这种对协调的依赖，叠加在一个真正全新的问题之上，就是为什么身份层尽管是影响最深远的层之一，却也是最不成熟的层。
 
 这并非假想中的担忧；它是技术栈其余大部分内容的硬性约束。§04 指出，真实工具的难点在于认证，而不在于 API 调用本身。§06 将智能体身份/信任列为跨组织多智能体的关键制约因素。§12 将权限范围界定定为承重性的安全防御。所有这些都在此汇聚：**身份与授权，是"智能体在技术上能做到"转变为"智能体被允许去做，并且安全、可问责"的地方。**而坦率地说，现状是：该领域仍在用并非为智能体设计的 Web 认证标准拼装这一层，同时发明那些尚不存在的、智能体原生的组件。
+
+---
+
+## 2026 年 11 月以来的变化（2026 年 12 月更新）
+
+假日购物季带来了首批主流的智能体结账产品。两者都运行在卡组织令牌之上，并且每一笔购买都由人确认或设置上限。在撤下 Instant Checkout 八个月后，OpenAI 通过 ChatGPT Wallet 重新回到聊天内支付。Google 在 Gemini 中开启了基于 AP2 的结账，这是 AP2 首个大规模消费者部署。身份方面，Microsoft 将 Entra Agent ID 扩展到在本地运行的编码智能体，而 7 月宣布的两笔非人类身份交易实际上已在 9 月初前完成交割。标准方面则很平静：没有新的 MCP 规范发布，也没有 IETF 工作组采纳任何智能体认证草案。
+
+- **2026 年 4 月 30 日（7 月快照与 11 月更新均遗漏）** — AWS 在 Bedrock AgentCore Identity 中正式推出（GA）**On-Behalf-Of 令牌交换**（覆盖 14 个区域）。一个超大规模云厂商的智能体运行时如今已内置下文所述的收窄范围的令牌交换。6 月，AWS 又新增了以 Secrets Manager 为后端的凭证提供方 *(official；[AWS What's New](https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-bedrock-agentcore)，[AWS What's New](https://aws.amazon.com/about-aws/whats-new/2026/06/agentcore-identity-secrets-manager/))*。
+- **2026 年 8 月 26 日 / 9 月 4 日（更正）** — **Okta 于 8 月 26 日完成对 Permiso 的收购**，**Cyera 于 9 月 4 日宣布完成约 10 亿美元的 Oasis 交易**。Oasis 现以 **Cyera Identity** 的名义运营。11 月更新曾把这两笔交易都描述为尚未完成 *(official；[Okta](https://www.okta.com/newsroom/press-releases/okta-signs-definitive-agreement-to-acquire-permiso-security/)，[TechIntelPro/Business Wire](https://techintelpro.com/news/ai/agentic-ai/cyera-completes-1-billion-acquisition-of-oasis-security))*。
+- **2026 年 10 月（遗漏）** — 远程 MCP 服务器可以在其公布的 OAuth 授权端点中植入一个 PowerShell 子表达式，从而让代码在 **opencode** 客户端中执行。该问题已于 9 月 28 日修复，没有分配 CVE。来自不受信任服务器的 OAuth 发现元数据本身就是攻击面 *(inferred；[CSA research note](https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-launch-path-rce-opencode-copilot-20261/))*。
+- **2026 年 11 月 13 日** — OpenAI 推出 **ChatGPT Wallet**，让其 "dots" 智能体可以用符合条件的 American Express、Chase、Mastercard 和 Visa 卡付款。它首先向美国的 Pro 用户开放。智能体和商户都看不到卡片信息，每一笔购买都需要生物识别确认（Face ID 或 Touch ID）*(official；[OpenAI](https://openai.com/blog/introducing-chatgpt-wallet)，[OpenAI Help](https://help.openai.com/en/articles/20001654))*。
+- **2026 年 11 月 17 日** — Google 在六个国家免费开放 **Tasks in Gemini**。在美国，它新增了**通过 Google Pay、基于 AP2** 的结账，使用 Visa 和 Mastercard 数字令牌。用户可以设定支出上限，Gemini 在购买前会请求确认，除非用户已将该例行操作标记为"Always allow" *(official；[Unite.AI](https://unite.ai/google-makes-tasks-in-gemini-free-and-adds-calls-and-payments)，[Scalevise](https://scalevise.com/resources/gemini-google-pay-ap2-purchasing-controls/))*。
+- **2026 年 11 月 17 日** — Visa 将其 **Agentic Ready** 计划向商户、支付服务商和收单机构开放，首批参与方超过 140 家，包括 Adyen、Checkout.com、Fiserv、PayPal、Stripe 和 Worldline。它是一个基于 Trusted Agent Protocol 构建的评估框架，没有 GA 日期 *(official；[PPC Land](https://ppc.land/stripe-and-paypal-among-140-plus-firms-testing-visas-ai-agent-payments))*。
+- **2026 年 11 月 17–20 日（Ignite）** — Microsoft 预览了**面向已发现本地智能体的 Entra Agent ID**，覆盖 60 种本地智能体类型，包括 OpenAI Codex、Claude Code 和 GitHub Copilot CLI。它还预览了 Entra Global Secure Access 中感知智能体的控制，其中包括 MCP Firewall（§12）*(official，预览版；[Petri](https://petri.com/top-10-microsoft-ignite-2026-announcements/)，[Virtualization Review](https://virtualizationreview.com/articles/2026/11/17/microsoft-ignite-2026-top-azure-announcements-for-enterprise-it.aspx))*。
+- **2026 年 11 月 27 日 / 12 月 1 日** — Mastercard 把 Agent Pay 扩展到银行卡之外。它先在英国开展了 Pay by Bank 智能体试点，随后与泰国 Krungthai Bank 基于 PromptPay Request-to-Pay 开展了概念验证 *(inferred；[Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/mastercard-krungthai-bank-expand-agentic-010000428.html))*。
+- **Cyber Week（11 月 24–30 日）** — Salesforce 预测，全球 3,570 亿美元线上销售额中将有 758 亿美元受到 AI 和智能体影响（增长 13%），并且约 20% 的假日流量将是非人类流量。Adobe 预测整个购物季流向美国零售网站的 AI 引荐流量将增长约 130%。截至 12 月 3 日，活动后的实际数据尚未发布。去年 Salesforce 的预测（730 亿美元）高于其公布的实际结果（670 亿美元），而且它的"受 AI 影响"口径统计的是推荐和聊天辅助，并不只限于由智能体完成的结账 *(inferred；[Salesforce](https://salesforce.com/news/stories/cyber-week-ai-sales-2026)，[Adobe](https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record))*。
+- **x402** — 没有出现新的月度数据，各方的链上分析仍相互矛盾。TRM Labs 估计，真正由智能体驱动的 x402 交易额每月仅约 5,000–11,000 美元 *(inferred；[TRM Labs](https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain))*。
+- **未变** — 本期内没有 MCP 规范发布，因此 2026-07-28 仍是最新版本。尚无智能体专用的 OAuth 草案被 IETF 工作组采纳 *(inferred；[MCP blog](https://blog.modelcontextprotocol.io/))*。
+
+**总体判断：** 智能体支付正收敛于卡组织令牌加上一个"人在场"环节（生物识别确认或购买确认）或用户设定的上限，而不是不受限制的自主支出。智能体身份治理正从云端智能体扩展到开发者笔记本上的编码智能体。
 
 ---
 
@@ -55,6 +75,8 @@
 
 *2026 年 11 月更新：MCP OAuth（在 2026-07-28 规范中得到加固）、Entra Agent ID（GA）和 XAA/ID-JAG（稳定的 MCP 扩展，三家 IdP 已推出支持）的位置上移；新增 UCP。分数为分析师判断（inferred）。*
 
+*2026 年 12 月更新：AP2 从提案阶段移至新兴阶段，因为它现已在 Gemini 中通过 Google Pay 结账上线。分数为分析师判断（inferred）。*
+
 规律很清楚：**被复用的 Web 认证基础（OAuth 2.1、OIDC）已被采用且稳固；智能体原生的组件（跨应用智能体访问、智能体身份、智能体支付）则处于新兴阶段或仅停留在提案阶段。**这一层正在通过把稳固的基础向上延伸到全新的、有争议的领域来构建。
 
 ---
@@ -66,7 +88,7 @@
 - **代表用户（On-behalf-of，OBO）/ 委托式。**智能体*以某个特定人类的权限*行事，在任务期间继承该用户权限（的一个限定子集）。这是副驾驶（copilot）和助手类产品的默认模式——你的智能体*以你的身份*、在你授予的限度内做事。身份问题是："证明该人类已授权此智能体以这些权限范围代表其行事。"OAuth 委托（见下文）就是其机制。
 - **自主 / 常驻身份。**智能体拥有*自己的*身份和权限集，独立于任何人类会话——它本身就是一个一等主体，类似服务账号，只不过对象是智能体。这适用于无需人在回路、持续运行的智能体（监控智能体、定时智能体）。身份问题是："智能体是独立的行为主体；对*它*进行认证和授权。"机器身份标准（SPIFFE/SVID、客户端凭证）适用于此。
 
-许多真实系统两者兼用：一个智能体可能拥有常驻的自主身份，*同时*又在特定任务上代表特定用户（OBO）行事。这一区分对设计很重要，因为两者的安全与问责模型不同——OBO 将行为与某个人类绑定（问责清晰、权限继承、可随用户授权一并撤销），而自主智能体需要自己的治理（这个智能体归谁所有？谁为它负责？如何注销它？）。"自主智能体"作为一种一等身份类型的出现——Microsoft Entra Agent ID、Okta 和 Auth0 的智能体身份功能——是 2026 年的重要进展之一：**智能体正在成为企业 IAM 中的一等身份**，像人类和服务身份一样被治理、审计并进行生命周期管理。到 2026 年 11 月，这已是 GA，而非预览。Entra Agent ID 于 2026 年春季正式发布，面向智能体的 Conditional Access 与 ID Protection 于 7—8 月推出。Okta 的 Agent SSO（2026 年 9 月）在核心 SSO 套餐中为支持 XAA 的智能体提供了一等身份。
+许多真实系统两者兼用：一个智能体可能拥有常驻的自主身份，*同时*又在特定任务上代表特定用户（OBO）行事。这一区分对设计很重要，因为两者的安全与问责模型不同——OBO 将行为与某个人类绑定（问责清晰、权限继承、可随用户授权一并撤销），而自主智能体需要自己的治理（这个智能体归谁所有？谁为它负责？如何注销它？）。"自主智能体"作为一种一等身份类型的出现——Microsoft Entra Agent ID、Okta 和 Auth0 的智能体身份功能——是 2026 年的重要进展之一：**智能体正在成为企业 IAM 中的一等身份**，像人类和服务身份一样被治理、审计并进行生命周期管理。到 2026 年 11 月，这已是 GA，而非预览。Entra Agent ID 于 2026 年春季正式发布，面向智能体的 Conditional Access 与 ID Protection 于 7—8 月推出。Okta 的 Agent SSO（2026 年 9 月）在核心 SSO 套餐中为支持 XAA 的智能体提供了一等身份。在 Ignite（2026 年 11 月）上，Microsoft 预览了面向*本地运行*智能体的 Entra Agent ID。它能发现 60 种桌面和命令行智能体（其中包括 Codex、Claude Code 和 GitHub Copilot CLI），使它们可以像云端智能体一样受到治理。
 
 ---
 
@@ -116,7 +138,7 @@ OBO 模型中最难、尚未解决的部分是**多跳委托**：当你的智能
 - **在每一跳重新认证你**是不可能的（子调用发生时你并不在场），而且违背了委托的初衷。
 - **每个服务使用自己的身份**会失去与*你的*权限和问责之间的关联（C 以 B 的身份行事，而不是以"经由 B 的你"的身份行事，从而破坏审计轨迹）。
 
-新兴的解决方案扩展了 OAuth：**令牌交换（RFC 8693）**为每一跳签发逐步收窄的令牌；以及——2026 年值得关注的进展——**Okta 的 Cross App Access (XAA)** 协议（与 Auth0 共同构建），它标准化了一个应用的智能体如何安全地调用另一个应用的数据，*而无需在每一跳都进行单独的交互式凭证交换*，同时保留限定范围的权限和审计。这正是这一层所需要的那种智能体原生标准，它的出现意义重大。截至 2026 年 11 月，它已有了具体的标准化路径：IETF **Identity Assertion JWT Authorization Grant (ID-JAG)** 草案同时支撑着 Okta 的 XAA 和 MCP **Enterprise-Managed Authorization** 扩展（自 2026 年 6 月起稳定），Auth0 与 Descope 也在 9 月前推出了支持。它仍是草案而非 RFC，仍处于*新兴*而非已被采用的状态，因此多跳问题依然是这一层真正困难、悬而未决的挑战之一。跨组织的多跳（§06 中跨组织多智能体的愿景）则更难，因为它涉及跨越组织边界的信任，而不仅仅是技术层面的委托。
+新兴的解决方案扩展了 OAuth：**令牌交换（RFC 8693）**为每一跳签发逐步收窄的令牌；以及——2026 年值得关注的进展——**Okta 的 Cross App Access (XAA)** 协议（与 Auth0 共同构建），它标准化了一个应用的智能体如何安全地调用另一个应用的数据，*而无需在每一跳都进行单独的交互式凭证交换*，同时保留限定范围的权限和审计。这正是这一层所需要的那种智能体原生标准，它的出现意义重大。截至 2026 年 11 月，它已有了具体的标准化路径：IETF **Identity Assertion JWT Authorization Grant (ID-JAG)** 草案同时支撑着 Okta 的 XAA 和 MCP **Enterprise-Managed Authorization** 扩展（自 2026 年 6 月起稳定），Auth0 与 Descope 也在 9 月前推出了支持。在 RFC 8693 这一侧，AWS 于 2026 年 4 月在 AgentCore Identity 中正式推出 On-Behalf-Of 令牌交换，因此收窄范围的令牌交换如今已内置于一个超大规模云厂商的智能体运行时中。ID-JAG 仍是草案而非 RFC，仍处于*新兴*而非已被采用的状态，因此多跳问题依然是这一层真正困难、悬而未决的挑战之一。跨组织的多跳（§06 中跨组织多智能体的愿景）则更难，因为它涉及跨越组织边界的信任，而不仅仅是技术层面的委托。
 
 ---
 
@@ -130,13 +152,15 @@ OBO 模型中最难、尚未解决的部分是**多跳委托**：当你的智能
 
 *2026 年 11 月更新：新增 UCP。ACP 下调（Instant Checkout 已关停），Mastercard 上调（美国 + 欧盟发卡行已启用）。成熟度分数为分析师判断（inferred）。*
 
-- **AP2 (Agent Payments Protocol)** — 由 Google 发起（联合各支付网络），使用经签名的*授权书*（mandate），以密码学方式界定智能体被授权的支出（金额、商户、条件），从而让智能体出示可验证的授权，而不是持有你完整的支付凭证。它在 §06 中作为互操作技术栈的支付层被介绍过。2026 年 4 月，Google **将 AP2 捐赠给 FIDO Alliance**，并发布了带有"人不在场"授权书的 v0.2。
-- **Universal Commerce Protocol (UCP)** — Google 的开放商务/结账协议（2026 年 1 月）。它承载 AP2 用于支付授权，并提供 A2A/MCP 绑定，如今是 Google 技术栈中面向商户的一层（Universal Cart，于 I/O 2026 发布）。据报道 Mastercard 已表示支持。
-- **Agentic Commerce Protocol (ACP)** — OpenAI + Stripe，通过委托支付令牌实现智能体驱动的结账（注意：*这个* ACP 与 §06 中 AGNTCY 的 Agent Communication Protocol 不同——一次不幸的名称撞车）。它推出的初衷是在受控的结账流程中支持由智能体发起的购买，但在 **2026 年 3 月，由于使用率低迷，OpenAI 逐步关停了 ChatGPT Instant Checkout**。此后 ACP 的重心转向商户商品源与发现，商户保留自己的结账流程；2026 年 4 月的规范新增了 MCP 兼容性。Stripe 的 Shared Payment Tokens 仍是其中的委托凭证组件。
-- **x402** — Coinbase 复活了长期闲置的 HTTP 402 "Payment Required" 状态码，用于*稳定币小额支付*，使智能体（及服务）能够用加密货币按请求付费——在传统银行卡通道过于笨重的智能体间支付和 API 小额支付场景中颇具吸引力。它现由 Linux Foundation 托管的 x402 Foundation 治理，获得 Cloudflare 与 AWS CloudFront 的边缘支持，以及（2026 年 11 月）Block 的 Lightning 支持。不过分析人士警告，大多数链上"交易"属于协议信令，真实的商业交易量很小且在下降。
-- **卡组织方案** — Visa Intelligent Commerce 与 Mastercard Agent Pay，由卡组织签发*令牌化的、智能体专属的凭证*并附带支出控制，将现有的支付通道和信任基础设施引入智能体商务。Mastercard 称自 2025 年底起所有美国持卡人均已启用，到 2026 年年中欧洲发卡行已在网络层面启用，另外还有与 Google 共建的"Verifiable Intent"信任层。Visa 与 OpenAI 建立了合作（2026 年 6 月），并通过基于 Cloudflare Web Bot Auth 的 Trusted Agent Protocol 实现智能体签名，但它在 2026 年 9 月表示 Intelligent Commerce 仍在部署中。
+*2026 年 12 月更新：AP2 上调（已在 Gemini/Google Pay 结账中上线）。Visa 上调（Agentic Ready 已向 140 多家商户和支付服务商开放，其令牌同时支撑 ChatGPT Wallet 和 Gemini 的结账）。成熟度分数为分析师判断（inferred）。*
 
-竞争态势是一场真正的圈地运动：**卡组织（Visa、Mastercard）、平台（OpenAI/Stripe、Google）和加密货币（Coinbase）都在争夺成为智能体付款的方式**，目前还没有哪一方占据主导。这与其他领域的标准之争（§15）如出一辙——来自不同权力中心的多个可信提案，没有明确的赢家，最终可能整合或共存。赌注很高，因为支付是智能体自主性与真金白银相遇的地方，而安全要求（即使面对被劫持的智能体也能守住的授权限额）十分严苛。这个子层牢牢处于**提案到新兴**阶段——有真实的提案和真实的支持者，但生产环境采用极少——它也是最受关注的前沿之一，因为智能体商务是一个巨大的潜在市场，其前提是把信任和授权做对。*2026 年 11 月的解读：*2026 年的洗牌更多是把这个领域按层级梳理开来，而不是选出了赢家。授权/授权书（AP2，现归 FIDO；Mastercard Verifiable Intent）、商户/结账协议（UCP、ACP）、边缘处的智能体识别（Visa TAP / Web Bot Auth）以及结算通道（银行卡令牌、x402）越来越多地叠加在一起，而非正面竞争。旗舰级的消费者结账产品（ChatGPT Instant Checkout）因转化不足而下线，这提醒我们：需求——而不仅仅是信任——同样是一道门槛。
+- **AP2 (Agent Payments Protocol)** — 由 Google 发起（联合各支付网络），使用经签名的*授权书*（mandate），以密码学方式界定智能体被授权的支出（金额、商户、条件），从而让智能体出示可验证的授权，而不是持有你完整的支付凭证。它在 §06 中作为互操作技术栈的支付层被介绍过。2026 年 4 月，Google **将 AP2 捐赠给 FIDO Alliance**，并发布了带有"人不在场"授权书的 v0.2。2026 年 11 月，它迎来了首个大规模消费者部署：Gemini 的 Tasks 现在通过 Google Pay、基于 AP2 完成结账，使用 Visa/Mastercard 令牌以及用户设定的支出上限。
+- **Universal Commerce Protocol (UCP)** — Google 的开放商务/结账协议（2026 年 1 月）。它承载 AP2 用于支付授权，并提供 A2A/MCP 绑定，如今是 Google 技术栈中面向商户的一层（Universal Cart，于 I/O 2026 发布）。据报道 Mastercard 已表示支持。
+- **Agentic Commerce Protocol (ACP)** — OpenAI + Stripe，通过委托支付令牌实现智能体驱动的结账（注意：*这个* ACP 与 §06 中 AGNTCY 的 Agent Communication Protocol 不同——一次不幸的名称撞车）。它推出的初衷是在受控的结账流程中支持由智能体发起的购买，但在 **2026 年 3 月，由于使用率低迷，OpenAI 逐步关停了 ChatGPT Instant Checkout**。此后 ACP 的重心转向商户商品源与发现，商户保留自己的结账流程；2026 年 4 月的规范新增了 MCP 兼容性。Stripe 的 Shared Payment Tokens 仍是其中的委托凭证组件。2026 年 11 月，OpenAI 通过 **ChatGPT Wallet** 重新回到支付环节：其智能体在每笔购买经生物识别确认后，使用来自符合条件的 Amex、Chase、Mastercard 和 Visa 卡的网络令牌付款。发布材料描述的是网络令牌；Wallet 与 ACP 的关系并未说明。
+- **x402** — Coinbase 复活了长期闲置的 HTTP 402 "Payment Required" 状态码，用于*稳定币小额支付*，使智能体（及服务）能够用加密货币按请求付费——在传统银行卡通道过于笨重的智能体间支付和 API 小额支付场景中颇具吸引力。它现由 Linux Foundation 托管的 x402 Foundation 治理，获得 Cloudflare 与 AWS CloudFront 的边缘支持，以及（2026 年 11 月）Block 的 Lightning 支持。不过分析人士警告，大多数链上"交易"属于协议信令，真实的商业交易量很小且在下降。TRM Labs 估计，真正由智能体驱动的交易额每月仅约 5,000–11,000 美元（inferred）。
+- **卡组织方案** — Visa Intelligent Commerce 与 Mastercard Agent Pay，由卡组织签发*令牌化的、智能体专属的凭证*并附带支出控制，将现有的支付通道和信任基础设施引入智能体商务。Mastercard 称自 2025 年底起所有美国持卡人均已启用，到 2026 年年中欧洲发卡行已在网络层面启用，另外还有与 Google 共建的"Verifiable Intent"信任层。Visa 与 OpenAI 建立了合作（2026 年 6 月），并通过基于 Cloudflare Web Bot Auth 的 Trusted Agent Protocol 实现智能体签名，但它在 2026 年 9 月表示 Intelligent Commerce 仍在部署中。2026 年 11 月，Visa 将其 Agentic Ready 计划向商户和支付服务商开放（首批 140 多家参与方，没有 GA 日期）。Visa 和 Mastercard 的令牌是 ChatGPT Wallet 和 Gemini 结账背后的凭证。Mastercard 还开始试点从银行账户发起的智能体支付（英国 Pay by Bank；泰国 PromptPay）。
+
+竞争态势是一场真正的圈地运动：**卡组织（Visa、Mastercard）、平台（OpenAI/Stripe、Google）和加密货币（Coinbase）都在争夺成为智能体付款的方式**，目前还没有哪一方占据主导。这与其他领域的标准之争（§15）如出一辙——来自不同权力中心的多个可信提案，没有明确的赢家，最终可能整合或共存。赌注很高，因为支付是智能体自主性与真金白银相遇的地方，而安全要求（即使面对被劫持的智能体也能守住的授权限额）十分严苛。这个子层牢牢处于**提案到新兴**阶段——有真实的提案和真实的支持者，但生产环境采用极少——它也是最受关注的前沿之一，因为智能体商务是一个巨大的潜在市场，其前提是把信任和授权做对。*2026 年 11 月的解读：*2026 年的洗牌更多是把这个领域按层级梳理开来，而不是选出了赢家。授权/授权书（AP2，现归 FIDO；Mastercard Verifiable Intent）、商户/结账协议（UCP、ACP）、边缘处的智能体识别（Visa TAP / Web Bot Auth）以及结算通道（银行卡令牌、x402）越来越多地叠加在一起，而非正面竞争。旗舰级的消费者结账产品（ChatGPT Instant Checkout）因转化不足而下线，这提醒我们：需求——而不仅仅是信任——同样是一道门槛。*2026 年 12 月的解读：*假日购物季把智能体结账带到了两个最大的助手产品中（ChatGPT Wallet、基于 AP2 的 Gemini）。两者都使用卡组织令牌，并都通过逐笔的生物识别确认或购买确认、外加用户设定的上限，让人留在环路中。这进一步巩固了卡组织的地位，并使"人在场"的同意成为默认模式。由此产生了多少由智能体完成的消费尚无测量；Cyber Week 的标题级"受 AI 影响"数字主要统计的是推荐和辅助购物。
 
 ---
 
@@ -148,10 +172,11 @@ OBO 模型中最难、尚未解决的部分是**多跳委托**：当你的智能
 
 | 参与者 | 类别 | 成熟度 | 关注点 | 值得关注（置信度） | 差异化 | 竞争对手 |
 |---|---|---|---|---|---|---|
-| **Okta / Auth0** | 身份提供方 | shipped-reliable | 委托式智能体认证 | Cross App Access (XAA)；Auth for GenAI；Agent SSO + Okta for AI Agents（2026 年 9 月）；收购 Permiso（据报道约 2 亿美元，2026 年 7 月）(official) | 跨应用智能体委托；令牌保管库；智能体网关 | Microsoft Entra, WorkOS |
-| **Microsoft Entra Agent ID** | 身份提供方 | shipped-reliable | 智能体作为一等身份 | 2026 年春季随 Agent 365 GA；面向智能体的 Conditional Access/ID Protection 于 2026 年 7—8 月 GA (official) | 在企业 IAM 中治理智能体 | Okta, Google |
+| **Okta / Auth0** | 身份提供方 | shipped-reliable | 委托式智能体认证 | Cross App Access (XAA)；Auth for GenAI；Agent SSO + Okta for AI Agents（2026 年 9 月）；已收购 Permiso（据报道约 2 亿美元；2026 年 8 月 26 日完成交割）(official) | 跨应用智能体委托；令牌保管库；智能体网关 | Microsoft Entra, WorkOS |
+| **Microsoft Entra Agent ID** | 身份提供方 | shipped-reliable | 智能体作为一等身份 | 2026 年春季随 Agent 365 GA；面向智能体的 Conditional Access/ID Protection 于 2026 年 7—8 月 GA；发现 60 种本地智能体类型的功能于 2026 年 11 月进入预览 (official) | 在企业 IAM 中治理智能体 | Okta, Google |
+| **AWS AgentCore Identity** | 身份提供方 | shipped-reliable | AWS 中的智能体凭证与委托 | On-Behalf-Of 令牌交换于 2026 年 4 月 GA；Secrets Manager 凭证提供方于 2026 年 6 月推出 (official) | 内置于超大规模云厂商智能体运行时的令牌保管库 + OBO 交换 | Entra Agent ID, Okta / Auth0 |
 | **CyberArk (Palo Alto Networks)** | PAM / 身份安全 | shipped-reliable | 智能体身份的特权访问 | 约 250 亿美元收购于 2026 年 2 月完成 (inferred) | 将每个智能体视为特权身份 | Okta, SailPoint |
-| **Oasis Security (Cyera)** | NHI / 智能体身份 | shipped-reliable | 非人类与智能体访问治理 | Cyera 以约 10 亿美元收购，2026 年 7 月 (inferred) | NHI 发现 + 智能体访问管理 | Astrix (Cisco), Entro (SailPoint) |
+| **Oasis Security (now Cyera Identity)** | NHI / 智能体身份 | shipped-reliable | 非人类与智能体访问治理 | Cyera 约 10 亿美元的收购已于 2026 年 9 月完成 (official) | NHI 发现 + 智能体访问管理 | Astrix (Cisco), Entro (SailPoint) |
 | **SGNL (CrowdStrike)** | 授权 | shipped-reliable | 上下文感知的运行时授权 | 约 7.4 亿美元收购于 2026 年 1 月宣布 (official) | 面向人类/机器/智能体的零常驻特权 | Okta, CyberArk |
 | **WorkOS** | 身份基础设施 | shipped-reliable | 面向 AI 应用的认证基础设施 | 多跳委托相关工作 (inferred) | 开发者优先的智能体认证基础设施 | Stytch, Descope |
 | **Stytch** | 认证基础设施 | shipped-reliable | 智能体/用户认证 | 智能体认证功能 (inferred) | 嵌入式智能体 + 用户认证 | WorkOS, Descope |
@@ -161,15 +186,16 @@ OBO 模型中最难、尚未解决的部分是**多跳委托**：当你的智能
 | **ID-JAG / MCP Enterprise-Managed Authorization** | 标准 | demoed-brittle | 跨应用智能体委托 | IETF 草案；MCP 扩展于 2026 年 6 月稳定；Okta、Auth0、Descope 支持 (inferred) | 由 IdP 中介的智能体访问，无需逐个应用同意 | RFC 8693 令牌交换 |
 | **NIST NCCoE agent identity project** | 标准/指南 | research-only | 参考架构 | 2026 年 2 月概念文件；2026 年 10 月十条设计原则 (official) | 中立的政府级智能体 IAM 基线 | （无——指南） |
 | **SPIFFE/SVID** | 标准 | shipped-reliable | 机器身份 | CNCF (official) | 工作负载/智能体机器身份 | client-credentials |
-| **AP2** | 支付标准 | demoed-brittle | 智能体支付 | Google + 支付网络；捐赠给 FIDO Alliance，v0.2，2026 年 4 月 (inferred) | 经签名的支出授权书 | ACP, 卡组织方案 |
+| **AP2** | 支付标准 | demoed-brittle | 智能体支付 | Google + 支付网络；捐赠给 FIDO Alliance，v0.2，2026 年 4 月 (inferred)；2026 年 11 月在 Gemini 中通过 Google Pay 结账上线 (official) | 经签名的支出授权书 | ACP, 卡组织方案 |
 | **Universal Commerce Protocol (UCP)** | 商务标准 | demoed-brittle | 智能体结账/商务 | Google，2026 年 1 月；承载 AP2 (official) | 带 A2A/MCP 绑定的面向商户协议 | ACP |
 | **Agentic Commerce Protocol** | 支付标准 | demoed-brittle | 智能体结账 | OpenAI + Stripe (official)；ChatGPT Instant Checkout 于 2026 年 3 月关停 (inferred) | 委托结账令牌；现以商品源/发现为主 | AP2/UCP, x402 |
 | **x402** | 支付标准 | demoed-brittle | 加密货币小额支付 | Coinbase；x402 Foundation（Linux Foundation）；Cloudflare/AWS 边缘 (inferred) | HTTP 402 稳定币支付 | AP2, 卡组织方案 |
-| **Visa Intelligent Commerce** | 支付网络 | demoed-brittle | 智能体银行卡凭证 | Visa (official)；2026 年 6 月与 OpenAI 合作，2026 年 9 月仍在部署 (inferred) | 令牌化的智能体银行卡凭证 + Trusted Agent Protocol | Mastercard, ACP |
-| **Mastercard Agent Pay** | 支付网络 | demoed-brittle | 智能体支付 | Mastercard (official)；美国持卡人与欧盟发卡行已启用；Verifiable Intent (inferred) | 基于银行卡通道的 Agent Pay 令牌 | Visa, ACP |
+| **Visa Intelligent Commerce** | 支付网络 | demoed-brittle | 智能体银行卡凭证 | Visa (official)；2026 年 6 月与 OpenAI 合作 (inferred)；2026 年 11 月 Agentic Ready 向 140 多家商户/支付服务商开放 (official) | 令牌化的智能体银行卡凭证 + Trusted Agent Protocol | Mastercard, ACP |
+| **Mastercard Agent Pay** | 支付网络 | demoed-brittle | 智能体支付 | Mastercard (official)；美国持卡人与欧盟发卡行已启用；Verifiable Intent；2026 年 11—12 月开展 Pay by Bank 智能体试点 (inferred) | 基于银行卡通道的 Agent Pay 令牌 | Visa, ACP |
 | **Stripe (agent tooling)** | 支付平台 | shipped-reliable | 智能体商务基础设施 | Stripe 智能体工具 + ACP (official) | 面向智能体的开发者支付基础设施 | 卡组织 |
+| **ChatGPT Wallet (OpenAI)** | 智能体钱包 | demoed-brittle | ChatGPT 内的智能体购物 | 2026 年 11 月 13 日面向美国 Pro 用户推出；支持 Amex、Chase、Mastercard、Visa 卡 (official) | 网络令牌；智能体和商户都看不到卡片信息；每笔购买需生物识别确认 | Gemini + Google Pay (AP2), Visa Intelligent Commerce |
 
-经过 2026 年 11 月的更新，表中共有二十个条目，涵盖身份提供方、身份安全领域的收购方、认证基础设施初创公司、标准以及支付提供方。结构性解读是：**身份领域有利于既有巨头（Okta、Microsoft、卡组织领先，因为信任天然偏向既有巨头），智能体原生初创公司（WorkOS、Stytch、Descope、Arcade）构建开发者基础设施，而支付子层则是一场全新的、充满争议的圈地运动。**整个层都还处于早期——基础稳固（OAuth/OIDC），智能体原生扩展正在兴起（XAA、Entra Agent ID），支付则刚刚起步——这正是执行摘要所描绘的成熟度 3.0、高争议度的图景。2026 年为这幅图景增添的是**整合**。Palo Alto/CyberArk、CrowdStrike/SGNL、SailPoint/Entro、Cisco/Astrix（据报道）、Okta/Permiso 以及 Cyera/Oasis 都在大约十个月内收购了智能体或非人类身份能力，因此既有巨头的优势正通过收购得到强化。
+经过 2026 年 12 月的更新（新增 AWS AgentCore Identity 和 ChatGPT Wallet），表中共有二十二个条目，涵盖身份提供方、身份安全领域的收购方、认证基础设施初创公司、标准以及支付提供方。结构性解读是：**身份领域有利于既有巨头（Okta、Microsoft、卡组织领先，因为信任天然偏向既有巨头），智能体原生初创公司（WorkOS、Stytch、Descope、Arcade）构建开发者基础设施，而支付子层则是一场全新的、充满争议的圈地运动。**整个层都还处于早期——基础稳固（OAuth/OIDC），智能体原生扩展正在兴起（XAA、Entra Agent ID），支付则刚刚起步——这正是执行摘要所描绘的成熟度 3.0、高争议度的图景。2026 年为这幅图景增添的是**整合**。Palo Alto/CyberArk、CrowdStrike/SGNL、SailPoint/Entro、Cisco/Astrix（据报道）、Okta/Permiso 以及 Cyera/Oasis（后两笔已在 9 月前完成交割）都在大约十个月内收购了智能体或非人类身份能力，因此既有巨头的优势正通过收购得到强化。
 
 ---
 
@@ -182,7 +208,7 @@ OBO 模型中最难、尚未解决的部分是**多跳委托**：当你的智能
 - **所有权与问责。**每个智能体身份都应有一个对其负责的人类或团队所有者——谁部署了它、它行为不当时谁负责。没有明确所有者、不受治理的智能体既是安全漏洞，也是问责缺口。
 - **可见性。**安全团队需要*看到*环境中所有的智能体身份、它们能访问什么、正在做什么——这正是 NHI 治理工具（以及如今 Okta、Microsoft Entra 和专业 NHI 厂商中的智能体身份功能）所要解决的发现问题。
 
-对企业的启示是：**智能体身份治理正在成为 IAM 中一门独立的学科**，其驱动力正是智能体引发的 NHI 爆炸。在此布局的厂商——向智能体延伸的身份领域巨头，加上非人类身份专业厂商——正在解决一个真实且不断扩大的问题：不仅是智能体*如何*认证（OAuth 机制），更是*企业如何在不失控的前提下治理由成千上万个智能体身份组成的群体*。这一治理层仍处于早期，但增长迅速，因为蔓延是真实存在的，相关事件（孤儿智能体或权限过大的智能体）也开始造成实际损害。2026 年的交易流就体现了这一点。NHI 专业厂商正被身份和安全平台吸收（Oasis 被 Cyera 以约 10 亿美元收购，Entro 被 SailPoint 收购，据报道 Astrix 被 Cisco 收购，Permiso 被 Okta 收购），而 Okta 如今已将影子智能体发现作为产品功能推出。
+对企业的启示是：**智能体身份治理正在成为 IAM 中一门独立的学科**，其驱动力正是智能体引发的 NHI 爆炸。在此布局的厂商——向智能体延伸的身份领域巨头，加上非人类身份专业厂商——正在解决一个真实且不断扩大的问题：不仅是智能体*如何*认证（OAuth 机制），更是*企业如何在不失控的前提下治理由成千上万个智能体身份组成的群体*。这一治理层仍处于早期，但增长迅速，因为蔓延是真实存在的，相关事件（孤儿智能体或权限过大的智能体）也开始造成实际损害。2026 年的交易流就体现了这一点。NHI 专业厂商正被身份和安全平台吸收（Oasis 被 Cyera 以约 10 亿美元收购，现为 Cyera Identity；Entro 被 SailPoint 收购；据报道 Astrix 被 Cisco 收购；Permiso 被 Okta 收购，2026 年 8 月完成交割）。Okta 如今已将影子智能体发现作为产品功能推出，Microsoft 也在 Entra 中预览了对本地编码智能体的发现（2026 年 11 月）。
 
 ## 凭证保管库与密钥管理
 
@@ -254,18 +280,18 @@ OBO 模型中最难、尚未解决的部分是**多跳委托**：当你的智能
 
 **2024 年**，随着智能体获得工具并跨服务行事，这个问题浮出水面："智能体如何代表用户向 Gmail/Salesforce/数据库进行认证"变成了具体问题，各团队用存储的 OAuth 令牌和临时拼凑的委托方式来应付。多用户问题（一个智能体服务许多用户，每个用户各有权限）和多跳问题也随之出现。**2025 年**，这一层开始正规化：MCP 规范要求远程服务器使用 OAuth 2.1（使规范的委托认证成为标准要求），身份提供方（Okta、Auth0、Microsoft）开始将智能体视为一等身份，智能体认证初创公司（WorkOS、Stytch、Descope、Arcade）构建了开发者基础设施，而随着智能体商务日益逼近，支付网络和平台开始提出智能体支付标准（AP2、ACP、x402、Visa/Mastercard 方案）。
 
-**2026 年**是当前状态：OAuth 基础稳固且已成为强制要求，智能体正在成为企业 IAM 中受治理的一等身份，跨应用委托（XAA）正在兴起，非人类身份治理挑战已得到认识，而智能体支付是一场充满争议的圈地运动。但这一层仍是最不成熟的——智能体原生的组件（多跳、跨组织信任、可验证的智能体身份、支付）处于新兴到提案阶段，尚未被采用。它的发展历程比其他任何层都更早期，因为问题本身最新：为*跨系统代表人类行事的智能体*提供身份，是一个真正全新的问题，而该领域正在 Web 认证基础之上实时地发明它。2026 年下半年带来了首份标准机构指南（NIST 的十条设计原则）、经过加固的 MCP 认证规范、一个稳定的跨应用委托扩展，以及一波身份厂商收购潮，但智能体原生的组件中仍没有一个成为被采纳的标准。它的不成熟正是它制约如此之多（§04、§06、§12）的原因，而它的成熟，是技术栈其余部分所追求的自主性、跨组织协作和商务的先决条件。
+**2026 年**是当前状态：OAuth 基础稳固且已成为强制要求，智能体正在成为企业 IAM 中受治理的一等身份，跨应用委托（XAA）正在兴起，非人类身份治理挑战已得到认识，而智能体支付是一场充满争议的圈地运动。但这一层仍是最不成熟的——智能体原生的组件（多跳、跨组织信任、可验证的智能体身份、支付）处于新兴到提案阶段，尚未被采用。它的发展历程比其他任何层都更早期，因为问题本身最新：为*跨系统代表人类行事的智能体*提供身份，是一个真正全新的问题，而该领域正在 Web 认证基础之上实时地发明它。2026 年下半年带来了首份标准机构指南（NIST 的十条设计原则）、经过加固的 MCP 认证规范、一个稳定的跨应用委托扩展，以及一波身份厂商收购潮，但智能体原生的组件中仍没有一个成为被采纳的标准。到 12 月，首批主流的智能体结账（ChatGPT Wallet、基于 AP2 的 Gemini）已在卡组织令牌之上上线。它的不成熟正是它制约如此之多（§04、§06、§12）的原因，而它的成熟，是技术栈其余部分所追求的自主性、跨组织协作和商务的先决条件。
 
 ## 路线图与展望（附置信度标注）
 
-- **OAuth 2.1 + OIDC 仍是委托认证的基础** *(official；高置信度)。*为智能体扩展的 Web 认证标准（MCP 强制要求的 OAuth、PKCE、令牌交换）是既定的基础；智能体原生标准在其之上构建。——*2026 年 11 月：已确认。MCP 2026-07-28 是收紧而非取代了 OAuth 配置。*
-- **智能体成为一等企业身份** *(official 趋势；高置信度)。*智能体身份治理（Entra Agent ID、Okta/Auth0 智能体功能）走向成熟——智能体像其他主体一样拥有所有者、被限定范围、被审计并进行生命周期管理。——*2026 年 11 月：已确认。Entra Agent ID 已 GA，Okta 推出了 Agent SSO，NIST 的设计原则要求为智能体设立独立的身份生命周期。*
-- **多跳与跨应用委托标准逐步形成** *(inferred；中等置信度)。*XAA 及类似方案解决常见场景下的多跳问题；跨组织多跳仍更困难，受制于跨组织信任。——*2026 年 11 月：部分实现。ID-JAG/Enterprise-Managed Authorization 在 MCP 中已稳定，并有三家 IdP 推出支持，但它是一种企业内部、由 IdP 中介的模式；尚无智能体专用的 OAuth 草案被 IETF 工作组采纳，跨组织委托则尚未触及。*
-- **智能体支付缓慢且充满争议地走向整合** *(speculative（推测）；中等置信度)。*这场圈地运动（AP2、ACP、x402、卡组织方案）将在 2026—2027 年间收敛为少数几种幸存方案——很可能是卡组织的通道加上一两个平台/加密货币选项；随着对授权限额的信任建立起来，智能体商务将规模化。——*2026 年 11 月：尚未实现，而且格局正在变化。各协议正在分层叠加（AP2 授权书位于 UCP/ACP 结账之下，再经由银行卡或 x402 结算），而不是相互淘汰。AP2 移交 FIDO，OpenAI 的 Instant Checkout 下线，x402 的真实交易量微乎其微。卡组织看起来最为强势。*
+- **OAuth 2.1 + OIDC 仍是委托认证的基础** *(official；高置信度)。*为智能体扩展的 Web 认证标准（MCP 强制要求的 OAuth、PKCE、令牌交换）是既定的基础；智能体原生标准在其之上构建。——*2026 年 11 月：已确认。MCP 2026-07-28 是收紧而非取代了 OAuth 配置。*——*2026 年 12 月：未变。没有新的 MCP 规范发布，而 opencode 的缺陷表明，来自不受信任服务器的 OAuth 元数据必须经过校验。*
+- **智能体成为一等企业身份** *(official 趋势；高置信度)。*智能体身份治理（Entra Agent ID、Okta/Auth0 智能体功能）走向成熟——智能体像其他主体一样拥有所有者、被限定范围、被审计并进行生命周期管理。——*2026 年 11 月：已确认。Entra Agent ID 已 GA，Okta 推出了 Agent SSO，NIST 的设计原则要求为智能体设立独立的身份生命周期。*——*2026 年 12 月：正在扩展到桌面端。Entra Agent ID 现已预览对本地编码智能体的发现。*
+- **多跳与跨应用委托标准逐步形成** *(inferred；中等置信度)。*XAA 及类似方案解决常见场景下的多跳问题；跨组织多跳仍更困难，受制于跨组织信任。——*2026 年 11 月：部分实现。ID-JAG/Enterprise-Managed Authorization 在 MCP 中已稳定，并有三家 IdP 推出支持，但它是一种企业内部、由 IdP 中介的模式；尚无智能体专用的 OAuth 草案被 IETF 工作组采纳，跨组织委托则尚未触及。*——*2026 年 12 月：未变。AWS 已 GA 的 On-Behalf-Of 交换（2026 年 4 月）是又一个平台内部的构建模块。*
+- **智能体支付缓慢且充满争议地走向整合** *(speculative（推测）；中等置信度)。*这场圈地运动（AP2、ACP、x402、卡组织方案）将在 2026—2027 年间收敛为少数几种幸存方案——很可能是卡组织的通道加上一两个平台/加密货币选项；随着对授权限额的信任建立起来，智能体商务将规模化。——*2026 年 11 月：尚未实现，而且格局正在变化。各协议正在分层叠加（AP2 授权书位于 UCP/ACP 结账之下，再经由银行卡或 x402 结算），而不是相互淘汰。AP2 移交 FIDO，OpenAI 的 Instant Checkout 下线，x402 的真实交易量微乎其微。卡组织看起来最为强势。*——*2026 年 12 月：卡组织的地位进一步加强。ChatGPT Wallet 和 Gemini 基于 AP2 的结账都运行在卡组织令牌之上（Visa 和 Mastercard，Wallet 另有 Amex），x402 在智能体消费中仍处于边缘地位。*
 - **身份/认证仍是逐步松动的关键制约** *(inferred；高置信度)。*随着智能体原生组件的成熟，更多自主性（尤其是跨组织和交易类）将可以安全实现——这一层的成熟是更宏大的多智能体和商务愿景的先决条件。——*2026 年 11 月：未变。*
-- **新增（2026 年 11 月）：身份平台通过并购成为智能体控制平面** *(inferred；高置信度)。*在 2026 年的一系列交易（CyberArk、SGNL、Entro、Oasis、Permiso）之后，预计到 2027 年，智能体发现、紧急停止开关和运行时授权将被打包进 IAM 套件。这将挤压独立的 NHI 厂商。
+- **新增（2026 年 11 月）：身份平台通过并购成为智能体控制平面** *(inferred；高置信度)。*在 2026 年的一系列交易（CyberArk、SGNL、Entro、Oasis、Permiso）之后，预计到 2027 年，智能体发现、紧急停止开关和运行时授权将被打包进 IAM 套件。这将挤压独立的 NHI 厂商。——*2026 年 12 月：按预期推进。Permiso（Okta）和 Oasis（现为 Cyera Identity）已完成交割，Microsoft 正把本地智能体发现和 MCP Firewall 打包进 Entra。*
 - **新增（2026 年 11 月）：NIST 原则成为采购用语** *(speculative；中等置信度)。*NIST 的十条智能体 IAM 设计原则以及 NCCoE 演示项目（现已涵盖软件开发智能体），很可能在任何正式的 Special Publication 出台之前，就被美国联邦和受监管行业的要求所引用。
-- **新增（2026 年 11 月）：智能体支付的焦点从"哪个协议"转向"谁来承担责任"** *(speculative；中等置信度)。*在授权书和智能体令牌已经可用的情况下，悬而未决的问题是由智能体发起的购买所涉及的争议、拒付和责任归属。卡组织规则（Visa、Mastercard）将比协议规范更早对此作出裁定。
+- **新增（2026 年 11 月）：智能体支付的焦点从"哪个协议"转向"谁来承担责任"** *(speculative；中等置信度)。*在授权书和智能体令牌已经可用的情况下，悬而未决的问题是由智能体发起的购买所涉及的争议、拒付和责任归属。卡组织规则（Visa、Mastercard）将比协议规范更早对此作出裁定。——*2026 年 12 月：初现端倪。首批主流产品通过逐笔的人工确认绕开了这个问题，而 Visa 的 Agentic Ready 是一个评估框架，而非责任规则手册。*
 
 ---
 
@@ -287,14 +313,14 @@ OBO 模型中最难、尚未解决的部分是**多跳委托**：当你的智能
 - **智能体打破了传统 IAM**——它们*代表*人类行事（而非作为人类本身）、跨系统串联（多跳）、需要动态的细粒度可撤销范围，并且可被操纵——因此该领域在扩展 Web 认证标准的同时，发明智能体原生的组件。
 - 两种模式：**代表用户（委托式，继承限定范围的用户权限——副驾驶类）**和**自主（常驻智能体身份——持续运行的智能体）**；智能体正在成为**一等企业身份**。
 - 成熟的核心是**限定范围、经同意、短期有效、可撤销的 OAuth 2.1 委托**（MCP 强制要求），直接对应 §12 的最小权限/爆炸半径原则；**多跳委托**（XAA、RFC 8693 令牌交换）则是困难的新兴前沿。
-- **智能体支付**是一场充满争议的新圈地运动（AP2/Google，现归 FIDO；UCP/Google；Agentic Commerce Protocol/OpenAI+Stripe；x402/Coinbase；Visa/Mastercard 方案），所有方案都要求即使面对被劫持的智能体（§12）也能守住授权限额。它处于提案到新兴阶段，尚无赢家；到 2026 年末，各协议更多是在分层叠加而非相互竞争（OpenAI 从 Instant Checkout 撤退表明，需求同样是一道门槛）。
+- **智能体支付**是一场充满争议的新圈地运动（AP2/Google，现归 FIDO；UCP/Google；Agentic Commerce Protocol/OpenAI+Stripe；x402/Coinbase；Visa/Mastercard 方案），所有方案都要求即使面对被劫持的智能体（§12）也能守住授权限额。它处于提案到新兴阶段，尚无赢家；到 2026 年末，各协议更多是在分层叠加而非相互竞争（OpenAI 从 Instant Checkout 撤退表明，需求同样是一道门槛）。2026 年假日购物季首批主流的智能体结账（ChatGPT Wallet、基于 AP2 的 Gemini）运行在卡组织令牌之上，并采用逐笔人工确认或用户设定的上限。
 - 这一层**有利于既有巨头**（Okta、Microsoft、卡组织领先；智能体原生初创公司构建开发者基础设施），且处于**早期**——基础稳固、智能体原生扩展正在兴起、支付刚刚起步——它的成熟是实现宏大自主性的先决条件。
 - **智能体作为经济行为主体**的愿景（智能体向智能体付款、自主采购、智能体预算）是整份文档中最大的"能力与基础设施"差距之一：潜在价值巨大，而安全实现它所需的信任/身份/支付基础设施——也就是这一层——几乎尚未建成，这使智能体商务成为最受关注却最不成熟的前沿。简而言之：智能体经济完全运行在这一层之上，而这一层又是所有层中完成度最低的，这使它稳步推进、依赖协调的成熟过程，成为未来几年悄然决定全局的主线之一。
 
 - **细粒度授权**（ReBAC/OpenFGA、Cedar、OPA）是最小权限范围界定背后的执行机制——把"智能体只应访问其有权访问的内容"变成按请求强制执行的检查；它也是较易推进的部分之一，因为它建立在已经可用的授权技术之上。**凭证保管库**让密钥远离智能体的上下文（一项 §12 控制），而**身份是问责的基础**——你无法让智能体或其所有者为无法归因的行为负责。
 - 这一层之所以滞后，是因为它是一个**协调问题**（许多独立方必须达成一致），并叠加在一个真正全新的问题之上——因此它成熟得很慢，而它的成熟是技术栈其余部分所追求的自主性、跨组织多智能体和智能体经济愿景的先决条件。
 
-*目标篇幅：5,500 词。本节：2026 年 11 月更新后约 7,300 词（近似值，通过 `wc` 统计）。*
+*目标篇幅：5,500 词。本节：2026 年 12 月更新后约 8,900 词（近似值，通过 `wc` 统计）。*
 
 ## 参考来源（2026 年 11 月更新）
 
@@ -327,3 +353,26 @@ OBO 模型中最难、尚未解决的部分是**多跳委托**：当你的智能
 - https://www.mastercard.com/us/en/news-and-trends/stories/2025/agentic-commerce-momentum.html
 - https://finance.yahoo.com/markets/crypto/articles/x402-foundation-activated-27-old-152440828.html
 - https://www.infoq.com/news/2026/07/cloudflare-aws-x402-micropayment/
+
+## 参考来源（2026 年 12 月更新）
+
+- https://openai.com/blog/introducing-chatgpt-wallet
+- https://help.openai.com/en/articles/20001654
+- https://9to5mac.com/2026/11/13/openai-launches-chatgpt-wallet-enabling-dot-agents-to-make-purchases
+- https://unite.ai/google-makes-tasks-in-gemini-free-and-adds-calls-and-payments
+- https://scalevise.com/resources/gemini-google-pay-ap2-purchasing-controls/
+- https://ppc.land/stripe-and-paypal-among-140-plus-firms-testing-visas-ai-agent-payments
+- https://www.financexmagazine.com/post/visa-opens-agentic-commerce-acceptance-to-merchants-and-psps
+- https://finance.yahoo.com/technology/ai/articles/mastercard-krungthai-bank-expand-agentic-010000428.html
+- https://salesforce.com/news/stories/cyber-week-ai-sales-2026
+- https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record
+- https://investor.salesforce.com/news/news-details/2025/Salesforce-Data-AI-and-Agents-Propel-Cyber-Week-to-Record-336-6B-in-Global-Spend/default.aspx
+- https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain
+- https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-bedrock-agentcore
+- https://aws.amazon.com/about-aws/whats-new/2026/06/agentcore-identity-secrets-manager/
+- https://www.okta.com/newsroom/press-releases/okta-signs-definitive-agreement-to-acquire-permiso-security/
+- https://techintelpro.com/news/ai/agentic-ai/cyera-completes-1-billion-acquisition-of-oasis-security
+- https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-launch-path-rce-opencode-copilot-20261/
+- https://petri.com/top-10-microsoft-ignite-2026-announcements/
+- https://virtualizationreview.com/articles/2026/11/17/microsoft-ignite-2026-top-azure-announcements-for-enterprise-it.aspx
+- https://blog.modelcontextprotocol.io/

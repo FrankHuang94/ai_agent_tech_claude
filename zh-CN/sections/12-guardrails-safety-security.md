@@ -2,7 +2,7 @@
 
 > **说明：** 本文为英文原文 [`sections/12-guardrails-safety-security.md`](../../sections/12-guardrails-safety-security.md) 的简体中文参考译文，仅供参考；如有出入，以英文原文为准。
 
-*严重程度最高的瓶颈。提示注入、数据外泄、权限管理与沙箱——为什么安全是企业智能体自主性的决定性因素，以及为什么它仍未被解决。目标篇幅：7,000 词。快照日期 2026 年 7 月 22 日；已更新至 2026 年 11 月初的进展。*
+*严重程度最高的瓶颈。提示注入、数据外泄、权限管理与沙箱——为什么安全是企业智能体自主性的决定性因素，以及为什么它仍未被解决。目标篇幅：7,000 词。快照日期 2026 年 7 月 22 日；内容更新至 2026 年 12 月初（含 2026 年 11 月与 12 月更新）。*
 
 ---
 
@@ -13,6 +13,26 @@
 对智能体能力充满热情的团队中普遍存在一种诱惑：把安全当作一个在后期才勾选的选项——加一道护栏、发布、继续前进。本节的观点恰恰相反：安全不是事后加装的功能，而是*必须从一开始就塑造架构的约束*，因为核心漏洞（提示注入）无法靠打补丁消除，唯一有效的防御是结构性的。先为能力、后为安全设计智能体的团队会发现，事后补上真正的安全意味着重新架构——重新收窄权限、重新划定信任边界、插入关卡——因为安全存在于架构之中，而不是在最后加上的某个过滤器里。那些能交付可部署的高风险智能体的团队，正是内化了这一点、从第一天起就为“遏制”而设计的团队。
 
 使智能体安全在类别上比聊天机器人安全更难的核心转变，可以用业界反复出现的一句话概括：**聊天机器人被操纵时，它会说出不该说的话；智能体被操纵时，它会*做出*不该做的事。** 被越狱的聊天机器人产出糟糕的文本；被劫持的智能体会读取你的邮件、查询你的数据库、转移资金、删除记录或外泄数据——因为智能体会*行动*。这就是 OWASP 从“Top 10 for LLM Applications”（2025 年，关于操纵模型）演进到“Top 10 for Agentic Applications”（2026 年，关于当这种操纵被赋予自主性时会发生什么）的原因：风险从“目标劫持产生糟糕的输出”转变为“目标劫持产生糟糕的*行动*”——记忆损坏、不安全的自主操作、工具操纵、多步骤智能体杀伤链。让智能体有价值的那种能力（对世界采取行动），恰恰也是让其被攻破变得危险的原因。
+
+---
+
+## 2026 年 11 月以来的变化（2026 年 12 月更新）
+
+这一个月没有改变本节的核心论点。提示注入仍未解决，本月发布的新东西都是遏制性控制，而不是修复。有三件事值得记录。**平台厂商开始发布专门针对 MCP 的控制：** 在 Ignite 上，Microsoft 预览了 MCP Firewall 和一个持续更新的智能体风险评分。**整合仍在继续，合规厂商也加入了买家行列**（Vanta/Pillar）。另外，7 月宣布的两笔身份领域交易其实已在 8 月和 9 月完成交割。**智能体工具的 CVE 记录正在补全。** 11 月更新中引用的 Context7 CVE 现已在 NVD 中得到确认，该条目的一处细节在下文中得到更正。
+
+- **2026 年 6 月 29 日（11 月更新遗漏）**——**Straiker** 完成 6,400 万美元 A 轮融资（累计 8,500 万美元），由 Marathon Management Partners 领投，用于发现、测试和监控企业智能体 *（official；[SiliconANGLE](https://siliconangle.com/2026/06/29/straiker-lands-64m-defend-enterprise-ai-agents-attack/)）*。
+- **2026 年 8 月 26 日 / 9 月 4 日（更正）**——**Okta 于 8 月 26 日完成对 Permiso 的收购**，**Cyera 于 9 月 4 日宣布完成约 10 亿美元的 Oasis 交易**。Oasis 现以“Cyera Identity”的名义运营（见 §13）。11 月更新曾把这两笔交易都描述为尚未完成 *（official；[Okta](https://www.okta.com/newsroom/press-releases/okta-signs-definitive-agreement-to-acquire-permiso-security/)，[TechIntelPro/Business Wire](https://techintelpro.com/news/ai/agentic-ai/cyera-completes-1-billion-acquisition-of-oasis-security)）*。
+- **2026 年 9 月（遗漏）**——**“BragJack”**：一个看似普通的浏览器扩展，无需常规的注入载荷，就能劫持五款智能体浏览器（包括 Claude in Chrome）的内置 AI 智能体 *（inferred；[CSA research note](https://labs.cloudsecurityalliance.org/research/csa-research-note-bragjack-browser-ai-agent-hijack-20260922/)）*。
+- **2026 年 10 月 22 日（遗漏）**——**CVE-2026-103572**（面向 Visual Studio/SSMS 的 GitHub Copilot）：一个被提示注入的智能体向带尾随点的 `.mcp.json.` 写入内容。这绕过了基于字符串比较的文件保护，随后 Windows 把这次写入落到了受保护的 `.mcp.json` 上。同一份研究报告还描述了 **opencode** 的一个缺陷：远程 MCP 服务器在其公布的 OAuth 端点中植入了一个 PowerShell 子表达式。该缺陷已于 9 月 28 日修复，但没有发布公告，也没有 CVE *（inferred；[CSA research note](https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-launch-path-rce-opencode-copilot-20261/)）*。
+- **2026 年 11 月 3 日起**——CrowdStrike 对 Fiddler 和 Dreadnode 的交易**已签约，但尚未完成交割**。两笔交易预计在 CrowdStrike 2027 财年第四季度（2027 年 1 月结束）完成。据 WSJ 报道，其中 Fiddler 约 4 亿美元，Dreadnode 约 9,500 万美元 *（时间安排为 official；价格为 inferred；[SiliconANGLE](https://siliconangle.com/2026/11/03/crowdstrike-to-acquire-cybersecurity-startups-fiddler-ai-dreadnode-for-reported-495m/)）*。
+- **2026 年 11 月 9 日**——**Vanta 同意收购 Pillar Security**，后者提供 AI 与智能体发现、对抗性测试和运行时防护。外界报道的约 1.5 亿美元价格遭到 Vanta 否认，但 Vanta 未披露具体金额。对智能体行为的运行时管控计划于 2027 年夏季推出 *（交易为 official；[GovInfoSecurity](https://www.govinfosecurity.com/vanta-buys-pillar-to-tie-ai-governance-to-real-time-controls-a-33367)）*。
+- **2026 年 11 月 10 日**——**CVE-2026-120779**（VS Code）：控制某个远程 MCP 服务器的攻击者，如果用户连接该服务器并点击一条精心构造的通知链接，就能让代码得以执行。该漏洞已在 1.145.3 中修复。这属于代码注入而非提示注入，但入口再次是 MCP 连接 *（inferred；[Brandefense](https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-120779/)）*。
+- **2026 年 11 月 10–19 日**——智能体安全初创公司的早期融资仍在继续：WhiteMatter 完成 2,000 万美元 A 轮，Metano 完成由 Sierra Ventures 领投的 1,200 万美元种子轮 *（inferred；[Let's Data Science](https://letsdatascience.com/news/whitematter-raises-20-million-series-a-for-ai-agent-security-47e2b339)，[Unite.AI](https://unite.ai/metano-raises-12m-seed-to-secure-ai-agents-across-the-enterprise)）*。
+- **2026 年 11 月 17–20 日（Ignite）**——Microsoft 在 Entra Global Secure Access 中预览了 **MCP Firewall**，它对智能体访问 MCP 服务器、工具和资源的流量执行策略。Microsoft 还在 Agent 365 中预览了 **Dynamic Agent Risk**（一个综合 Entra、Defender 和 Purview 信号的风险评分），以及可将受支持的本地智能体放入受管执行环境的 Intune 策略 *（official，预览版；[Petri](https://petri.com/top-10-microsoft-ignite-2026-announcements/)，[Virtualization Review](https://virtualizationreview.com/articles/2026/11/17/microsoft-ignite-2026-top-azure-announcements-for-enterprise-it.aspx)）*。
+- **复核：CVE-2026-75130**——现已在 NVD 中得到确认。VulnCheck 于 2026 年 8 月 18 日发布该 CVE；其 CVSS 3.1 评分为 9.0，但 CVSS 4.0 评分为 6.4。Context7 自己的说明（“ContextCrush”）称，该缺陷由 Noma Security 报告，Upstash 已于 2026 年 2 月 23 日部署了服务端修复。CVE 记录中没有列出已修复版本。11 月条目中“对早先一次修复的回归”这一说法无法证实，已被删除 *（official；[NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-75130)，[Context7](https://context7.com/guides/contextcrush)）*。
+- **未变**——本期内没有出现针对智能体的欧盟《AI 法案》指南，也没有出现 NIST/CAISI 的智能体交付物。面向智能体的 SP 800-53 overlay（COSAiS）仍在制定中，11 月条目所称互操作性 profile 的 2026 年第四季度目标也无法再次确认。OWASP 的 Agentic Top 10 仍是 2025 年 12 月的版本 *（inferred；[CSA research note](https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-caisi-ai-agent-standards-compliance-2/)，[OWASP](https://genai.owasp.org/resource/owasp-top-10-for-agentic-application)）*。
+
+**总体判断：** 对智能体的遏制正在进入大平台的身份、网络和终端技术栈。MCP 连接本身（配置文件、启动路径、OAuth 发现）如今也和提示注入一样开始招来 CVE。
 
 ---
 
@@ -32,7 +52,7 @@
   [WSGR](https://www.wsgrdataadvisor.com/2026/08/eu-ai-act-enforcement-phase-begins/)）*。
 - **2026 年 8 月 3–4 日**——OWASP 发布了 **2026 版 Top 10 for LLM Applications**，并与 Agentic Top 10 交叉链接（Agentic 清单本身仍是 2025 年 12 月的版本）。9 月 1–2 日，OWASP 接收了一份捐赠的 **Agent Control Standard** *（inferred；[CSA research note](https://labs.cloudsecurityalliance.org/research/csa-research-note-owasp-genai-top10-2026-agent-control-stand/)）*。
 - **2026 年 8 月 4 日**——**Obsidian Security** 以 11 亿美元估值完成 8,500 万美元 D 轮融资，用于扩展其 AI 智能体安全业务 *（official；[Obsidian](https://www.obsidiansecurity.com/news/unlocking-ai-potential-securely)）*。
-- **2026 年 8 月**——**CVE-2026-75130**：Context7 MCP 文档服务器（≤2.1.2 版本）中的一个提示注入漏洞，它把第三方“自定义指令”未经清洗地传递给智能体。其已记录的影响是 `.env` 凭据窃取和文件删除；CVSS 3.1 评分为 9.0，据报道是对早先一次修复的回归。这是一个教科书式的 MCP 投毒案例 *（inferred；
+- **2026 年 8 月 18 日**——**CVE-2026-75130**：Context7 MCP 文档服务器（≤2.1.2 版本）中的一个提示注入漏洞，它把第三方“自定义指令”未经清洗地传递给智能体。其已记录的影响是 `.env` 凭据窃取和文件删除。NVD 给出的 CVSS 3.1 评分为 9.0，CVSS 4.0 评分为 6.4。该问题最早由 Noma Security 报告（“ContextCrush”），Upstash 称已于 2026 年 2 月部署修复。这是一个教科书式的 MCP 投毒案例 *（依据 NVD 为 official；已在 12 月更新中更正；[NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-75130)，
   [SentinelOne](https://www.sentinelone.com/vulnerability-database/cve-2026-75130/)）*。
 - **2026 年 10 月 8 日**——**Rein Security** 完成 2,500 万美元 A 轮融资（累计 3,500 万美元），用于保护企业自建的智能体 *（official；[PR Newswire](https://www.prnewswire.com/news-releases/rein-security-raises-25-million-to-secure-the-ai-agents-enterprises-build-and-stop-the-ones-that-attack-them-302901591.html)）*。
 - **2026 年 10 月 13–15 日**——**Anthropic 接手了 Opaque Systems**（机密计算 AI）。Opaque 的团队将加入，公司本身正在关闭；各媒体对这究竟是完全收购还是“许可加招聘”说法不一。**Cohere 签署了收购 AISLE（AI 漏洞发现）的意向书（LOI）** *（inferred；
@@ -134,7 +154,7 @@ flowchart TB
 
 - **通过注入实现数据外泄**——三要素攻击：注入的指令让智能体读取敏感数据并将其发送出去（发送到攻击者的 URL、通过邮件发送、嵌入工具调用中）。这是最典型的智能体攻击。
 - **工具/行动劫持**——注入让智能体利用其合法的工具访问权限采取有害行动（删除记录、进行购买、发送消息、修改权限）。智能体自身的能力被用来对付它的委托人。
-- **MCP 工具投毒**——一个恶意或被攻破的 MCP 服务器（§04/§15）提供的工具，其*描述*中包含注入，或其*结果*是恶意的，从而劫持任何连接到它的智能体。随着 MCP 生态的增长（18,000+ 服务器），连接不受信任的 MCP 服务器所带来的供应链风险也随之增长——这是一个较新的、智能体特有的攻击面。到 2026 年末，这已不再是理论问题：MCP 服务器开始出现被评为严重级别的提示注入 CVE（例如 Context7 文档服务器中的 CVE-2026-75130，它可导致 `.env` 凭据被盗），NSA 也发布了专门的 MCP 安全指南（2026 年 6 月）。
+- **MCP 工具投毒**——一个恶意或被攻破的 MCP 服务器（§04/§15）提供的工具，其*描述*中包含注入，或其*结果*是恶意的，从而劫持任何连接到它的智能体。随着 MCP 生态的增长（18,000+ 服务器），连接不受信任的 MCP 服务器所带来的供应链风险也随之增长——这是一个较新的、智能体特有的攻击面。到 2026 年末，这已不再是理论问题：MCP 服务器开始出现被评为严重级别的提示注入 CVE（例如 Context7 文档服务器中的 CVE-2026-75130，它可导致 `.env` 凭据被盗），NSA 也发布了专门的 MCP 安全指南（2026 年 6 月）。到 2026 年 11 月，MCP 连接本身也开始招来 CVE，问题出在客户端配置文件和启动路径上（Copilot 的 `.mcp.json` 绕过、VS Code 的一个 MCP 缺陷）。平台厂商随之开始发布专门针对 MCP 的网络控制，例如 Microsoft 的 MCP Firewall 预览版。
 - **记忆投毒**——注入将一个虚假或恶意的“事实”写入智能体的长期记忆（§03），从而污染此后所有会话——这是持久性的攻破，而非一次性的。
 - **多步骤/多智能体杀伤链**——攻破在智能体的多个步骤之间或多个智能体之间（§06）传播，对一个智能体的注入会影响其下游的其他智能体——这是被武器化的错误级联问题。
 - **混淆代理人（confused-deputy）攻击**——智能体拥有比攻击者更多的权限，被诱骗代表攻击者使用这些权限（经典的混淆代理人问题，只不过如今这个被混淆的代理人是一个 LLM）。
@@ -183,29 +203,33 @@ AI/智能体安全是一个快速增长、快速整合的市场——老牌厂�
 | **Lakera (Check Point)** | 运行时护栏 | shipped-reliable | 提示注入/策略防御 | 2025 年 11 月被 Check Point 收购（official） | 运行时注入检测；Gandalf 红队数据 | Prisma AIRS, HiddenLayer |
 | **Protect AI (Palo Alto)** | AI 安全平台 | shipped-reliable | MLSecOps、模型安全 | 被 Palo Alto 收购（official） | 完整的 ML/AI 安全生命周期；现为 Prisma AIRS | Robust Intelligence, HiddenLayer |
 | **Robust Intelligence (Cisco)** | AI 安全 | shipped-reliable | AI 验证/防火墙 | 被 Cisco 收购；现为 Cisco AI Defense（official） | AI 防火墙/验证，企业级规模 | Protect AI, Lakera |
-| **CrowdStrike (Pangea; Fiddler AI + Dreadnode pending)** | 老牌厂商平台 | shipped-reliable | AI 检测与响应、智能体可观测性、AI 红队 | 2025 年收购 Pangea；2026 年 11 月 3 日宣布收购 Fiddler + Dreadnode，报道金额约 4.95 亿美元（交易 official；价格 inferred） | 终端老牌厂商的智能体运行时 + “AI Kill Switch” | Palo Alto Prisma AIRS, Cisco AI Defense |
+| **CrowdStrike (Pangea; Fiddler AI + Dreadnode pending)** | 老牌厂商平台 | shipped-reliable | AI 检测与响应、智能体可观测性、AI 红队 | 2025 年收购 Pangea；2026 年 11 月 3 日宣布收购 Fiddler + Dreadnode，报道金额约 4.95 亿美元，预计 2027 年 1 月前完成交割（交易 official；价格 inferred） | 终端老牌厂商的智能体运行时 + “AI Kill Switch” | Palo Alto Prisma AIRS, Cisco AI Defense |
 | **HiddenLayer** | AI 安全 | shipped-reliable | 模型/AI 威胁检测 | AI 检测与响应（inferred） | 以模型为中心的威胁检测 | Protect AI, Lakera |
 | **Zenity** | 智能体安全 | shipped-reliable | 智能体应用安全/治理 | 聚焦智能体（inferred） | 面向企业智能体/copilot 的安全与治理 | Wiz, Straiker |
 | **Wiz (AI-SPM)** | 云/AI 安全态势 | shipped-reliable | AI 安全态势管理 | Wiz 平台（official） | 云安全中的 AI-SPM | Palo Alto, orca |
 | **Cisco AI Defense** | 老牌厂商平台 | shipped-reliable | 运行时 AI 防护 | Cisco（official） | 企业网络 + AI 防御 | Palo Alto Prisma AIRS |
 | **Palo Alto Prisma AIRS** | 老牌厂商平台 | shipped-reliable | AI 运行时安全 | Palo Alto（official） | 集成于 Prisma 的 AI 安全 | Cisco AI Defense |
+| **Microsoft (Agent 365 / Entra / Defender)** | 老牌厂商平台 | demoed-brittle | 感知智能体的网络与风险控制 | 2026 年 11 月 Ignite 上预览 MCP Firewall（Entra Global Secure Access）和 Dynamic Agent Risk（official） | 在身份/终端技术栈内部实施 MCP 策略，并提供跨信号的智能体风险评分 | CrowdStrike, Palo Alto Prisma AIRS |
 | **Mindgard** | AI 红队测试 | shipped-reliable | 进攻性 AI 测试 | 自动化红队（inferred） | 持续 AI 红队测试 | Lakera, garak |
 | **Promptfoo (OpenAI)** | AI 红队测试 / 评估 | shipped-reliable | 开源红队 + 评估脚手架 | 2026 年 3 月被 OpenAI 收购（inferred） | 广泛使用的开源红队脚手架，现归实验室所有 | garak, Mindgard, Dreadnode |
 | **Obsidian Security** | SaaS / 智能体安全 | shipped-reliable | SaaS + AI 智能体安全态势与威胁检测 | 2026 年 8 月以 11 亿美元估值完成 8,500 万美元 D 轮（official） | 从 SaaS 身份角度切入智能体安全 | Zenity, Wiz |
-| **Straiker / 新兴智能体安全厂商 (Rein, Geordie)** | 智能体运行时安全 | demoed-brittle | 智能体运行时防御 | 聚焦智能体杀伤链；Rein 2026 年 10 月完成 2,500 万美元 A 轮（official），Geordie 2026 年 5 月完成 3,000 万美元 A 轮（inferred） | 全链路智能体遥测与智能体治理 | Zenity, Lakera |
+| **Straiker / 新兴智能体安全厂商 (Rein, Geordie)** | 智能体运行时安全 | demoed-brittle | 智能体运行时防御 | 聚焦智能体杀伤链；Straiker 2026 年 6 月完成 6,400 万美元 A 轮（official），Rein 2026 年 10 月完成 2,500 万美元 A 轮（official），Geordie 2026 年 5 月完成 3,000 万美元 A 轮（inferred） | 全链路智能体遥测与智能体治理 | Zenity, Lakera |
+| **Pillar Security (Vanta; pending)** | 智能体安全 | shipped-reliable | AI/智能体发现、红队测试、运行时防护 | 2026 年 11 月 9 日与 Vanta 签署最终协议；报道约 1.5 亿美元但存在争议（交易 official） | 将合规治理（Vanta）与智能体运行时控制连接起来 | Zenity, Straiker |
 | **garak (OSS)** | 红队扫描器 | shipped-reliable | LLM 漏洞扫描 | 开源（official） | 免费的 LLM 漏洞/红队扫描器 | Mindgard |
 | **NeMo Guardrails / Guardrails AI** | 开源护栏 | shipped-reliable | 可编程护栏 | NVIDIA / Guardrails AI（official） | 开放、可组合的输出/策略护栏 | Lakera, LLM Guard |
 | **LLM Guard (Protect AI)** | 开源护栏 | shipped-reliable | 输入/输出过滤 | 开源（official） | 开源护栏工具包 | Guardrails AI, NeMo |
 | **OWASP (GenAI/Agentic Top 10)** | 标准/框架 | shipped-reliable | 风险分类体系 | 社区（official）；2026 年 8 月发布 LLM Top 10 2026 版，2026 年 9 月接收捐赠的 Agent Control Standard（inferred） | 权威的智能体风险分类体系 | （无——属于标准） |
 | **模型厂商安全 (Anthropic/OpenAI/Google)** | 原生 | shipped-reliable | 内置安全 + 注入稳健性 | 厂商安全团队（official）；实验室如今也在收购安全团队（OpenAI/Promptfoo、Anthropic/Opaque、Cohere/AISLE 意向书；inferred） | 指令层级、稳健性训练 | 彼此竞争 |
 
-2026 年 11 月更新后共有十八个条目。从趋势图中可以看出的结构性判断：
+2026 年 12 月更新后共有二十个条目，新增了 Microsoft 和 Pillar Security。从趋势图中可以看出的结构性判断：
 
 ![AI/智能体安全：漏洞持续增加，市场趋于整合](../../assets/charts/12_incident_trend.png)
 
 *2026 年 11 月更新：该图新增了一个不完整的 2026 年下半年时段。该时段只统计了收购（Okta/Permiso、Cyera/Oasis、Anthropic/Opaque、CrowdStrike/Fiddler + Dreadnode）；该半年的漏洞披露统计尚未完成（inferred）。*
 
-**AI 安全正在整合进主流企业安全**——Check Point 收购了 Lakera，Palo Alto 收购了 Protect AI，Cisco 收购了 Robust Intelligence，全部发生在大约两年之内——因为安全领域的老牌厂商认识到 AI/智能体安全是他们必须掌控的类别，而收购专业厂商比自建更快。2026 年下半年，买家群体进一步扩大：终端厂商（CrowdStrike/Fiddler + Dreadnode，2026 年 11 月）和身份/数据安全老牌厂商（Okta/Permiso、Cyera/Oasis，2026 年 7 月；§13）加入进来，前沿实验室本身也是如此（OpenAI/Promptfoo、Anthropic/Opaque、Cohere/AISLE）。与此同时，随着智能体获得行动能力，漏洞披露数量不断攀升，新一波*智能体专用*安全初创公司（Zenity、Straiker）瞄准的是 2026 年的智能体攻击面（工具操纵、MCP 投毒、杀伤链），这些是早期以 LLM 为中心的工具在设计时并未考虑的。这个市场年轻、正在整合，并且在拼命追赶一个每当智能体获得新能力就会扩大的攻击面。
+*2026 年 12 月更新：2026 年下半年时段现已延伸至 12 月初，并新增 Vanta/Pillar（累计 12 起）。Okta/Permiso 和 Cyera/Oasis 已完成交割；CrowdStrike/Fiddler + Dreadnode 和 Vanta/Pillar 已签约但尚未完成交割（inferred）。*
+
+**AI 安全正在整合进主流企业安全**——Check Point 收购了 Lakera，Palo Alto 收购了 Protect AI，Cisco 收购了 Robust Intelligence，全部发生在大约两年之内——因为安全领域的老牌厂商认识到 AI/智能体安全是他们必须掌控的类别，而收购专业厂商比自建更快。2026 年下半年，买家群体进一步扩大：终端厂商（CrowdStrike/Fiddler + Dreadnode，2026 年 11 月）和身份/数据安全老牌厂商（Okta/Permiso、Cyera/Oasis，2026 年 7 月宣布、9 月前完成交割；§13）加入进来。合规平台（Vanta/Pillar，2026 年 11 月）和前沿实验室本身（OpenAI/Promptfoo、Anthropic/Opaque、Cohere/AISLE）也加入了。与此同时，随着智能体获得行动能力，漏洞披露数量不断攀升，新一波*智能体专用*安全初创公司（Zenity、Straiker）瞄准的是 2026 年的智能体攻击面（工具操纵、MCP 投毒、杀伤链），这些是早期以 LLM 为中心的工具在设计时并未考虑的。这个市场年轻、正在整合，并且在拼命追赶一个每当智能体获得新能力就会扩大的攻击面。
 
 ---
 
@@ -244,7 +268,7 @@ AI/智能体安全是一个快速增长、快速整合的市场——老牌厂�
 
 智能体安全并非存在于真空中——它运作于一个日益完善、塑造着企业部署的监管与合规体系之下：
 
-- **欧盟《AI 法案》**及类似的新兴监管对 AI 系统施加了智能体必须满足的义务（风险分级、透明度、人类监督、文档记录）——对于高风险应用尤其如此。合规正在成为一个实实在在的约束，决定了智能体在受监管场景中能以多高的自主程度运行。*2026 年 11 月状态：* 欧盟委员会对通用 AI 模型提供商的执法权力（包括最高全球营业额 3% 或 1,500 万欧元的罚款）已于 **2026 年 8 月 2 日**开始生效。**《AI 数字综合法案》**（2026 年 7 月下旬生效）将独立（附件 III）高风险义务推迟到 **2027 年 12 月 2 日**，将嵌入产品的（附件 I）义务推迟到 **2028 年 8 月 2 日**。透明度义务并未推迟。对于智能体部署方而言，具有约束力的高风险截止日期现在推后了大约一年，但针对底层模型的 GPAI 层面审查已经开始。
+- **欧盟《AI 法案》**及类似的新兴监管对 AI 系统施加了智能体必须满足的义务（风险分级、透明度、人类监督、文档记录）——对于高风险应用尤其如此。合规正在成为一个实实在在的约束，决定了智能体在受监管场景中能以多高的自主程度运行。*2026 年 11 月状态：* 欧盟委员会对通用 AI 模型提供商的执法权力（包括最高全球营业额 3% 或 1,500 万欧元的罚款）已于 **2026 年 8 月 2 日**开始生效。**《AI 数字综合法案》**（2026 年 7 月下旬生效）将独立（附件 III）高风险义务推迟到 **2027 年 12 月 2 日**，将嵌入产品的（附件 I）义务推迟到 **2028 年 8 月 2 日**。透明度义务并未推迟。对于智能体部署方而言，具有约束力的高风险截止日期现在推后了大约一年，但针对底层模型的 GPAI 层面审查已经开始。*2026 年 12 月：* 本期内没有出现针对智能体的委员会指南，附件 III 的截止日期现在只剩一年。
 - **行业监管。** 金融服务、医疗（HIPAA）以及其他受监管行业施加了数据处理、审计和问责要求，处理敏感数据的智能体必须满足这些要求——这推动了对可审计、权限收窄、有人类监督的智能体架构的需求。
 - **可审计性与问责。** 监管和企业治理要求了解*智能体做了什么以及为什么这样做*（§11 的可观测性作为一种合规控制），以及智能体出错时*谁应负责*——鉴于智能体的自主性，这是一个尚未定论的问题。
 - **数据驻留与隐私。** 智能体数据（包括记忆和追踪记录）在哪里被处理和存储，对隐私法（GDPR 及其他）而言至关重要，这推动了整个技术栈中的自托管和数据控制需求（§03、§09、§11）。
@@ -266,7 +290,7 @@ AI/智能体安全是一个快速增长、快速整合的市场——老牌厂�
 
 这条演进脉络解释了当前的警觉。在 **2023 年**，安全只是事后的考虑——提示注入已被演示（“忽略之前的指令”类攻击），但智能体大多只生成文本，因此利害关系不大，防御也很粗糙（基础的输入过滤）。**2024 年**，随着智能体获得工具和行动能力，利害关系上升：提示注入从“让聊天机器人说出粗鲁的话”变成了“可能让智能体做出有害的事”，第一批 AI 安全初创公司（Lakera、Protect AI、HiddenLayer、Robust Intelligence）构建了运行时护栏。OWASP 发布了 LLM Top 10，将提示注入正式列为第一大风险。
 
-**2025 年**是清算之年：随着计算机使用、编码以及能力日益增强的智能体纷纷发布，“智能体会*行动*”的危险变得具体，间接注入和致命三要素框架进入了主流安全讨论，安全领域的老牌厂商开始收购初创公司（Palo Alto/Protect AI、Cisco/Robust Intelligence，然后是 11 月的 Check Point/Lakera）。**2026 年**是当前状态：OWASP 转向了 *Agentic* Top 10，承认风险面已发生转变；智能体专用攻击（MCP 投毒、杀伤链）出现；市场整合进主流安全；并且——至关重要的是——业界内化了这样一个认识：**提示注入不会被解决，因此答案是“假设已被攻破”的架构**。2026 年下半年，MCP 服务器 CVE 和编码智能体密钥泄露成为例行披露，收购方也扩展到终端、身份以及前沿实验室买家。这条脉络令人清醒：安全是唯一一个发展轨迹*并非*走向解决方案、而是走向*更好地管理一个无法解决的问题*的层级——这与各能力层所享有的进步相比，是一种不同且更艰难的进步。
+**2025 年**是清算之年：随着计算机使用、编码以及能力日益增强的智能体纷纷发布，“智能体会*行动*”的危险变得具体，间接注入和致命三要素框架进入了主流安全讨论，安全领域的老牌厂商开始收购初创公司（Palo Alto/Protect AI、Cisco/Robust Intelligence，然后是 11 月的 Check Point/Lakera）。**2026 年**是当前状态：OWASP 转向了 *Agentic* Top 10，承认风险面已发生转变；智能体专用攻击（MCP 投毒、杀伤链）出现；市场整合进主流安全；并且——至关重要的是——业界内化了这样一个认识：**提示注入不会被解决，因此答案是“假设已被攻破”的架构**。2026 年下半年，MCP 服务器 CVE 和编码智能体密钥泄露成为例行披露，收购方也扩展到终端、身份、合规以及前沿实验室买家。到 12 月，专门针对 MCP 的控制已在身份和网络技术栈内部发布（Microsoft 的 MCP Firewall 预览版）。这条脉络令人清醒：安全是唯一一个发展轨迹*并非*走向解决方案、而是走向*更好地管理一个无法解决的问题*的层级——这与各能力层所享有的进步相比，是一种不同且更艰难的进步。
 
 ## 安全与其他层级
 
@@ -326,14 +350,14 @@ AI/智能体安全是一个快速增长、快速整合的市场——老牌厂�
 
 ## 路线图与展望（附置信度标注）
 
-- **提示注入仍未解决；纵深防御是当前最先进的做法** *（inferred；高置信度）。* 目前看不到稳健的修复方案；业界正趋向于“假设已被攻破、限制爆炸半径”的架构。这是最重要、最持久的单一安全事实。——*2026 年 11 月：已证实。没有出现稳健的修复方案。英国 AISI/CAISI 的联合测试至少一次成功劫持了受测的全部 13 个前沿模型，编码智能体和 MCP 注入漏洞的披露也接连不断。*
-- **架构性防御（权限收窄、关卡、出口控制）成为标准实践** *（inferred；高置信度）。* 三要素框架和最小权限收窄从专家知识变为默认的智能体设计实践，因为它们是对抗一种无法解决的攻击时唯一有效的防御。——*2026 年 11 月：部分实现。这些控制正被纳入协议和产品（MCP 2026-07-28 的加固、CrowdStrike 的智能体 kill switch、Okta 的智能体网关），但配置仍由部署团队负责。*
-- **智能体专用安全工具走向成熟** *（inferred；中高置信度）。* 面向 2026 年智能体攻击面（MCP 投毒、工具操纵、杀伤链、全链路遥测）的工具不断增长；早期以 LLM 为中心的护栏扩展到智能体运行时安全。——*2026 年 11 月：已证实。智能体运行时和智能体可观测性厂商要么完成了大额融资（Obsidian 估值 11 亿美元、Rein），要么被收购（Fiddler、Dreadnode）。*
-- **安全领域老牌厂商主导 AI 安全** *（official 趋势；高置信度）。* Lakera/Protect AI/Robust Intelligence 的收购表明，AI 安全正被并入主流企业安全平台；独立的 AI 安全初创公司要么被收购，要么专注于智能体前沿领域。——*2026 年 11 月：已证实且范围扩大。CrowdStrike、Okta、Cyera、SailPoint 以及前沿实验室（OpenAI、Anthropic、Cohere）在 2026 年都收购了 AI 或智能体安全团队。*
+- **提示注入仍未解决；纵深防御是当前最先进的做法** *（inferred；高置信度）。* 目前看不到稳健的修复方案；业界正趋向于“假设已被攻破、限制爆炸半径”的架构。这是最重要、最持久的单一安全事实。——*2026 年 11 月：已证实。没有出现稳健的修复方案。英国 AISI/CAISI 的联合测试至少一次成功劫持了受测的全部 13 个前沿模型，编码智能体和 MCP 注入漏洞的披露也接连不断。*——*2026 年 12 月：仍然成立。新的控制都是遏制性的（MCP Firewall、本地智能体的受管执行），而且有研究表明，一个被提示注入的 Copilot 智能体能够绕过它自身的 `.mcp.json` 保护。*
+- **架构性防御（权限收窄、关卡、出口控制）成为标准实践** *（inferred；高置信度）。* 三要素框架和最小权限收窄从专家知识变为默认的智能体设计实践，因为它们是对抗一种无法解决的攻击时唯一有效的防御。——*2026 年 11 月：部分实现。这些控制正被纳入协议和产品（MCP 2026-07-28 的加固、CrowdStrike 的智能体 kill switch、Okta 的智能体网关），但配置仍由部署团队负责。*——*2026 年 12 月：又前进了一步。Microsoft 预览了出口式的 MCP 策略（MCP Firewall），以及由 Intune 管理的本地智能体执行环境。*
+- **智能体专用安全工具走向成熟** *（inferred；中高置信度）。* 面向 2026 年智能体攻击面（MCP 投毒、工具操纵、杀伤链、全链路遥测）的工具不断增长；早期以 LLM 为中心的护栏扩展到智能体运行时安全。——*2026 年 11 月：已证实。智能体运行时和智能体可观测性厂商要么完成了大额融资（Obsidian 估值 11 亿美元、Rein），要么被收购（Fiddler、Dreadnode）。*——*2026 年 12 月：已证实。Straiker 的 6,400 万美元 A 轮（6 月）和 Vanta 同意收购 Pillar（11 月）进一步印证了这一模式，种子轮融资也在持续。*
+- **安全领域老牌厂商主导 AI 安全** *（official 趋势；高置信度）。* Lakera/Protect AI/Robust Intelligence 的收购表明，AI 安全正被并入主流企业安全平台；独立的 AI 安全初创公司要么被收购，要么专注于智能体前沿领域。——*2026 年 11 月：已证实且范围扩大。CrowdStrike、Okta、Cyera、SailPoint 以及前沿实验室（OpenAI、Anthropic、Cohere）在 2026 年都收购了 AI 或智能体安全团队。*——*2026 年 12 月：Okta/Permiso 和 Cyera/Oasis 已完成交割，一家合规平台（Vanta）加入买家行列，CrowdStrike 预计其两笔交易将在 2027 年 1 月前完成交割。*
 - **安全仍是企业自主性的门槛** *（inferred；高置信度）。* 在注入变得明显更可防御之前，高风险的*无人值守*自主性仍将受制于对人类监督和爆炸半径限制的需求——对于重大工作而言是半自主，而非自主。这是业界在智能体部署上的核心约束。——*2026 年 11 月：未变。*
-- **新增（2026 年 11 月）：MCP 服务器供应链成为 CVE 追踪的类别** *（inferred；中高置信度）。* 预计到 2027 年，编码智能体和 MCP 提示注入缺陷将被例行分配 CVE 并纳入扫描器覆盖范围。注册中心和网关将在服务器审查与签名方面展开竞争。
+- **新增（2026 年 11 月）：MCP 服务器供应链成为 CVE 追踪的类别** *（inferred；中高置信度）。* 预计到 2027 年，编码智能体和 MCP 提示注入缺陷将被例行分配 CVE 并纳入扫描器覆盖范围。注册中心和网关将在服务器审查与签名方面展开竞争。——*2026 年 12 月：按预期推进。CVE-2026-75130 已在 NVD 中得到确认，Copilot（CVE-2026-103572）和 VS Code（CVE-2026-120779）也因 MCP 路径问题被分配了 CVE。不过覆盖并不均衡：opencode 修复了一个 MCP OAuth 代码执行缺陷，却没有分配 CVE。*
 - **新增（2026 年 11 月）：前沿实验室将安全工具内化** *（inferred；中等置信度）。* 继 OpenAI/Promptfoo、Anthropic/Opaque 和 Cohere/AISLE 之后，更多安全能力可能会内置于模型平台中发布（红队测试、机密推理、智能体策略）。这会把独立护栏厂商挤压到跨厂商的运行时与治理层。
-- **新增（2026 年 11 月）：监管压力先通过 GPAI 到来，智能体随后** *（日期为 official；影响为 inferred）。* 欧盟 GPAI 执法自 2026 年 8 月起已生效，但高风险义务被推迟到 2027 年 12 月/2028 年 8 月。NIST/CAISI 的智能体交付物（一份互操作性 profile、SP 800-53 overlay）将从 2026 年末开始陆续发布。因此，智能体专属的合规要求是 2027 年的故事。
+- **新增（2026 年 11 月）：监管压力先通过 GPAI 到来，智能体随后** *（日期为 official；影响为 inferred）。* 欧盟 GPAI 执法自 2026 年 8 月起已生效，但高风险义务被推迟到 2027 年 12 月/2028 年 8 月。NIST/CAISI 的智能体交付物（一份互操作性 profile、SP 800-53 overlay）将从 2026 年末开始陆续发布。因此，智能体专属的合规要求是 2027 年的故事。——*2026 年 12 月：NIST/CAISI 的智能体交付物尚未出现，欧盟在本期内也没有新增针对智能体的指南。*
 
 ---
 
@@ -362,13 +386,13 @@ AI/智能体安全是一个快速增长、快速整合的市场——老牌厂�
 - **“致命三要素”**（敏感数据 + 不受信任的内容 + 外泄能力）是灾难性的组合；关键防御是**通过架构设计使三要素永远无法凑齐。**
 - **纵深防御**是必需的，而**承重的层级是架构性的**——最小权限收窄、结构性人在回路关卡和出口控制——因为它们*即使在模型被劫持时*也有效。单靠输入过滤是有漏洞的。**假设已被攻破，限制爆炸半径。**
 - **沙箱**用于遏制代码执行和计算机使用智能体；**权限管理/收窄**（与身份相关，§13）是防御的核心；**监控**（§11）是一种安全控制。
-- 市场正在**整合进主流安全**（Check Point/Lakera、Palo Alto/Protect AI、Cisco/Robust Intelligence；2026 年还有 CrowdStrike/Fiddler + Dreadnode、Okta/Permiso、OpenAI/Promptfoo），同时新一波厂商瞄准智能体特有的攻击面（MCP 投毒、杀伤链）——而攻击面随着智能体每一项新能力的出现不断扩大。
+- 市场正在**整合进主流安全**（Check Point/Lakera、Palo Alto/Protect AI、Cisco/Robust Intelligence；2026 年还有 CrowdStrike/Fiddler + Dreadnode、Okta/Permiso、OpenAI/Promptfoo、Vanta/Pillar），同时新一波厂商瞄准智能体特有的攻击面（MCP 投毒、杀伤链）——而攻击面随着智能体每一项新能力的出现不断扩大。
 
 - **以明确的信任边界进行架构设计**：将所有外部内容、第三方工具/MCP 服务器以及每个权限级别都视为位于敌意边界之外，并将承重的控制*放在*这些边界上——这是把标准的零信任思维应用到智能体上，它之所以有效，是因为它依赖的是可以解决的问题（遏制被攻破的组件），而不是无法解决的问题（阻止注入）。
 - **大多数智能体安全失败源于错误配置，而非平台漏洞**（责任共担模型）：构建安全智能体所需的原语基本都已存在；失败来自没有应用它们——这使得安全的*架构与配置*成为团队的核心学科，而不仅仅是一次工具采购。
 - **安全限制的是信任，而非能力**——它是企业自主性的门槛因素，这就是为什么 2026 年的“自主”智能体出于必要是半自主的，也是为什么这里的进展（哪怕是“更好地管理无法解决的问题”这种不起眼的进展）所释放的自主性，是任何单纯的能力提升都无法做到的。
 
-*目标篇幅：7,000 词。本节：2026 年 11 月更新后约 8,300 词（近似值，通过 `wc` 统计）。*
+*目标篇幅：7,000 词。本节：2026 年 12 月更新后约 9,600 词（近似值，通过 `wc` 统计）。*
 
 ## 参考来源（2026 年 11 月更新）
 
@@ -395,3 +419,24 @@ AI/智能体安全是一个快速增长、快速整合的市场——老牌厂�
 - https://businesswire.com/news/home/20250916577598/en/CrowdStrike-to-Acquire-Pangea-to-Secure-Every-Layer-of-Enterprise-AI
 - https://techcrunch.com/2026/07/30/okta-buys-ai-security-startup-permiso-source-says-for-about-200m/
 - https://thenextweb.com/news/cyera-oasis-security-1bn-ai-agent-identity-acquisition
+
+## 参考来源（2026 年 12 月更新）
+
+- https://nvd.nist.gov/vuln/detail/CVE-2026-75130
+- https://context7.com/guides/contextcrush
+- https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-launch-path-rce-opencode-copilot-20261/
+- https://labs.cloudsecurityalliance.org/research/csa-research-note-bragjack-browser-ai-agent-hijack-20260922/
+- https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-120779/
+- https://siliconangle.com/2026/11/03/crowdstrike-to-acquire-cybersecurity-startups-fiddler-ai-dreadnode-for-reported-495m/
+- https://www.csoonline.com/article/4244500/crowdstrike-to-acquire-fiddler-dreadnode-to-extend-ai-security-across-agent-lifecycle.html
+- https://www.govinfosecurity.com/vanta-buys-pillar-to-tie-ai-governance-to-real-time-controls-a-33367
+- https://dealroom.co/news/170902-vanta-to-buy-israels-pillar-for-150m-to-police-ai-agents/
+- https://siliconangle.com/2026/06/29/straiker-lands-64m-defend-enterprise-ai-agents-attack/
+- https://letsdatascience.com/news/whitematter-raises-20-million-series-a-for-ai-agent-security-47e2b339
+- https://unite.ai/metano-raises-12m-seed-to-secure-ai-agents-across-the-enterprise
+- https://www.okta.com/newsroom/press-releases/okta-signs-definitive-agreement-to-acquire-permiso-security/
+- https://techintelpro.com/news/ai/agentic-ai/cyera-completes-1-billion-acquisition-of-oasis-security
+- https://petri.com/top-10-microsoft-ignite-2026-announcements/
+- https://virtualizationreview.com/articles/2026/11/17/microsoft-ignite-2026-top-azure-announcements-for-enterprise-it.aspx
+- https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-caisi-ai-agent-standards-compliance-2/
+- https://genai.owasp.org/resource/owasp-top-10-for-agentic-application

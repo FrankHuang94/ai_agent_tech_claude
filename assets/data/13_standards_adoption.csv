@@ -6,7 +6,7 @@ SPIFFE/SVID,machine identity,7,adopted
 MCP OAuth (spec-required; hardened 2026-07-28),agent-server auth,7,emerging
 XAA / ID-JAG (MCP Enterprise-Managed Auth),cross-app agent auth,5,emerging
 Microsoft Entra Agent ID (GA 2026),agent identity,6,emerging
-AP2 (agent payments; now FIDO),payments,3,proposed
+AP2 (agent payments; FIDO; live in Gemini),payments,4,emerging
 Universal Commerce Protocol (UCP),commerce,3,proposed
 Agentic Commerce Protocol,commerce,3,proposed
 x402 (HTTP 402 stablecoin),micropayments,3,proposed

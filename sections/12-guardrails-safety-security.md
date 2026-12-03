@@ -2,8 +2,8 @@
 
 *The highest-severity bottleneck. Prompt injection, data exfiltration, permissioning, and
 sandboxing — why security is the gating factor for enterprise agent autonomy, and why it is
-unsolved. Target: 7,000 words. Snapshot July 22, 2026; updated for developments through
-early November 2026.*
+unsolved. Target: 7,000 words. Snapshot July 22, 2026; current as of early December 2026
+(November and December 2026 updates).*
 
 ---
 
@@ -39,6 +39,73 @@ about what happens when that manipulation is given autonomy): the risks transfor
 hijacking produces bad output" into "goal hijacking produces bad *actions*" — memory corruption,
 unsafe autonomous operations, tool manipulation, multi-step agent kill chains. The capability that
 makes agents valuable (acting on the world) is exactly what makes their compromise dangerous.
+
+---
+
+## What changed since November 2026 (December 2026 update)
+
+The month did not change the thesis. Prompt injection is still unsolved, and everything that
+shipped was a containment control, not a fix. Three things are worth recording. **Platform vendors
+began shipping MCP-specific controls:** at Ignite, Microsoft previewed an MCP Firewall and a
+continuously updated agent risk score. **Consolidation continued, and a compliance vendor joined
+the buyers** (Vanta/Pillar). It also turned out that the two July identity deals had already
+closed in August and September. **The CVE record for agent tooling filled in.** The Context7 CVE
+cited in the November update is now confirmed in NVD, and one detail of that entry is corrected
+below.
+
+- **Jun 29, 2026 (missed in November)** — **Straiker** raised a $64M Series A ($85M in total), led by
+  Marathon Management Partners, to discover, test and monitor enterprise agents *(official;
+  [SiliconANGLE](https://siliconangle.com/2026/06/29/straiker-lands-64m-defend-enterprise-ai-agents-attack/))*.
+- **Aug 26 / Sep 4, 2026 (correction)** — **Okta closed Permiso** on Aug 26, and **Cyera announced the
+  completion of its ~$1B Oasis deal** on Sep 4. Oasis now runs as "Cyera Identity" (see §13). The
+  November update had described both as pending *(official; [Okta](https://www.okta.com/newsroom/press-releases/okta-signs-definitive-agreement-to-acquire-permiso-security/),
+  [TechIntelPro/Business Wire](https://techintelpro.com/news/ai/agentic-ai/cyera-completes-1-billion-acquisition-of-oasis-security))*.
+- **Sep 2026 (missed)** — **"BragJack"**: a single ordinary-looking browser extension could hijack the
+  built-in AI agents of five agentic browsers, including Claude in Chrome, with no conventional
+  injection payload *(inferred; [CSA research note](https://labs.cloudsecurityalliance.org/research/csa-research-note-bragjack-browser-ai-agent-hijack-20260922/))*.
+- **Oct 22, 2026 (missed)** — **CVE-2026-103572** (GitHub Copilot for Visual Studio/SSMS): a
+  prompt-injected agent wrote to `.mcp.json.` with a trailing dot. That passed the string-based file
+  protection, and Windows then saved the write to the protected `.mcp.json`. The same research note
+  describes an **opencode** flaw in which a remote MCP server planted a PowerShell subexpression in
+  the OAuth endpoint it advertised. That flaw was fixed on Sep 28 with no advisory or CVE *(inferred;
+  [CSA research note](https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-launch-path-rce-opencode-copilot-20261/))*.
+- **Nov 3, 2026 onward** — CrowdStrike's Fiddler and Dreadnode deals are **signed, not closed**. Both are
+  expected to close in CrowdStrike's fiscal Q4 2027, which ends in January 2027. The WSJ split was about
+  $400M for Fiddler and $95M for Dreadnode *(official for timing; price inferred;
+  [SiliconANGLE](https://siliconangle.com/2026/11/03/crowdstrike-to-acquire-cybersecurity-startups-fiddler-ai-dreadnode-for-reported-495m/))*.
+- **Nov 9, 2026** — **Vanta agreed to acquire Pillar Security**, which does AI and agent discovery,
+  adversarial testing and runtime protection. A reported ~$150M price was disputed by Vanta, which did
+  not give one. Runtime enforcement of agent actions is slated for summer 2027 *(official for the deal;
+  [GovInfoSecurity](https://www.govinfosecurity.com/vanta-buys-pillar-to-tie-ai-governance-to-real-time-controls-a-33367))*.
+- **Nov 10, 2026** — **CVE-2026-120779** (VS Code): an attacker who controlled a remote MCP server could
+  get code to run if the user connected to it and clicked a crafted notification link. It is fixed in
+  1.145.3. This is code injection rather than prompt injection, but the MCP connection is again the
+  way in *(inferred; [Brandefense](https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-120779/))*.
+- **Nov 10–19, 2026** — Early-stage rounds for agent-security startups continued: WhiteMatter raised a
+  $20M Series A and Metano a $12M seed led by Sierra Ventures *(inferred;
+  [Let's Data Science](https://letsdatascience.com/news/whitematter-raises-20-million-series-a-for-ai-agent-security-47e2b339),
+  [Unite.AI](https://unite.ai/metano-raises-12m-seed-to-secure-ai-agents-across-the-enterprise))*.
+- **Nov 17–20, 2026 (Ignite)** — Microsoft previewed an **MCP Firewall** in Entra Global Secure Access.
+  It enforces policy on agent traffic to MCP servers, tools and resources. Microsoft also previewed
+  **Dynamic Agent Risk** in Agent 365, a risk score combining Entra, Defender and Purview signals, and
+  Intune policies that put supported local agents into managed execution environments *(official,
+  preview; [Petri](https://petri.com/top-10-microsoft-ignite-2026-announcements/),
+  [Virtualization Review](https://virtualizationreview.com/articles/2026/11/17/microsoft-ignite-2026-top-azure-announcements-for-enterprise-it.aspx))*.
+- **Re-check: CVE-2026-75130** — Now confirmed in NVD. VulnCheck published it on Aug 18, 2026; it scores
+  9.0 under CVSS 3.1 but 6.4 under CVSS 4.0. Context7's own write-up ("ContextCrush") says Noma
+  Security reported the flaw and that Upstash deployed a server-side fix on Feb 23, 2026. The CVE
+  record lists no fixed version. The November entry's "regression of an earlier fix" could not be
+  confirmed and has been removed *(official; [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-75130),
+  [Context7](https://context7.com/guides/contextcrush))*.
+- **Unchanged** — No agent-specific EU AI Act guidance and no NIST/CAISI agent deliverable appeared in
+  the window. The agent SP 800-53 overlays (COSAiS) are still in development, and the November note's
+  Q4 2026 target for an interoperability profile could not be reconfirmed. OWASP's Agentic Top 10 is
+  still the December 2025 edition *(inferred; [CSA research note](https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-caisi-ai-agent-standards-compliance-2/),
+  [OWASP](https://genai.owasp.org/resource/owasp-top-10-for-agentic-application))*.
+
+**Net read:** agent containment is moving into the big platforms' identity, network and endpoint
+stacks. The MCP connection itself (configuration files, launch paths, OAuth discovery) is now
+attracting CVEs alongside prompt injection.
 
 ---
 
@@ -84,10 +151,12 @@ missed are included and marked.
   1–2, OWASP took in a donated **Agent Control Standard** *(inferred; [CSA research note](https://labs.cloudsecurityalliance.org/research/csa-research-note-owasp-genai-top10-2026-agent-control-stand/))*.
 - **Aug 4, 2026** — **Obsidian Security** raised an $85M Series D at a $1.1B valuation to expand its
   AI-agent security business *(official; [Obsidian](https://www.obsidiansecurity.com/news/unlocking-ai-potential-securely))*.
-- **Aug 2026** — **CVE-2026-75130**: a prompt injection in the Context7 MCP documentation server
+- **Aug 18, 2026** — **CVE-2026-75130**: a prompt injection in the Context7 MCP documentation server
   (versions ≤2.1.2) that passes third-party "custom instructions" to the agent unsanitized. Its
-  documented impact is `.env` credential theft and file deletion; it is rated 9.0 under CVSS 3.1
-  and reportedly a regression of an earlier fix. A textbook MCP-poisoning case *(inferred;
+  documented impact is `.env` credential theft and file deletion. NVD rates it 9.0 under CVSS 3.1
+  and 6.4 under CVSS 4.0. Noma Security first reported the issue ("ContextCrush"), and Upstash says
+  it deployed a fix in February 2026. A textbook MCP-poisoning case *(official per NVD; corrected in
+  the December update; [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-75130),
   [SentinelOne](https://www.sentinelone.com/vulnerability-database/cve-2026-75130/))*.
 - **Oct 8, 2026** — **Rein Security** raised a $25M Series A ($35M in total) to secure enterprise-built
   agents *(official; [PR Newswire](https://www.prnewswire.com/news-releases/rein-security-raises-25-million-to-secure-the-ai-agents-enterprises-build-and-stop-the-ones-that-attack-them-302901591.html))*.
@@ -270,7 +339,10 @@ Beyond the abstract, the concrete agent attack patterns security teams defend ag
   to untrusted MCP servers grows with it — a newer, agent-specific attack surface. By late 2026 this
   was no longer theoretical: MCP servers were drawing critical-rated prompt-injection CVEs (e.g.
   CVE-2026-75130 in the Context7 documentation server, which enabled `.env` credential theft), and
-  the NSA issued dedicated MCP security guidance (June 2026).
+  the NSA issued dedicated MCP security guidance (June 2026). By November 2026 the MCP connection
+  itself was drawing CVEs, through client configuration files and launch paths (Copilot's
+  `.mcp.json` bypass, a VS Code MCP flaw). Platform vendors had started shipping MCP-specific
+  network controls in response, such as Microsoft's MCP Firewall preview.
 - **Memory poisoning** — injection writes a false or malicious "fact" into the agent's long-term
   memory (§03), corrupting all future sessions — a persistent compromise, not a one-shot.
 - **Multi-step / multi-agent kill chains** — a compromise propagates across an agent's steps or
@@ -365,24 +437,26 @@ security. The players span **AI-security-native vendors**, **guardrail/runtime-d
 | **Lakera (Check Point)** | Runtime guardrails | shipped-reliable | Prompt-injection/policy defense | Acquired by Check Point, Nov 2025 (official) | Runtime injection detection; Gandalf red-team data | Prisma AIRS, HiddenLayer |
 | **Protect AI (Palo Alto)** | AI security platform | shipped-reliable | MLSecOps, model security | Acquired by Palo Alto (official) | Full ML/AI security lifecycle; now Prisma AIRS | Robust Intelligence, HiddenLayer |
 | **Robust Intelligence (Cisco)** | AI security | shipped-reliable | AI validation/firewall | Acquired by Cisco; now Cisco AI Defense (official) | AI firewall/validation, enterprise scale | Protect AI, Lakera |
-| **CrowdStrike (Pangea; Fiddler AI + Dreadnode pending)** | Incumbent platform | shipped-reliable | AI detection/response, agent observability, AI red-team | Pangea acquired 2025; Fiddler + Dreadnode deal announced Nov 3, 2026, ~$495M reported (official deal; inferred price) | Endpoint-incumbent agent runtime + "AI Kill Switch" | Palo Alto Prisma AIRS, Cisco AI Defense |
+| **CrowdStrike (Pangea; Fiddler AI + Dreadnode pending)** | Incumbent platform | shipped-reliable | AI detection/response, agent observability, AI red-team | Pangea acquired 2025; Fiddler + Dreadnode deal announced Nov 3, 2026, ~$495M reported, expected to close by Jan 2027 (official deal; inferred price) | Endpoint-incumbent agent runtime + "AI Kill Switch" | Palo Alto Prisma AIRS, Cisco AI Defense |
 | **HiddenLayer** | AI security | shipped-reliable | Model/AI threat detection | AI detection & response (inferred) | Model-focused threat detection | Protect AI, Lakera |
 | **Zenity** | Agent security | shipped-reliable | Agentic app security/governance | Agent-focused (inferred) | Security & governance for enterprise agents/copilots | Wiz, Straiker |
 | **Wiz (AI-SPM)** | Cloud/AI posture | shipped-reliable | AI security posture mgmt | Wiz platform (official) | AI-SPM within cloud security | Palo Alto, orca |
 | **Cisco AI Defense** | Incumbent platform | shipped-reliable | Runtime AI protection | Cisco (official) | Enterprise network + AI defense | Palo Alto Prisma AIRS |
 | **Palo Alto Prisma AIRS** | Incumbent platform | shipped-reliable | AI runtime security | Palo Alto (official) | Integrated AI security in Prisma | Cisco AI Defense |
+| **Microsoft (Agent 365 / Entra / Defender)** | Incumbent platform | demoed-brittle | Agent-aware network and risk controls | MCP Firewall (Entra Global Secure Access) and Dynamic Agent Risk previewed at Ignite, Nov 2026 (official) | MCP policy enforcement plus a cross-signal agent risk score inside the identity/endpoint stack | CrowdStrike, Palo Alto Prisma AIRS |
 | **Mindgard** | AI red-teaming | shipped-reliable | Offensive AI testing | Automated red-team (inferred) | Continuous AI red-teaming | Lakera, garak |
 | **Promptfoo (OpenAI)** | AI red-teaming / evals | shipped-reliable | Open red-team + eval harness | Acquired by OpenAI, Mar 2026 (inferred) | Widely used OSS red-team harness, now lab-owned | garak, Mindgard, Dreadnode |
 | **Obsidian Security** | SaaS / agent security | shipped-reliable | SaaS + AI-agent posture and threat detection | $85M Series D at $1.1B, Aug 2026 (official) | Agent security from the SaaS-identity side | Zenity, Wiz |
-| **Straiker / newer agent-sec (Rein, Geordie)** | Agent runtime security | demoed-brittle | Agentic runtime defense | Agent kill-chain focus; Rein $25M Series A Oct 2026 (official), Geordie $30M Series A May 2026 (inferred) | Full-chain agent telemetry and agent governance | Zenity, Lakera |
+| **Straiker / newer agent-sec (Rein, Geordie)** | Agent runtime security | demoed-brittle | Agentic runtime defense | Agent kill-chain focus; Straiker $64M Series A Jun 2026 (official), Rein $25M Series A Oct 2026 (official), Geordie $30M Series A May 2026 (inferred) | Full-chain agent telemetry and agent governance | Zenity, Lakera |
+| **Pillar Security (Vanta; pending)** | Agent security | shipped-reliable | AI/agent discovery, red-teaming, runtime protection | Vanta definitive agreement Nov 9, 2026; ~$150M reported but disputed (official deal) | Ties compliance governance (Vanta) to runtime agent controls | Zenity, Straiker |
 | **garak (OSS)** | Red-team scanner | shipped-reliable | LLM vulnerability scanning | Open-source (official) | Free LLM vuln/red-team scanner | Mindgard |
 | **NeMo Guardrails / Guardrails AI** | OSS guardrails | shipped-reliable | Programmable guardrails | NVIDIA / Guardrails AI (official) | Open, composable output/policy guardrails | Lakera, LLM Guard |
 | **LLM Guard (Protect AI)** | OSS guardrails | shipped-reliable | Input/output filtering | OSS (official) | Open-source guardrail toolkit | Guardrails AI, NeMo |
 | **OWASP (GenAI/Agentic Top 10)** | Standard/framework | shipped-reliable | Risk taxonomy | Community (official); LLM Top 10 2026 edition Aug 2026 and donated Agent Control Standard Sep 2026 (inferred) | The canonical agent-risk taxonomy | (none — standard) |
 | **Model-vendor safety (Anthropic/OpenAI/Google)** | Native | shipped-reliable | Built-in safety + injection robustness | Vendor safety teams (official); labs now buying security teams (OpenAI/Promptfoo, Anthropic/Opaque, Cohere/AISLE LOI; inferred) | Instruction hierarchy, robustness training | each other |
 
-That is eighteen entries after the November 2026 update. The structural read, visible in the
-trend chart:
+That is twenty entries after the December 2026 update, which added Microsoft and Pillar Security.
+The structural read, visible in the trend chart:
 
 ![AI/agent security: rising vulnerabilities and a consolidating market](../assets/charts/12_incident_trend.png)
 
@@ -390,12 +464,17 @@ trend chart:
 (Okta/Permiso, Cyera/Oasis, Anthropic/Opaque, CrowdStrike/Fiddler + Dreadnode); the disclosure
 tally for the half-year is not yet complete (inferred).*
 
+*Dec 2026 update: 2026-H2 now runs to early December and adds Vanta/Pillar (12 cumulative).
+Okta/Permiso and Cyera/Oasis have closed; CrowdStrike/Fiddler + Dreadnode and Vanta/Pillar are
+signed but not yet closed (inferred).*
+
 **AI security is consolidating into mainstream enterprise security** — Check Point bought Lakera,
 Palo Alto bought Protect AI, Cisco bought Robust Intelligence, all within about two years — because
 the security incumbents recognize AI/agent security as a category they must own, and it's faster to
 acquire the specialists than build. The second half of 2026 widened the buyer pool. Endpoint
 (CrowdStrike/Fiddler + Dreadnode, Nov 2026) and identity/data-security incumbents (Okta/Permiso,
-Cyera/Oasis, Jul 2026; §13) joined in, and so did the frontier labs themselves (OpenAI/Promptfoo,
+Cyera/Oasis, announced Jul 2026 and closed by September; §13) joined in. So did compliance
+platforms (Vanta/Pillar, Nov 2026) and the frontier labs themselves (OpenAI/Promptfoo,
 Anthropic/Opaque, Cohere/AISLE). Meanwhile vulnerability disclosures climb as agents gain the
 ability to act, and a newer wave of *agent-specific* security startups (Zenity, Straiker) targets
 the 2026 agentic surface (tool manipulation, MCP poisoning, kill chains) that the earlier
@@ -500,7 +579,8 @@ regime that shapes enterprise deployment:
   moved standalone (Annex III) high-risk obligations to **Dec 2, 2027** and product-embedded
   (Annex I) obligations to **Aug 2, 2028**. Transparency duties were not deferred. For agent
   deployers the binding high-risk deadline is now about a year further out, but GPAI-level
-  scrutiny of the underlying models is live.
+  scrutiny of the underlying models is live. *Dec 2026:* no agent-specific Commission guidance
+  appeared in the window, and the Annex III date is now one year away.
 - **Sector regulation.** Financial services, healthcare (HIPAA), and other regulated sectors impose
   data-handling, audit, and accountability requirements that agents processing sensitive data must
   meet — driving the demand for auditable, permission-scoped, human-overseen agent architectures.
@@ -563,7 +643,8 @@ agent-specific attacks (MCP poisoning, kill chains) emerged, the market consolid
 security, and — crucially — the field internalized that **prompt injection is not getting solved, so
 the answer is assume-compromise architecture**. In the second half of 2026, MCP-server CVEs and
 coding-agent secret leaks became routine disclosures, and the acquirers broadened to endpoint,
-identity, and frontier-lab buyers. The arc is sobering: security is the one layer where
+identity, compliance and frontier-lab buyers. By December, MCP-specific controls were shipping
+inside the identity and network stack (Microsoft's MCP Firewall preview). The arc is sobering: security is the one layer where
 the trajectory is *not* toward a solution but toward *managing an unsolvable problem better* — which
 is a different and harder kind of progress than the capability layers enjoy.
 
@@ -695,22 +776,29 @@ via a legitimate-looking tool call.
   limit-blast-radius architecture. This is the single most important, most durable security fact.
   — *Nov 2026: confirmed. No robust fix has appeared. Joint UK AISI/CAISI testing hijacked every one
   of 13 frontier models at least once, and coding-agent and MCP injection disclosures kept coming.*
+  — *Dec 2026: still confirmed. The new controls are containment (MCP Firewall, managed execution
+  for local agents), and a prompt-injected Copilot agent was shown bypassing its own `.mcp.json`
+  protection.*
 - **Architectural defenses (scoping, gating, egress) become standard practice** *(inferred; high
   confidence).* The trifecta framing and least-privilege scoping move from expert knowledge into
   default agent-design practice, because they're the only defenses that work against an unsolvable
   attack. — *Nov 2026: partly. These controls are moving into protocols and products (MCP 2026-07-28
   hardening, CrowdStrike's agent kill switch, Okta's agent gateway), but configuration is still
-  left to the deploying team.*
+  left to the deploying team.* — *Dec 2026: further along. Microsoft previewed egress-style MCP
+  policy (MCP Firewall) and Intune-managed execution environments for local agents.*
 - **Agent-specific security tooling matures** *(inferred; medium-high confidence).* Tooling for the
   2026 agentic surface (MCP poisoning, tool manipulation, kill chains, full-chain telemetry) grows;
   the earlier LLM-focused guardrails extend into agent-runtime security. — *Nov 2026: confirmed.
   Agent-runtime and agent-observability vendors raised large rounds (Obsidian at $1.1B, Rein) or were
-  bought (Fiddler, Dreadnode).*
+  bought (Fiddler, Dreadnode).* — *Dec 2026: confirmed. Straiker's $64M Series A (June) and Vanta's
+  agreement to buy Pillar (Nov) add to the pattern, and seed rounds continue.*
 - **Security incumbents own AI security** *(official trend; high confidence).* The
   Lakera/Protect AI/Robust Intelligence acquisitions signal that AI security folds into mainstream
   enterprise security platforms; standalone AI-security startups get acquired or specialize on the
   agentic edge. — *Nov 2026: confirmed and broadened. CrowdStrike, Okta, Cyera, SailPoint and the
-  frontier labs (OpenAI, Anthropic, Cohere) all bought AI or agent-security teams in 2026.*
+  frontier labs (OpenAI, Anthropic, Cohere) all bought AI or agent-security teams in 2026.* —
+  *Dec 2026: Okta/Permiso and Cyera/Oasis have closed, a compliance platform (Vanta) joined the
+  buyers, and CrowdStrike expects its two deals to close by January 2027.*
 - **Security remains the enterprise-autonomy gate** *(inferred; high confidence).* Until injection
   is meaningfully more defensible, high-stakes *unattended* autonomy stays gated by the need for
   human oversight and blast-radius limitation — semi-autonomous, not autonomous, for consequential
@@ -718,7 +806,9 @@ via a legitimate-looking tool call.
 - **New (Nov 2026): MCP-server supply chain becomes a CVE-tracked category** *(inferred; medium-high
   confidence).* Expect coding-agent and MCP prompt-injection flaws to get routine CVE assignment and
   scanner coverage through 2027. Registries and gateways will compete on server vetting and
-  signing.
+  signing. — *Dec 2026: on track. CVE-2026-75130 is confirmed in NVD, and Copilot (CVE-2026-103572)
+  and VS Code (CVE-2026-120779) drew MCP-path CVEs. Coverage is uneven, though: opencode fixed an
+  MCP OAuth code-execution flaw with no CVE.*
 - **New (Nov 2026): Frontier labs internalize security tooling** *(inferred; medium confidence).*
   After OpenAI/Promptfoo, Anthropic/Opaque and Cohere/AISLE, more security capability is likely to
   ship inside model platforms (red-teaming, confidential inference, agent policy). That squeezes
@@ -727,7 +817,8 @@ via a legitimate-looking tool call.
   inferred effect).* EU GPAI enforcement has been live since Aug 2026, but high-risk obligations
   were deferred to Dec 2027/Aug 2028. NIST/CAISI agent deliverables (an interoperability profile,
   SP 800-53 overlays) are due from late 2026. Agent-specific compliance requirements are therefore
-  a 2027 story.
+  a 2027 story. — *Dec 2026: no NIST/CAISI agent deliverable has appeared yet, and the EU added no
+  agent-specific guidance in the window.*
 
 ---
 
@@ -803,7 +894,7 @@ enterprise can go in the near term. Progress here — even the un-glamorous prog
   identity, §13) is the heart of the defense; **monitoring** (§11) is a security control.
 - The market is **consolidating into mainstream security** (Check Point/Lakera, Palo Alto/Protect
   AI, Cisco/Robust Intelligence; in 2026 also CrowdStrike/Fiddler + Dreadnode, Okta/Permiso,
-  OpenAI/Promptfoo), with a newer wave targeting the agent-specific surface (MCP poisoning, kill
+  OpenAI/Promptfoo, Vanta/Pillar), with a newer wave targeting the agent-specific surface (MCP poisoning, kill
   chains) — while the attack surface expands with every new agent capability.
 
 - **Architect with explicit trust boundaries**: treat all external content, third-party tools/MCP
@@ -820,7 +911,7 @@ enterprise can go in the near term. Progress here — even the un-glamorous prog
   un-glamorous "manage the unsolvable problem better" kind) unlocks autonomy no capability gain alone
   can.
 
-*Word count target: 7,000. This section: ~8,300 after the November 2026 update (approx., via `wc`).*
+*Word count target: 7,000. This section: ~9,600 after the December 2026 update (approx., via `wc`).*
 
 ## Sources (November 2026 update)
 
@@ -847,3 +938,24 @@ enterprise can go in the near term. Progress here — even the un-glamorous prog
 - https://businesswire.com/news/home/20250916577598/en/CrowdStrike-to-Acquire-Pangea-to-Secure-Every-Layer-of-Enterprise-AI
 - https://techcrunch.com/2026/07/30/okta-buys-ai-security-startup-permiso-source-says-for-about-200m/
 - https://thenextweb.com/news/cyera-oasis-security-1bn-ai-agent-identity-acquisition
+
+## Sources (December 2026 update)
+
+- https://nvd.nist.gov/vuln/detail/CVE-2026-75130
+- https://context7.com/guides/contextcrush
+- https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-launch-path-rce-opencode-copilot-20261/
+- https://labs.cloudsecurityalliance.org/research/csa-research-note-bragjack-browser-ai-agent-hijack-20260922/
+- https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-120779/
+- https://siliconangle.com/2026/11/03/crowdstrike-to-acquire-cybersecurity-startups-fiddler-ai-dreadnode-for-reported-495m/
+- https://www.csoonline.com/article/4244500/crowdstrike-to-acquire-fiddler-dreadnode-to-extend-ai-security-across-agent-lifecycle.html
+- https://www.govinfosecurity.com/vanta-buys-pillar-to-tie-ai-governance-to-real-time-controls-a-33367
+- https://dealroom.co/news/170902-vanta-to-buy-israels-pillar-for-150m-to-police-ai-agents/
+- https://siliconangle.com/2026/06/29/straiker-lands-64m-defend-enterprise-ai-agents-attack/
+- https://letsdatascience.com/news/whitematter-raises-20-million-series-a-for-ai-agent-security-47e2b339
+- https://unite.ai/metano-raises-12m-seed-to-secure-ai-agents-across-the-enterprise
+- https://www.okta.com/newsroom/press-releases/okta-signs-definitive-agreement-to-acquire-permiso-security/
+- https://techintelpro.com/news/ai/agentic-ai/cyera-completes-1-billion-acquisition-of-oasis-security
+- https://petri.com/top-10-microsoft-ignite-2026-announcements/
+- https://virtualizationreview.com/articles/2026/11/17/microsoft-ignite-2026-top-azure-announcements-for-enterprise-it.aspx
+- https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-caisi-ai-agent-standards-compliance-2/
+- https://genai.owasp.org/resource/owasp-top-10-for-agentic-application

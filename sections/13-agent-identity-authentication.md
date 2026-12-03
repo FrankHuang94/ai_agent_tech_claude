@@ -2,7 +2,7 @@
 
 *How agents act on your behalf without holding your password. OAuth-for-agents, delegated
 credentials, agentic payments, and permission-scoping standards. Target: 5,500 words. Snapshot
-July 22, 2026; updated for developments through early November 2026.*
+July 22, 2026; current as of early December 2026 (November and December 2026 updates).*
 
 ---
 
@@ -32,6 +32,71 @@ are where "the agent can technically do it" becomes "the agent is allowed to do 
 accountably."** And the honest state is that the field is still assembling this layer from
 web-authentication standards not designed for agents, while inventing the agent-native pieces that
 don't exist yet.
+
+---
+
+## What changed since November 2026 (December 2026 update)
+
+The holiday season produced the first mainstream agent-checkout products. Both run on card-network
+tokens, and in both a human confirms or caps each purchase. OpenAI returned to in-chat payment with
+ChatGPT Wallet eight months after pulling Instant Checkout. Google switched on AP2-based checkout in
+Gemini, AP2's first large consumer deployment. On the identity side, Microsoft extended Entra Agent
+ID to locally running coding agents, and both July non-human-identity deals had in fact closed by
+early September. Standards were quiet: there was no new MCP spec release, and no IETF working group
+adopted an agent-auth draft.
+
+- **Apr 30, 2026 (missed in July and November)** — AWS made **On-Behalf-Of token exchange** generally
+  available in Bedrock AgentCore Identity (14 Regions). A hyperscaler agent runtime now ships the
+  scope-narrowing exchange described below. In June AWS added credential providers backed by Secrets
+  Manager *(official; [AWS What's New](https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-bedrock-agentcore),
+  [AWS What's New](https://aws.amazon.com/about-aws/whats-new/2026/06/agentcore-identity-secrets-manager/))*.
+- **Aug 26 / Sep 4, 2026 (correction)** — **Okta closed Permiso** on Aug 26, and **Cyera announced the
+  completion of its ~$1B Oasis deal** on Sep 4. Oasis now operates as **Cyera Identity**. The November
+  update had described both deals as pending *(official; [Okta](https://www.okta.com/newsroom/press-releases/okta-signs-definitive-agreement-to-acquire-permiso-security/),
+  [TechIntelPro/Business Wire](https://techintelpro.com/news/ai/agentic-ai/cyera-completes-1-billion-acquisition-of-oasis-security))*.
+- **Oct 2026 (missed)** — A remote MCP server could plant a PowerShell subexpression in the OAuth
+  authorization endpoint it advertised and get code to run in the **opencode** client. It was fixed on
+  Sep 28, with no CVE. OAuth discovery metadata from an untrusted server is attack surface *(inferred;
+  [CSA research note](https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-launch-path-rce-opencode-copilot-20261/))*.
+- **Nov 13, 2026** — OpenAI launched **ChatGPT Wallet**, which lets its "dots" agents pay with eligible
+  American Express, Chase, Mastercard and Visa cards. It is open first to US Pro users. Agents and
+  merchants do not see card details, and each purchase needs biometric approval (Face ID or Touch ID)
+  *(official; [OpenAI](https://openai.com/blog/introducing-chatgpt-wallet),
+  [OpenAI Help](https://help.openai.com/en/articles/20001654))*.
+- **Nov 17, 2026** — Google made **Tasks in Gemini** free in six countries. In the US it added checkout
+  through **Google Pay over AP2**, using Visa and Mastercard digital tokens. Users set a spending cap,
+  and Gemini asks for confirmation before buying unless the user has marked that routine action
+  "Always allow" *(official; [Unite.AI](https://unite.ai/google-makes-tasks-in-gemini-free-and-adds-calls-and-payments),
+  [Scalevise](https://scalevise.com/resources/gemini-google-pay-ap2-purchasing-controls/))*.
+- **Nov 17, 2026** — Visa opened its **Agentic Ready** program to merchants, payment service providers
+  and acquirers, with more than 140 initial participants including Adyen, Checkout.com, Fiserv,
+  PayPal, Stripe and Worldline. It is an assessment framework built on the Trusted Agent Protocol and
+  has no GA date *(official; [PPC Land](https://ppc.land/stripe-and-paypal-among-140-plus-firms-testing-visas-ai-agent-payments))*.
+- **Nov 17–20, 2026 (Ignite)** — Microsoft previewed **Entra Agent ID for discovered local agents**,
+  which covers 60 local agent types including OpenAI Codex, Claude Code and GitHub Copilot CLI. It
+  also previewed agent-aware controls in Entra Global Secure Access, including an MCP Firewall (§12)
+  *(official, preview; [Petri](https://petri.com/top-10-microsoft-ignite-2026-announcements/),
+  [Virtualization Review](https://virtualizationreview.com/articles/2026/11/17/microsoft-ignite-2026-top-azure-announcements-for-enterprise-it.aspx))*.
+- **Nov 27 / Dec 1, 2026** — Mastercard took Agent Pay beyond cards. It ran a UK Pay by Bank agent
+  pilot, then a proof of concept with Krungthai Bank in Thailand on PromptPay Request-to-Pay *(inferred;
+  [Yahoo Finance](https://finance.yahoo.com/technology/ai/articles/mastercard-krungthai-bank-expand-agentic-010000428.html))*.
+- **Cyber Week (Nov 24–30)** — Salesforce forecast that AI and agents would influence $75.8B of $357B
+  in global online sales (up 13%), and that about 20% of holiday traffic would be non-human. Adobe
+  forecast that AI-referred US retail traffic would rise about 130% over the season. Post-event figures
+  were not yet out on Dec 3. Last year Salesforce's forecast ($73B) overshot its reported result
+  ($67B), and its "AI-influenced" measure counts recommendations and chat assistance, not only
+  agent-completed checkout *(inferred; [Salesforce](https://salesforce.com/news/stories/cyber-week-ai-sales-2026),
+  [Adobe](https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record))*.
+- **x402** — No new monthly figure appeared, and on-chain analyses still disagree with each other. TRM
+  Labs puts genuinely agent-driven x402 volume at roughly $5–11K a month *(inferred;
+  [TRM Labs](https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain))*.
+- **Unchanged** — There was no MCP spec release in the window, so 2026-07-28 is still the latest. No
+  agent-specific OAuth draft has been adopted by an IETF working group *(inferred;
+  [MCP blog](https://blog.modelcontextprotocol.io/))*.
+
+**Net read:** agent payments are converging on card-network tokens with a human-present step
+(biometric approval or confirmation) or a user-set cap, rather than open-ended autonomous spending. Agent identity
+governance is spreading from cloud agents to the coding agents on developers' laptops.
 
 ---
 
@@ -139,6 +204,9 @@ delegation, agentic payments) where the stretch doesn't reach. The chart shows t
 *Nov 2026 update: MCP OAuth (hardened in the 2026-07-28 spec), Entra Agent ID (GA) and XAA/ID-JAG
 (stable MCP extension, three IdPs shipping) moved up; UCP added. Scores are analyst judgment (inferred).*
 
+*Dec 2026 update: AP2 moved from proposed to emerging because it is now live in Gemini checkout via
+Google Pay. Scores are analyst judgment (inferred).*
+
 The pattern is clear: **the reused web-auth foundations (OAuth 2.1, OIDC) are adopted and solid; the
 agent-native pieces (cross-app agent access, agent identity, agentic payments) are emerging or merely
 proposed.** The layer is being built by extending the solid foundation upward into new, contested
@@ -174,7 +242,9 @@ first-class identities in enterprise IAM**, governed, audited, and lifecycle-man
 service identities. By November 2026 this was GA, not preview. Entra Agent ID reached general
 availability in spring 2026, with Conditional Access and ID Protection for agents rolling out in
 Jul–Aug. Okta's Agent SSO (Sep 2026) gives XAA-capable agents a first-class identity within core
-SSO plans.
+SSO plans. At Ignite (Nov 2026) Microsoft previewed Entra Agent ID for *locally running* agents. It
+discovers 60 types of desktop and CLI agents (among them Codex, Claude Code and GitHub Copilot CLI) so
+they can be governed like cloud agents.
 
 ---
 
@@ -252,7 +322,9 @@ preserving scoped authority and audit. This is the kind of agent-native standard
 and its emergence is significant. As of November 2026 it has a concrete standards path: the IETF
 **Identity Assertion JWT Authorization Grant (ID-JAG)** draft underlies both Okta's XAA and the MCP
 **Enterprise-Managed Authorization** extension (stable since June 2026), and Auth0 and Descope
-shipped support by September. It is still a draft rather than an RFC, and still *emerging* rather
+shipped support by September. On the RFC 8693 side, AWS made On-Behalf-Of token exchange generally
+available in AgentCore Identity in April 2026, so scope-narrowing exchange now ships inside a
+hyperscaler agent runtime. ID-JAG is still a draft rather than an RFC, and still *emerging* rather
 than adopted, so the multi-hop problem remains one of the layer's genuinely hard, unsettled
 challenges. Cross-organization multi-hop
 (the §06 cross-org multi-agent dream) is harder still, because it involves trust across
@@ -278,11 +350,17 @@ and the agent (even if hijacked) cannot exceed that mandate. The competing propo
 *Nov 2026 update: UCP added. ACP lowered (Instant Checkout wound down), Mastercard raised (US + EU
 issuer enablement). Maturity scores are analyst judgment (inferred).*
 
+*Dec 2026 update: AP2 raised (live in Gemini/Google Pay checkout). Visa raised (Agentic Ready
+opened to 140+ merchants and PSPs, and its tokens sit behind both ChatGPT Wallet and Gemini
+checkout). Maturity scores are analyst judgment (inferred).*
+
 - **AP2 (Agent Payments Protocol)** — Google-originated (with payment networks), using signed
   *mandates* that cryptographically define what an agent is authorized to spend (amount, merchant,
   conditions), so the agent presents a verifiable authorization rather than holding your full
   payment credentials. Introduced in §06 as the payments layer of the interop stack. In April 2026
   Google **donated AP2 to the FIDO Alliance** and shipped v0.2 with "human-not-present" mandates.
+  In November 2026 it reached its first large consumer deployment. Gemini's Tasks now check out
+  through Google Pay over AP2, using Visa/Mastercard tokens and a spending cap the user sets.
 - **Universal Commerce Protocol (UCP)** — Google's open commerce/checkout protocol (Jan 2026). It
   carries AP2 for payment authorization and exposes A2A/MCP bindings, and is now the merchant-facing
   layer of Google's stack (Universal Cart, announced at I/O 2026). Mastercard has reportedly backed it.
@@ -292,21 +370,28 @@ issuer enablement). Maturity scores are analyst judgment (inferred).*
   controlled checkout, but in **March 2026 OpenAI wound down ChatGPT Instant Checkout** after weak
   uptake. ACP has since been refocused on merchant feeds and discovery, with merchants keeping
   their own checkout; the April 2026 spec added MCP compatibility. Stripe's Shared Payment Tokens
-  remain the delegated-credential piece.
+  remain the delegated-credential piece. OpenAI came back to the payment step in November 2026 with
+  **ChatGPT Wallet**, in which its agents pay with network tokens from eligible Amex, Chase,
+  Mastercard and Visa cards after biometric approval of each purchase. Launch materials describe the
+  network tokens; how Wallet relates to ACP is not stated.
 - **x402** — Coinbase's revival of the dormant HTTP 402 "Payment Required" status code for
   *stablecoin micropayments*, enabling agents (and services) to pay per-request with crypto —
   attractive for agent-to-agent and API micropayments where traditional card rails are too heavy.
   It is now governed by an x402 Foundation hosted at the Linux Foundation, with Cloudflare and AWS
   CloudFront edge support and (Nov 2026) Block's Lightning support. Analysts warn, though, that most
   on-chain "transactions" are protocol signaling and that real commercial volume is small and
-  falling.
+  falling. TRM Labs puts genuinely agent-driven volume at only about $5–11K a month (inferred).
 - **Card-network schemes** — Visa Intelligent Commerce and Mastercard Agent Pay, where the card
   networks issue *tokenized, agent-specific credentials* with spending controls, bringing the
   existing payment rails and trust infrastructure to agent commerce. Mastercard reports all US
   cardholders enabled since late 2025 and European issuers enabled at network level by mid-2026,
   plus a "Verifiable Intent" trust layer built with Google. Visa has an OpenAI partnership
   (June 2026) and agent signatures via its Trusted Agent Protocol on Cloudflare's Web Bot Auth, but
-  said in September 2026 that Intelligent Commerce was still being deployed.
+  said in September 2026 that Intelligent Commerce was still being deployed. In November 2026 Visa
+  opened its Agentic Ready program to merchants and PSPs (140+ initial participants, no GA date).
+  Visa and Mastercard tokens are the credentials behind both ChatGPT Wallet and Gemini's checkout.
+  Mastercard also began piloting agent payments from bank accounts (UK Pay by Bank; PromptPay in
+  Thailand).
 
 The competitive dynamic is a genuine land-grab: **card networks (Visa, Mastercard), platforms
 (OpenAI/Stripe, Google), and crypto (Coinbase) are all racing to be how agents pay**, and none is
@@ -321,7 +406,13 @@ into layers more than it picked a winner. Authorization/mandates (AP2, now at FI
 Verifiable Intent), merchant/checkout protocols (UCP, ACP), agent identification at the edge
 (Visa TAP / Web Bot Auth) and settlement rails (card tokens, x402) increasingly stack together
 instead of competing head-on. The flagship consumer checkout (ChatGPT Instant Checkout) was pulled
-for lack of conversions, a reminder that demand, not just trust, is a gate.
+for lack of conversions, a reminder that demand, not just trust, is a gate. *Dec 2026 read:* the
+holiday season brought agent checkout to the two largest assistants (ChatGPT Wallet, Gemini via
+AP2). Both use card-network tokens, and both keep a human in the loop through per-purchase
+biometric approval or confirmation, with user-set caps. That strengthens the card networks' position
+and makes "human-present" consent the default pattern. How much agent-completed spending this
+produced is not yet measured; Cyber Week's headline "AI-influenced" figures mostly count
+recommendations and assisted shopping.
 
 ---
 
@@ -336,10 +427,11 @@ favoring domains — but where agent-native startups are carving space.
 
 | Player | Category | Maturity | Focus | Notable (confidence) | Differentiator | Competitors |
 |---|---|---|---|---|---|---|
-| **Okta / Auth0** | Identity provider | shipped-reliable | Delegated agent auth | Cross App Access (XAA); Auth for GenAI; Agent SSO + Okta for AI Agents (Sep 2026); acquiring Permiso (~$200M reported, Jul 2026) (official) | Cross-app agent delegation; token vaulting; agent gateway | Microsoft Entra, WorkOS |
-| **Microsoft Entra Agent ID** | Identity provider | shipped-reliable | Agent as first-class identity | GA spring 2026 with Agent 365; Conditional Access/ID Protection for agents GA Jul–Aug 2026 (official) | Agents governed in enterprise IAM | Okta, Google |
+| **Okta / Auth0** | Identity provider | shipped-reliable | Delegated agent auth | Cross App Access (XAA); Auth for GenAI; Agent SSO + Okta for AI Agents (Sep 2026); acquired Permiso (~$200M reported; closed Aug 26, 2026) (official) | Cross-app agent delegation; token vaulting; agent gateway | Microsoft Entra, WorkOS |
+| **Microsoft Entra Agent ID** | Identity provider | shipped-reliable | Agent as first-class identity | GA spring 2026 with Agent 365; Conditional Access/ID Protection for agents GA Jul–Aug 2026; discovery of 60 local agent types in preview, Nov 2026 (official) | Agents governed in enterprise IAM | Okta, Google |
+| **AWS AgentCore Identity** | Identity provider | shipped-reliable | Agent credentials and delegation in AWS | On-Behalf-Of token exchange GA Apr 2026; Secrets Manager credential providers Jun 2026 (official) | Token vault + OBO exchange built into a hyperscaler agent runtime | Entra Agent ID, Okta / Auth0 |
 | **CyberArk (Palo Alto Networks)** | PAM / identity security | shipped-reliable | Privileged access for agent identities | ~$25B acquisition closed Feb 2026 (inferred) | Treats every agent as a privileged identity | Okta, SailPoint |
-| **Oasis Security (Cyera)** | NHI / agent identity | shipped-reliable | Non-human & agent access governance | Cyera acquiring for ~$1B, Jul 2026 (inferred) | NHI discovery + agent access management | Astrix (Cisco), Entro (SailPoint) |
+| **Oasis Security (now Cyera Identity)** | NHI / agent identity | shipped-reliable | Non-human & agent access governance | Cyera's ~$1B acquisition completed Sep 2026 (official) | NHI discovery + agent access management | Astrix (Cisco), Entro (SailPoint) |
 | **SGNL (CrowdStrike)** | Authorization | shipped-reliable | Context-aware runtime authorization | ~$740M acquisition announced Jan 2026 (official) | Zero-standing-privilege for human/machine/agent | Okta, CyberArk |
 | **WorkOS** | Identity infra | shipped-reliable | Auth infra for AI apps | Multi-hop delegation work (inferred) | Developer-first agent auth infra | Stytch, Descope |
 | **Stytch** | Auth infra | shipped-reliable | Agent/user auth | Agent auth features (inferred) | Embedded agent + user auth | WorkOS, Descope |
@@ -349,24 +441,25 @@ favoring domains — but where agent-native startups are carving space.
 | **ID-JAG / MCP Enterprise-Managed Authorization** | Standard | demoed-brittle | Cross-app agent delegation | IETF draft; MCP extension stable Jun 2026; Okta, Auth0, Descope support (inferred) | IdP-brokered agent access without per-app consent | RFC 8693 token exchange |
 | **NIST NCCoE agent identity project** | Standards/guidance | research-only | Reference architecture | Concept paper Feb 2026; 10 design tenets Oct 2026 (official) | Neutral government baseline for agent IAM | (none — guidance) |
 | **SPIFFE/SVID** | Standard | shipped-reliable | Machine identity | CNCF (official) | Workload/agent machine identity | client-credentials |
-| **AP2** | Payment standard | demoed-brittle | Agent payments | Google + networks; donated to FIDO Alliance, v0.2, Apr 2026 (inferred) | Signed spend mandates | ACP, card schemes |
+| **AP2** | Payment standard | demoed-brittle | Agent payments | Google + networks; donated to FIDO Alliance, v0.2, Apr 2026 (inferred); live in Gemini checkout via Google Pay, Nov 2026 (official) | Signed spend mandates | ACP, card schemes |
 | **Universal Commerce Protocol (UCP)** | Commerce standard | demoed-brittle | Agent checkout/commerce | Google, Jan 2026; carries AP2 (official) | Merchant-facing protocol with A2A/MCP bindings | ACP |
 | **Agentic Commerce Protocol** | Payment standard | demoed-brittle | Agent checkout | OpenAI + Stripe (official); ChatGPT Instant Checkout wound down Mar 2026 (inferred) | Delegated checkout tokens; now feed/discovery-led | AP2/UCP, x402 |
 | **x402** | Payment standard | demoed-brittle | Crypto micropayments | Coinbase; x402 Foundation (Linux Foundation); Cloudflare/AWS edge (inferred) | HTTP 402 stablecoin payments | AP2, card schemes |
-| **Visa Intelligent Commerce** | Payment network | demoed-brittle | Agent card credentials | Visa (official); OpenAI partnership Jun 2026, still deploying Sep 2026 (inferred) | Tokenized agent card credentials + Trusted Agent Protocol | Mastercard, ACP |
-| **Mastercard Agent Pay** | Payment network | demoed-brittle | Agent payments | Mastercard (official); US cardholders and EU issuers enabled; Verifiable Intent (inferred) | Agent Pay tokens on card rails | Visa, ACP |
+| **Visa Intelligent Commerce** | Payment network | demoed-brittle | Agent card credentials | Visa (official); OpenAI partnership Jun 2026 (inferred); Agentic Ready opened to 140+ merchants/PSPs Nov 2026 (official) | Tokenized agent card credentials + Trusted Agent Protocol | Mastercard, ACP |
+| **Mastercard Agent Pay** | Payment network | demoed-brittle | Agent payments | Mastercard (official); US cardholders and EU issuers enabled; Verifiable Intent; Pay by Bank agent pilots Nov–Dec 2026 (inferred) | Agent Pay tokens on card rails | Visa, ACP |
 | **Stripe (agent tooling)** | Payments platform | shipped-reliable | Agent commerce infra | Stripe agent tools + ACP (official) | Developer payment infra for agents | card networks |
+| **ChatGPT Wallet (OpenAI)** | Agent wallet | demoed-brittle | Agent purchases inside ChatGPT | Launched Nov 13, 2026 for US Pro users; Amex, Chase, Mastercard, Visa cards (official) | Network tokens; card details hidden from agent and merchant; biometric approval per purchase | Gemini + Google Pay (AP2), Visa Intelligent Commerce |
 
-That is twenty entries after the November 2026 update, spanning identity providers, identity-
-security acquirers, auth infra startups, standards, and payment providers. The structural read: **identity is incumbency-favoring (Okta,
+That is twenty-two entries after the December 2026 update (AWS AgentCore Identity and ChatGPT Wallet
+added), spanning identity providers, identity-security acquirers, auth infra startups, standards, and payment providers. The structural read: **identity is incumbency-favoring (Okta,
 Microsoft, the card networks lead because trust favors incumbents), agent-native startups (WorkOS,
 Stytch, Descope, Arcade) build the developer infrastructure, and the payment sub-layer is a fresh
 contested land-grab.** The whole layer is early — the foundations are solid (OAuth/OIDC), the
 agent-native extensions are emerging (XAA, Entra Agent ID), and payments are barely started — which
 is exactly the 3.0-maturity, high-contestedness picture the executive summary paints. The 2026
 addition to that picture is **consolidation**. Palo Alto/CyberArk, CrowdStrike/SGNL,
-SailPoint/Entro, Cisco/Astrix (reported), Okta/Permiso and Cyera/Oasis all bought agent or
-non-human-identity capability within about ten months, so the incumbency advantage is being
+SailPoint/Entro, Cisco/Astrix (reported), Okta/Permiso and Cyera/Oasis (the last two closed by
+September) all bought agent or non-human-identity capability within about ten months, so the incumbency advantage is being
 reinforced by acquisition.
 
 ---
@@ -400,9 +493,10 @@ scaling problem: not just *how* an agent authenticates (the OAuth mechanics) but
 governs a fleet of thousands of agent identities* without losing control. This governance layer is
 early but growing fast, because the sprawl is real and the incidents (orphaned or over-permissioned
 agents) are starting to bite. 2026 showed it in the deal flow. The NHI specialists are being
-absorbed by identity and security platforms (Oasis by Cyera for ~$1B, Entro by SailPoint, Astrix
-reportedly by Cisco, Permiso by Okta), and Okta now ships shadow-agent discovery as a product
-feature.
+absorbed by identity and security platforms (Oasis by Cyera for ~$1B, now Cyera Identity; Entro by
+SailPoint; Astrix reportedly by Cisco; Permiso by Okta, closed Aug 2026). Okta now ships shadow-agent
+discovery as a product feature, and Microsoft previewed discovery of local coding agents in Entra
+(Nov 2026).
 
 ## Credential vaulting and secrets management
 
@@ -576,7 +670,8 @@ of-humans-across-systems agents* is a genuinely novel problem, and the field is 
 time on top of the web-auth foundation. The second half of 2026 added the first standards-body
 guidance (NIST's ten design tenets), a hardened MCP auth spec, a stable cross-app delegation
 extension, and a wave of identity-vendor acquisitions, but none of the agent-native pieces is yet
-an adopted standard. Its immaturity is why it gates so much (§04, §06, §12), and
+an adopted standard. By December the first mainstream agent checkouts (ChatGPT Wallet, Gemini via
+AP2) were live on card-network tokens. Its immaturity is why it gates so much (§04, §06, §12), and
 its maturation is a precondition for the autonomy, cross-org collaboration, and commerce that the
 rest of the stack is reaching toward.
 
@@ -585,25 +680,32 @@ rest of the stack is reaching toward.
 - **OAuth 2.1 + OIDC remain the delegated-auth foundation** *(official; high confidence).* The web-
   auth standards, extended for agents (MCP-required OAuth, PKCE, token exchange), are the settled
   base; agent-native standards build on them. — *Nov 2026: confirmed. MCP 2026-07-28 tightened
-  rather than replaced the OAuth profile.*
+  rather than replaced the OAuth profile.* — *Dec 2026: unchanged. There was no new MCP spec
+  release, and the opencode flaw showed that OAuth metadata from untrusted servers must be
+  validated.*
 - **Agents become first-class enterprise identities** *(official trend; high confidence).* Agent
   identity governance (Entra Agent ID, Okta/Auth0 agent features) matures — agents get owned,
   scoped, audited, and lifecycle-managed like other principals. — *Nov 2026: confirmed. Entra
   Agent ID is GA, Okta has Agent SSO, and NIST's tenets call for a separate agent identity
-  lifecycle.*
+  lifecycle.* — *Dec 2026: extending to the desktop. Entra Agent ID now previews discovery of local
+  coding agents.*
 - **Multi-hop and cross-app delegation standards emerge** *(inferred; medium confidence).* XAA and
   similar solve the multi-hop problem for common cases; cross-organization multi-hop stays harder,
   gated on cross-org trust. — *Nov 2026: partly. ID-JAG/Enterprise-Managed Authorization is stable
   in MCP and shipping from three IdPs, but it is an intra-enterprise, IdP-brokered pattern; no
   agent-specific OAuth draft has been adopted by an IETF working group, and cross-org delegation
-  is untouched.*
+  is untouched.* — *Dec 2026: unchanged. AWS's GA On-Behalf-Of exchange (Apr 2026) is another
+  intra-platform building block.*
 - **Agentic payments consolidate slowly and contestedly** *(speculative; medium confidence).* The
   land-grab (AP2, ACP, x402, card schemes) resolves toward a few surviving approaches — likely the
   card networks' rails plus one or two platform/crypto options — over 2026–2027; agentic commerce
   scales as authorization-limit trust is established. — *Nov 2026: not yet, and the shape is
   changing. Protocols are layering (AP2 mandates under UCP/ACP checkout over card or x402
   settlement) rather than eliminating each other. AP2 moved to FIDO, OpenAI's Instant Checkout was
-  pulled, and x402's real volume is tiny. The card networks look strongest.*
+  pulled, and x402's real volume is tiny. The card networks look strongest.* — *Dec 2026: the card
+  networks strengthened further. ChatGPT Wallet and Gemini's AP2 checkout both run on
+  card-network tokens (Visa and Mastercard, plus Amex in Wallet), and x402 remains marginal for
+  agent spending.*
 - **Identity/auth stays a gating constraint that gradually loosens** *(inferred; high confidence).*
   As the agent-native pieces mature, more autonomy (especially cross-org and transactional) becomes
   safely possible — this layer maturing is a precondition for the more ambitious multi-agent and
@@ -611,7 +713,9 @@ rest of the stack is reaching toward.
 - **New (Nov 2026): Identity platforms become the agent control plane via M&A** *(inferred; high
   confidence).* After the 2026 run of deals (CyberArk, SGNL, Entro, Oasis, Permiso), expect agent
   discovery, kill switches and runtime authorization to be bundled into IAM suites by 2027. That
-  squeezes standalone NHI vendors.
+  squeezes standalone NHI vendors. — *Dec 2026: on track. Permiso (Okta) and Oasis (now Cyera
+  Identity) have closed, and Microsoft is bundling local-agent discovery and an MCP Firewall into
+  Entra.*
 - **New (Nov 2026): NIST tenets become procurement language** *(speculative; medium confidence).*
   NIST's ten agent-IAM design tenets and the NCCoE demonstration (now including software
   development agents) are likely to be cited in US federal and regulated-industry requirements
@@ -619,7 +723,9 @@ rest of the stack is reaching toward.
 - **New (Nov 2026): Agent payments shift from "which protocol" to "who carries liability"**
   *(speculative; medium confidence).* With mandates and agent tokens available, the open questions
   are disputes, chargebacks and liability for agent-initiated purchases. Network rules (Visa,
-  Mastercard) will decide them sooner than protocol specs.
+  Mastercard) will decide them sooner than protocol specs. — *Dec 2026: early signs. The first
+  mainstream products sidestep the question with per-purchase human approval, and Visa's Agentic
+  Ready is an assessment framework, not a liability rulebook.*
 
 ---
 
@@ -676,7 +782,9 @@ authorization technology that already works; the work is applying it to agents, 
   Agentic Commerce Protocol/OpenAI+Stripe; x402/Coinbase; Visa/Mastercard schemes), all requiring
   authorization limits that hold even against a hijacked agent (§12). It is proposed-to-emerging
   with no winner yet, and by late 2026 the protocols were stacking into layers more than competing
-  (OpenAI's Instant Checkout retreat showed demand is a gate too).
+  (OpenAI's Instant Checkout retreat showed demand is a gate too). The 2026 holiday season's first
+  mainstream agent checkouts (ChatGPT Wallet, Gemini via AP2) ran on card-network tokens with
+  per-purchase human approval or user-set caps.
 - The layer is **incumbency-favoring** (Okta, Microsoft, card networks lead; agent-native startups
   build developer infra) and **early** — foundations solid, agent-native extensions emerging,
   payments barely started — and its maturing is a precondition for ambitious autonomy.
@@ -699,7 +807,7 @@ authorization technology that already works; the work is applying it to agents, 
   for the autonomy, cross-org multi-agent, and agent-economy visions the rest of the stack reaches
   toward.
 
-*Word count target: 5,500. This section: ~7,300 after the November 2026 update (approx., via `wc`).*
+*Word count target: 5,500. This section: ~8,900 after the December 2026 update (approx., via `wc`).*
 
 ## Sources (November 2026 update)
 
@@ -732,3 +840,26 @@ authorization technology that already works; the work is applying it to agents, 
 - https://www.mastercard.com/us/en/news-and-trends/stories/2025/agentic-commerce-momentum.html
 - https://finance.yahoo.com/markets/crypto/articles/x402-foundation-activated-27-old-152440828.html
 - https://www.infoq.com/news/2026/07/cloudflare-aws-x402-micropayment/
+
+## Sources (December 2026 update)
+
+- https://openai.com/blog/introducing-chatgpt-wallet
+- https://help.openai.com/en/articles/20001654
+- https://9to5mac.com/2026/11/13/openai-launches-chatgpt-wallet-enabling-dot-agents-to-make-purchases
+- https://unite.ai/google-makes-tasks-in-gemini-free-and-adds-calls-and-payments
+- https://scalevise.com/resources/gemini-google-pay-ap2-purchasing-controls/
+- https://ppc.land/stripe-and-paypal-among-140-plus-firms-testing-visas-ai-agent-payments
+- https://www.financexmagazine.com/post/visa-opens-agentic-commerce-acceptance-to-merchants-and-psps
+- https://finance.yahoo.com/technology/ai/articles/mastercard-krungthai-bank-expand-agentic-010000428.html
+- https://salesforce.com/news/stories/cyber-week-ai-sales-2026
+- https://news.adobe.com/news/2026/09/adobe-us-holiday-shopping-season-to-hit-record
+- https://investor.salesforce.com/news/news-details/2025/Salesforce-Data-AI-and-Agents-Propel-Cyber-Week-to-Record-336-6B-in-Global-Spend/default.aspx
+- https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain
+- https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-bedrock-agentcore
+- https://aws.amazon.com/about-aws/whats-new/2026/06/agentcore-identity-secrets-manager/
+- https://www.okta.com/newsroom/press-releases/okta-signs-definitive-agreement-to-acquire-permiso-security/
+- https://techintelpro.com/news/ai/agentic-ai/cyera-completes-1-billion-acquisition-of-oasis-security
+- https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-launch-path-rce-opencode-copilot-20261/
+- https://petri.com/top-10-microsoft-ignite-2026-announcements/
+- https://virtualizationreview.com/articles/2026/11/17/microsoft-ignite-2026-top-azure-announcements-for-enterprise-it.aspx
+- https://blog.modelcontextprotocol.io/
